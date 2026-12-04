@@ -1,0 +1,124 @@
+table {
+    margin: auto;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+    table-layout: fixed;
+}
+
+th, td {
+    padding: 0.6rem 1rem;
+    border: 1px solid #ccc;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+thead {
+    background-color: #eee;
+}
+
+.categoria-pill {
+    display: inline-block;
+    font-family: "Flexo-Medium", arial, sans-serif;
+    padding: 0.2em 0.4em;
+    border-radius: 999px;
+    min-width: 6rem;
+    border: 1px solid rgba(0, 0, 0, .2);
+    font-size: 1rem;
+    line-height: 2rem;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, .7);
+    text-transform: uppercase;
+    color: #222;
+}
+
+/* COLORES FONDO POR TIPO */
+.background-color-normal {
+    background: lightgray;
+    color: #000000 !important;
+}
+.background-color-lucha {
+    background: #c03028;
+}
+.background-color-volador {
+    background: #a890f0;
+}
+.background-color-veneno {
+    background: #a040a0;
+}
+.background-color-tierra {
+    background: #e0c068;
+    color: #000000;
+}
+.background-color-roca {
+    background: #b8a038;
+    color: #000000;
+}
+.background-color-bicho {
+    background: #a8b820;
+    color: #000000;
+}
+.background-color-fantasma {
+    background: #705898;
+}
+.background-color-acero {
+    background: #b8b8d0;
+}
+.background-color-fuego {
+    background: #f08030;
+}
+.background-color-agua {
+    background: #6890f0;
+}
+.background-color-planta {
+    background: #78c850;
+}
+.background-color-eléctrico {
+    background: #f8d030;
+    color: #000000;
+}
+.background-color-psíquico {
+    background: #f85888;
+}
+.background-color-hielo {
+    background: #98d8d8;
+}
+.background-color-dragón {
+    background: #7038f8;
+}
+.background-color-siniestro {
+    background: #705848;
+}
+.background-color-hada {
+    background: #f0b6c0;
+}
+.background-color-shadow {
+    background: #000000;
+    color: white !important;
+    text-shadow: 1px 1px 2px rgb(255, 255, 255) !important;
+}
+
+/* COLORES FONDO POR GENERACION */
+.background-color-gen1{
+    background: #acd36c;
+}
+.background-color-gen2{
+    background: #dcd677;
+}
+.background-color-gen3{
+    background: #9cd7c8;
+}
+.background-color-gen4{
+    background: #b7a3c3;
+}
+.background-color-gen5{
+    background: #9fcadf;
+}
+.background-color-gen6{
+    background: #dd608c;
+}
+.background-color-gen7{
+    background: #e89483;
+}
+.background-color-gen8{
+    background: #c97dc0;
+}

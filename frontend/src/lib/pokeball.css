@@ -1,0 +1,101 @@
+.body {
+    margin: 0;
+    height: 50vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.pokeball-home {
+    all: unset;
+    cursor: pointer;
+    clip-path: circle(40%);
+}
+
+.pokeball-home:hover {
+    animation: shake 0.7s infinite;
+}
+
+.pokeball {
+    all: unset;
+    cursor: pointer;
+    width: 180px;
+    height: 180px;
+    border: 10px solid #222224;
+    border-radius: 50%;
+    background-image: linear-gradient(#ee1515 50%, #f0f0f0 50%);
+    position: relative;
+    top: 50px;
+}
+
+.pokeball::before, .pokeball::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pokeball::before {
+    width: 105%;
+    height: 15px;
+    background-color: #222224;
+}
+
+.pokeball::after {
+    width: 45px;
+    height: 45px;
+    background-color: #f0f0f0;
+    border-radius: 50%;
+    border: 8px solid #222224;
+}
+
+.pokeball .brillo {
+    width: 15px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.6);
+    position: absolute;
+    border-radius: 50%;
+    right: 30px;
+    top: 15px;
+    transform: rotate(-45deg);
+}
+
+.pokeball:hover {
+    animation: shake 0.7s infinite;
+}
+
+@keyframes shake {
+    0% {
+        transform: translate(0px, 0px) rotate(0deg);
+    }
+
+    15% {
+        transform: translate(1px, 1px) rotate(2deg);
+    }
+
+    30% {
+        transform: translate(-1px, -1px) rotate(-2deg);
+    }
+
+    45% {
+        transform: translate(2px, -1px) rotate(4deg);
+    }
+
+    60% {
+        transform: translate(-1px, 1px) rotate(-2deg);
+    }
+
+    75% {
+        transform: translate(0px, 0px) rotate(0deg);
+    }
+
+    90% {
+        transform: translate(0px, 0px) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(0px, 0px) rotate(0deg);
+    }
+}
