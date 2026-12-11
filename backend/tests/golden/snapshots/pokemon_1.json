@@ -1,0 +1,1752 @@
+{
+  "id": 1,
+  "nombre": "bulbasaur",
+  "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+  "altura": 0.7,
+  "peso": 6.9,
+  "tipos": [
+    {
+      "id": 4,
+      "nombre": "Veneno",
+      "debilidades": [
+        {
+          "id": 5,
+          "nombre": "Tierra"
+        },
+        {
+          "id": 14,
+          "nombre": "Psíquico"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "nombre": "Planta",
+      "debilidades": [
+        {
+          "id": 3,
+          "nombre": "Volador"
+        },
+        {
+          "id": 4,
+          "nombre": "Veneno"
+        },
+        {
+          "id": 7,
+          "nombre": "Bicho"
+        },
+        {
+          "id": 10,
+          "nombre": "Fuego"
+        },
+        {
+          "id": 15,
+          "nombre": "Hielo"
+        }
+      ]
+    }
+  ],
+  "generaciones": [
+    {
+      "id": 1,
+      "nombre": "Generación I"
+    },
+    {
+      "id": 2,
+      "nombre": "Generación II"
+    },
+    {
+      "id": 3,
+      "nombre": "Generación III"
+    },
+    {
+      "id": 4,
+      "nombre": "Generación IV"
+    },
+    {
+      "id": 5,
+      "nombre": "Generación V"
+    },
+    {
+      "id": 6,
+      "nombre": "Generación VI"
+    },
+    {
+      "id": 7,
+      "nombre": "Generación VII"
+    },
+    {
+      "id": 8,
+      "nombre": "Generación VIII"
+    }
+  ],
+  "habilidades": [
+    {
+      "id": 34,
+      "nombre": "Clorofila"
+    },
+    {
+      "id": 65,
+      "nombre": "Espesura"
+    }
+  ],
+  "estadisticas": {
+    "ataque": 49,
+    "defensa": 49,
+    "ataque_especial": 65,
+    "defensa_especial": 65,
+    "HP": 45,
+    "velocidad": 45
+  },
+  "evoluciones": [
+    {
+      "id": 2,
+      "nombre": "ivysaur",
+      "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png"
+    },
+    {
+      "id": 3,
+      "nombre": "venusaur",
+      "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png"
+    }
+  ],
+  "involuciones": [],
+  "movimientos_huevo": [
+    {
+      "id": 267,
+      "nombre": "Adaptación",
+      "generaciones": {
+        "id": 3,
+        "nombre": "Generación III"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 20,
+      "efecto": "Uses a move which depends upon the terrain."
+    },
+    {
+      "id": 203,
+      "nombre": "Aguante",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 10,
+      "efecto": "Prevents the user's HP from lowering below 1 this turn."
+    },
+    {
+      "id": 133,
+      "nombre": "Amnesia",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 14,
+        "nombre": "Psíquico"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 20,
+      "efecto": "Raises the user's Special Defense by two stages."
+    },
+    {
+      "id": 275,
+      "nombre": "Arraigo",
+      "generaciones": {
+        "id": 3,
+        "nombre": "Generación III"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 20,
+      "efecto": "Prevents the user from leaving battle.  User regains 1/16 of its max HP every turn."
+    },
+    {
+      "id": 130,
+      "nombre": "Cabezazo",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 130,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Raises the user's Defense by one stage.  User charges for one turn before attacking."
+    },
+    {
+      "id": 580,
+      "nombre": "Campo de Hierba",
+      "generaciones": {
+        "id": 6,
+        "nombre": "Generación VI"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 10,
+      "efecto": "For five turns, heals all Pokémon on the ground for 1/16 max HP each turn and strengthens their []{type:grass} moves to 1.5× their power."
+    },
+    {
+      "id": 80,
+      "nombre": "Danza Pétalo",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "especial",
+      "potencia": 120,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Hits every turn for 2-3 turns, then confuses the user."
+    },
+    {
+      "id": 204,
+      "nombre": "Encanto",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 18,
+        "nombre": "Hada"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "Lowers the target's Attack by two stages."
+    },
+    {
+      "id": 202,
+      "nombre": "Gigadrenado",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "especial",
+      "potencia": 75,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Drains half the damage inflicted to heal the user."
+    },
+    {
+      "id": 345,
+      "nombre": "Hoja Mágica",
+      "generaciones": {
+        "id": 3,
+        "nombre": "Generación III"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "especial",
+      "potencia": 60,
+      "precision": 0,
+      "puntos_de_poder": 20,
+      "efecto": "Never misses."
+    },
+    {
+      "id": 438,
+      "nombre": "Latigazo",
+      "generaciones": {
+        "id": 4,
+        "nombre": "Generación IV"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "físico",
+      "potencia": 120,
+      "precision": 85,
+      "puntos_de_poder": 10,
+      "efecto": "Inflicts regular damage with no additional effect."
+    },
+    {
+      "id": 437,
+      "nombre": "Lluevehojas",
+      "generaciones": {
+        "id": 4,
+        "nombre": "Generación IV"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "especial",
+      "potencia": 130,
+      "precision": 90,
+      "puntos_de_poder": 5,
+      "efecto": "Lowers the user's Special Attack by two stages after inflicting damage."
+    },
+    {
+      "id": 174,
+      "nombre": "Maldición",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 8,
+        "nombre": "Fantasma"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 10,
+      "efecto": "Ghosts pay half their max HP to hurt the target every turn.  Others decrease Speed but raise Attack and Defense."
+    },
+    {
+      "id": 113,
+      "nombre": "Pantalla de Luz",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 14,
+        "nombre": "Psíquico"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 30,
+      "efecto": "Reduces damage from special attacks by 50% for five turns."
+    },
+    {
+      "id": 124,
+      "nombre": "Residuos",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 4,
+        "nombre": "Veneno"
+      },
+      "categoria": "especial",
+      "potencia": 65,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "Has a $effect_chance% chance to [poison]{mechanic:poison} the target."
+    },
+    {
+      "id": 320,
+      "nombre": "Silbato",
+      "generaciones": {
+        "id": 3,
+        "nombre": "Generación III"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 55,
+      "puntos_de_poder": 15,
+      "efecto": "Puts the target to sleep."
+    },
+    {
+      "id": 92,
+      "nombre": "Tóxico",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 4,
+        "nombre": "Veneno"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 90,
+      "puntos_de_poder": 10,
+      "efecto": "Badly poisons the target, inflicting more damage every turn."
+    },
+    {
+      "id": 219,
+      "nombre": "Velo Sagrado",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 25,
+      "efecto": "Protects the user's field from major status ailments and confusion for five turns."
+    },
+    {
+      "id": 13,
+      "nombre": "Viento Cortante",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "especial",
+      "potencia": 80,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Requires a turn to charge before attacking."
+    }
+  ],
+  "movimientos_maquina": [
+    {
+      "id": 267,
+      "nombre": "Adaptación",
+      "generaciones": {
+        "id": 3,
+        "nombre": "Generación III"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 20,
+      "efecto": "Uses a move which depends upon the terrain."
+    },
+    {
+      "id": 203,
+      "nombre": "Aguante",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 10,
+      "efecto": "Prevents the user's HP from lowering below 1 this turn."
+    },
+    {
+      "id": 133,
+      "nombre": "Amnesia",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 14,
+        "nombre": "Psíquico"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 20,
+      "efecto": "Raises the user's Special Defense by two stages."
+    },
+    {
+      "id": 213,
+      "nombre": "Atracción",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Target falls in love if it has the opposite gender, and has a 50% chance to refuse attacking the user."
+    },
+    {
+      "id": 526,
+      "nombre": "Avivar",
+      "generaciones": {
+        "id": 5,
+        "nombre": "Generación V"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 30,
+      "efecto": "Raises the user's Attack and Special Attack by one stage each."
+    },
+    {
+      "id": 189,
+      "nombre": "Bofetón Lodo",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 5,
+        "nombre": "Tierra"
+      },
+      "categoria": "especial",
+      "potencia": 20,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Has a $effect_chance% chance to lower the target's accuracy by one stage."
+    },
+    {
+      "id": 402,
+      "nombre": "Bomba Germen",
+      "generaciones": {
+        "id": 4,
+        "nombre": "Generación IV"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "físico",
+      "potencia": 80,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Inflicts regular damage with no additional effect."
+    },
+    {
+      "id": 188,
+      "nombre": "Bomba Lodo",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 4,
+        "nombre": "Veneno"
+      },
+      "categoria": "especial",
+      "potencia": 90,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Has a $effect_chance% chance to [poison]{mechanic:poison} the target."
+    },
+    {
+      "id": 580,
+      "nombre": "Campo de Hierba",
+      "generaciones": {
+        "id": 6,
+        "nombre": "Generación VI"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 10,
+      "efecto": "For five turns, heals all Pokémon on the ground for 1/16 max HP each turn and strengthens their []{type:grass} moves to 1.5× their power."
+    },
+    {
+      "id": 496,
+      "nombre": "Canon",
+      "generaciones": {
+        "id": 5,
+        "nombre": "Generación V"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "especial",
+      "potencia": 60,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Has double power if it's used more than once per turn."
+    },
+    {
+      "id": 474,
+      "nombre": "Carga Tóxica",
+      "generaciones": {
+        "id": 5,
+        "nombre": "Generación V"
+      },
+      "tipos": {
+        "id": 4,
+        "nombre": "Veneno"
+      },
+      "categoria": "especial",
+      "potencia": 65,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Inflicts double damage if the target is Poisoned."
+    },
+    {
+      "id": 590,
+      "nombre": "Confidencia",
+      "generaciones": {
+        "id": 6,
+        "nombre": "Generación VI"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 20,
+      "efecto": "Lowers the target's Special Attack by one stage."
+    },
+    {
+      "id": 207,
+      "nombre": "Contoneo",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 85,
+      "puntos_de_poder": 15,
+      "efecto": "Raises the target's Attack by two stages and confuses the target."
+    },
+    {
+      "id": 15,
+      "nombre": "Corte",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 50,
+      "precision": 95,
+      "puntos_de_poder": 30,
+      "efecto": "Inflicts regular damage with no additional effect."
+    },
+    {
+      "id": 210,
+      "nombre": "Corte Furia",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 7,
+        "nombre": "Bicho"
+      },
+      "categoria": "físico",
+      "potencia": 40,
+      "precision": 95,
+      "puntos_de_poder": 20,
+      "efecto": "Power doubles every turn this move is used in succession after the first, maxing out after five turns."
+    },
+    {
+      "id": 14,
+      "nombre": "Danza Espada",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 20,
+      "efecto": "Raises the user's Attack by two stages."
+    },
+    {
+      "id": 290,
+      "nombre": "Daño Secreto",
+      "generaciones": {
+        "id": 3,
+        "nombre": "Generación III"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 70,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "Has a $effect_chance% chance to inflict a status effect which depends upon the terrain."
+    },
+    {
+      "id": 36,
+      "nombre": "Derribo",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 90,
+      "precision": 85,
+      "puntos_de_poder": 20,
+      "efecto": "User receives 1/4 the damage it inflicts in recoil."
+    },
+    {
+      "id": 156,
+      "nombre": "Descanso",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 14,
+        "nombre": "Psíquico"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 10,
+      "efecto": "User sleeps for two turns, completely healing itself."
+    },
+    {
+      "id": 148,
+      "nombre": "Destello",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "Lowers the target's accuracy by one stage."
+    },
+    {
+      "id": 104,
+      "nombre": "Doble Equipo",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 15,
+      "efecto": "Raises the user's evasion by one stage."
+    },
+    {
+      "id": 38,
+      "nombre": "Doble Filo",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 120,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "User receives 1/3 the damage inflicted in recoil."
+    },
+    {
+      "id": 363,
+      "nombre": "Don Natural",
+      "generaciones": {
+        "id": 4,
+        "nombre": "Generación IV"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Power and type depend on the held berry."
+    },
+    {
+      "id": 230,
+      "nombre": "Dulce Aroma",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "Lowers the target's evasion by one stage."
+    },
+    {
+      "id": 241,
+      "nombre": "Día Soleado",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 10,
+        "nombre": "Fuego"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 5,
+      "efecto": "Changes the weather to sunny for five turns."
+    },
+    {
+      "id": 497,
+      "nombre": "Eco Voz",
+      "generaciones": {
+        "id": 5,
+        "nombre": "Generación V"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "especial",
+      "potencia": 40,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Power increases by 100% for each consecutive use by any friendly Pokémon, to a maximum of 200."
+    },
+    {
+      "id": 204,
+      "nombre": "Encanto",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 18,
+        "nombre": "Hada"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "Lowers the target's Attack by two stages."
+    },
+    {
+      "id": 412,
+      "nombre": "Energibola",
+      "generaciones": {
+        "id": 4,
+        "nombre": "Generación IV"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "especial",
+      "potencia": 90,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Has a $effect_chance% chance to lower the target's Special Defense by one stage."
+    },
+    {
+      "id": 200,
+      "nombre": "Enfado",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 16,
+        "nombre": "Dragón"
+      },
+      "categoria": "físico",
+      "potencia": 120,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Hits every turn for 2-3 turns, then confuses the user."
+    },
+    {
+      "id": 206,
+      "nombre": "Falso Tortazo",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 40,
+      "precision": 100,
+      "puntos_de_poder": 40,
+      "efecto": "Cannot lower the target's HP below 1."
+    },
+    {
+      "id": 218,
+      "nombre": "Frustración",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "Power increases as happiness decreases, up to a maximum of 102."
+    },
+    {
+      "id": 70,
+      "nombre": "Fuerza",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 80,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Inflicts regular damage with no additional effect."
+    },
+    {
+      "id": 99,
+      "nombre": "Furia",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 20,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "If the user is hit after using this move, its Attack rises by one stage."
+    },
+    {
+      "id": 202,
+      "nombre": "Gigadrenado",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "especial",
+      "potencia": 75,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Drains half the damage inflicted to heal the user."
+    },
+    {
+      "id": 29,
+      "nombre": "Golpe Cabeza",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 70,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Has a $effect_chance% chance to make the target flinch."
+    },
+    {
+      "id": 34,
+      "nombre": "Golpe Cuerpo",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 85,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Has a $effect_chance% chance to [paralyze]{mechanic:paralysis} the target."
+    },
+    {
+      "id": 249,
+      "nombre": "Golpe Roca",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 2,
+        "nombre": "Lucha"
+      },
+      "categoria": "físico",
+      "potencia": 40,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Has a $effect_chance% chance to lower the target's Defense by one stage."
+    },
+    {
+      "id": 447,
+      "nombre": "Hierba Lazo",
+      "generaciones": {
+        "id": 4,
+        "nombre": "Generación IV"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "especial",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "Inflicts more damage to heavier targets, with a maximum of 120 power."
+    },
+    {
+      "id": 345,
+      "nombre": "Hoja Mágica",
+      "generaciones": {
+        "id": 3,
+        "nombre": "Generación III"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "especial",
+      "potencia": 60,
+      "precision": 0,
+      "puntos_de_poder": 20,
+      "efecto": "Never misses."
+    },
+    {
+      "id": 263,
+      "nombre": "Imagen",
+      "generaciones": {
+        "id": 3,
+        "nombre": "Generación III"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 70,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "Power doubles if user is burned, paralyzed, or poisoned."
+    },
+    {
+      "id": 438,
+      "nombre": "Latigazo",
+      "generaciones": {
+        "id": 4,
+        "nombre": "Generación IV"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "físico",
+      "potencia": 120,
+      "precision": 85,
+      "puntos_de_poder": 10,
+      "efecto": "Inflicts regular damage with no additional effect."
+    },
+    {
+      "id": 437,
+      "nombre": "Lluevehojas",
+      "generaciones": {
+        "id": 4,
+        "nombre": "Generación IV"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "especial",
+      "potencia": 130,
+      "precision": 90,
+      "puntos_de_poder": 5,
+      "efecto": "Lowers the user's Special Attack by two stages after inflicting damage."
+    },
+    {
+      "id": 174,
+      "nombre": "Maldición",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 8,
+        "nombre": "Fantasma"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 10,
+      "efecto": "Ghosts pay half their max HP to hurt the target every turn.  Others decrease Speed but raise Attack and Defense."
+    },
+    {
+      "id": 72,
+      "nombre": "Megaagotar",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "especial",
+      "potencia": 40,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Drains half the damage inflicted to heal the user."
+    },
+    {
+      "id": 311,
+      "nombre": "Meteorobola",
+      "generaciones": {
+        "id": 3,
+        "nombre": "Generación III"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "especial",
+      "potencia": 50,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "If there be weather, this move has doubled power and the weather's type."
+    },
+    {
+      "id": 102,
+      "nombre": "Mimético",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 10,
+      "efecto": "Copies the target's last used move."
+    },
+    {
+      "id": 113,
+      "nombre": "Pantalla de Luz",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 14,
+        "nombre": "Psíquico"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 30,
+      "efecto": "Reduces damage from special attacks by 50% for five turns."
+    },
+    {
+      "id": 237,
+      "nombre": "Poder Oculto",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "especial",
+      "potencia": 60,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Power and type depend upon user's IVs.  Power can range from 30 to 70."
+    },
+    {
+      "id": 182,
+      "nombre": "Protección",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 10,
+      "efecto": "Prevents any moves from hitting the user this turn."
+    },
+    {
+      "id": 76,
+      "nombre": "Rayo Solar",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "especial",
+      "potencia": 120,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Requires a turn to charge before attacking."
+    },
+    {
+      "id": 115,
+      "nombre": "Reflejo",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 14,
+        "nombre": "Psíquico"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 20,
+      "efecto": "Reduces damage from physical attacks by half."
+    },
+    {
+      "id": 270,
+      "nombre": "Refuerzo",
+      "generaciones": {
+        "id": 3,
+        "nombre": "Generación III"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 20,
+      "efecto": "Ally's next move inflicts half more damage."
+    },
+    {
+      "id": 216,
+      "nombre": "Retribución",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "Power increases with happiness, up to a maximum of 102."
+    },
+    {
+      "id": 111,
+      "nombre": "Rizo Defensa",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 40,
+      "efecto": "Raises user's Defense by one stage."
+    },
+    {
+      "id": 173,
+      "nombre": "Ronquido",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "especial",
+      "potencia": 50,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Has a $effect_chance% chance to make the target flinch.  Only works if the user is sleeping."
+    },
+    {
+      "id": 445,
+      "nombre": "Seducción",
+      "generaciones": {
+        "id": 4,
+        "nombre": "Generación IV"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "Lowers the target's Special Attack by two stages if it's the opposite gender."
+    },
+    {
+      "id": 331,
+      "nombre": "Semilladora",
+      "generaciones": {
+        "id": 3,
+        "nombre": "Generación III"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "físico",
+      "potencia": 25,
+      "precision": 100,
+      "puntos_de_poder": 30,
+      "efecto": "Hits 2-5 times in one turn."
+    },
+    {
+      "id": 214,
+      "nombre": "Sonámbulo",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 10,
+      "efecto": "Randomly uses one of the user's other three moves.  Only works if the user is sleeping."
+    },
+    {
+      "id": 164,
+      "nombre": "Sustituto",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 10,
+      "efecto": "Transfers 1/4 of the user's max HP into a doll, protecting the user from further damage or status changes until it breaks."
+    },
+    {
+      "id": 92,
+      "nombre": "Tóxico",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 4,
+        "nombre": "Veneno"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 90,
+      "puntos_de_poder": 10,
+      "efecto": "Badly poisons the target, inflicting more damage every turn."
+    },
+    {
+      "id": 219,
+      "nombre": "Velo Sagrado",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 25,
+      "efecto": "Protects the user's field from major status ailments and confusion for five turns."
+    },
+    {
+      "id": 117,
+      "nombre": "Venganza",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 10,
+      "efecto": "User waits for two turns, then hits back for twice the damage it took."
+    }
+  ],
+  "movimientos_nivel": [
+    {
+      "id": 388,
+      "nombre": "Abatidoras",
+      "generaciones": {
+        "id": 4,
+        "nombre": "Generación IV"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Changes the target's ability to Insomnia."
+    },
+    {
+      "id": 402,
+      "nombre": "Bomba Germen",
+      "generaciones": {
+        "id": 4,
+        "nombre": "Generación IV"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "físico",
+      "potencia": 80,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "Inflicts regular damage with no additional effect."
+    },
+    {
+      "id": 36,
+      "nombre": "Derribo",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 90,
+      "precision": 85,
+      "puntos_de_poder": 20,
+      "efecto": "User receives 1/4 the damage it inflicts in recoil."
+    },
+    {
+      "id": 74,
+      "nombre": "Desarrollo",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 20,
+      "efecto": "Raises the user's Attack and Special Attack by one stage."
+    },
+    {
+      "id": 38,
+      "nombre": "Doble Filo",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 120,
+      "precision": 100,
+      "puntos_de_poder": 15,
+      "efecto": "User receives 1/3 the damage inflicted in recoil."
+    },
+    {
+      "id": 73,
+      "nombre": "Drenadoras",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 90,
+      "puntos_de_poder": 10,
+      "efecto": "Seeds the target, stealing HP from it every turn."
+    },
+    {
+      "id": 230,
+      "nombre": "Dulce Aroma",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 20,
+      "efecto": "Lowers the target's evasion by one stage."
+    },
+    {
+      "id": 45,
+      "nombre": "Gruñido",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 100,
+      "puntos_de_poder": 40,
+      "efecto": "Lowers the target's Attack by one stage."
+    },
+    {
+      "id": 75,
+      "nombre": "Hoja Afilada",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "físico",
+      "potencia": 55,
+      "precision": 95,
+      "puntos_de_poder": 25,
+      "efecto": "Has an increased chance for a critical hit."
+    },
+    {
+      "id": 22,
+      "nombre": "Látigo Cepa",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "físico",
+      "potencia": 45,
+      "precision": 100,
+      "puntos_de_poder": 25,
+      "efecto": "Inflicts regular damage with no additional effect."
+    },
+    {
+      "id": 33,
+      "nombre": "Placaje",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 1,
+        "nombre": "Normal"
+      },
+      "categoria": "físico",
+      "potencia": 40,
+      "precision": 100,
+      "puntos_de_poder": 35,
+      "efecto": "Inflicts regular damage with no additional effect."
+    },
+    {
+      "id": 77,
+      "nombre": "Polvo Veneno",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 4,
+        "nombre": "Veneno"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 75,
+      "puntos_de_poder": 35,
+      "efecto": "Poisons the target."
+    },
+    {
+      "id": 76,
+      "nombre": "Rayo Solar",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "especial",
+      "potencia": 120,
+      "precision": 100,
+      "puntos_de_poder": 10,
+      "efecto": "Requires a turn to charge before attacking."
+    },
+    {
+      "id": 79,
+      "nombre": "Somnífero",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 75,
+      "puntos_de_poder": 15,
+      "efecto": "Puts the target to sleep."
+    },
+    {
+      "id": 235,
+      "nombre": "Síntesis",
+      "generaciones": {
+        "id": 2,
+        "nombre": "Generación II"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "estado",
+      "potencia": 0,
+      "precision": 0,
+      "puntos_de_poder": 5,
+      "efecto": "Heals the user by half its max HP.  Affected by weather."
+    }
+  ]
+}

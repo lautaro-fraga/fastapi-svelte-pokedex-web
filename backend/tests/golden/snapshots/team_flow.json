@@ -1,0 +1,336 @@
+{
+  "create": {
+    "id": 1,
+    "nombre": "Golden Team",
+    "generacion": {
+      "id": 1,
+      "nombre": "Generación I"
+    },
+    "integrantes": []
+  },
+  "add_member": {
+    "id": 1,
+    "apodo": "Bulby",
+    "pokemon": {
+      "id": 1,
+      "nombre": "bulbasaur",
+      "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+      "tipos": [
+        {
+          "id": 4,
+          "nombre": "Veneno"
+        },
+        {
+          "id": 12,
+          "nombre": "Planta"
+        }
+      ],
+      "generaciones": [
+        {
+          "id": 1,
+          "nombre": "Generación I"
+        },
+        {
+          "id": 2,
+          "nombre": "Generación II"
+        },
+        {
+          "id": 3,
+          "nombre": "Generación III"
+        },
+        {
+          "id": 4,
+          "nombre": "Generación IV"
+        },
+        {
+          "id": 5,
+          "nombre": "Generación V"
+        },
+        {
+          "id": 6,
+          "nombre": "Generación VI"
+        },
+        {
+          "id": 7,
+          "nombre": "Generación VII"
+        },
+        {
+          "id": 8,
+          "nombre": "Generación VIII"
+        }
+      ]
+    },
+    "movimientos": []
+  },
+  "add_move": [
+    {
+      "id": 22,
+      "nombre": "Látigo Cepa",
+      "generaciones": {
+        "id": 1,
+        "nombre": "Generación I"
+      },
+      "tipos": {
+        "id": 12,
+        "nombre": "Planta"
+      },
+      "categoria": "físico",
+      "potencia": 45,
+      "precision": 100,
+      "puntos_de_poder": 25,
+      "efecto": "Inflicts regular damage with no additional effect."
+    }
+  ],
+  "edit_member": {
+    "id": 1,
+    "apodo": "Bulby Pro",
+    "pokemon": {
+      "id": 1,
+      "nombre": "bulbasaur",
+      "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+      "tipos": [
+        {
+          "id": 4,
+          "nombre": "Veneno"
+        },
+        {
+          "id": 12,
+          "nombre": "Planta"
+        }
+      ],
+      "generaciones": [
+        {
+          "id": 1,
+          "nombre": "Generación I"
+        },
+        {
+          "id": 2,
+          "nombre": "Generación II"
+        },
+        {
+          "id": 3,
+          "nombre": "Generación III"
+        },
+        {
+          "id": 4,
+          "nombre": "Generación IV"
+        },
+        {
+          "id": 5,
+          "nombre": "Generación V"
+        },
+        {
+          "id": 6,
+          "nombre": "Generación VI"
+        },
+        {
+          "id": 7,
+          "nombre": "Generación VII"
+        },
+        {
+          "id": 8,
+          "nombre": "Generación VIII"
+        }
+      ]
+    },
+    "movimientos": [
+      {
+        "id": 22,
+        "nombre": "Látigo Cepa",
+        "generaciones": {
+          "id": 1,
+          "nombre": "Generación I"
+        },
+        "tipos": {
+          "id": 12,
+          "nombre": "Planta"
+        },
+        "categoria": "físico",
+        "potencia": 45,
+        "precision": 100,
+        "puntos_de_poder": 25,
+        "efecto": "Inflicts regular damage with no additional effect."
+      }
+    ]
+  },
+  "show": {
+    "id": 1,
+    "nombre": "Golden Team",
+    "generacion": {
+      "id": 1,
+      "nombre": "Generación I"
+    },
+    "integrantes": [
+      {
+        "id": 1,
+        "apodo": "Bulby Pro",
+        "pokemon": {
+          "id": 1,
+          "nombre": "bulbasaur",
+          "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+          "tipos": [
+            {
+              "id": 4,
+              "nombre": "Veneno"
+            },
+            {
+              "id": 12,
+              "nombre": "Planta"
+            }
+          ],
+          "generaciones": [
+            {
+              "id": 1,
+              "nombre": "Generación I"
+            },
+            {
+              "id": 2,
+              "nombre": "Generación II"
+            },
+            {
+              "id": 3,
+              "nombre": "Generación III"
+            },
+            {
+              "id": 4,
+              "nombre": "Generación IV"
+            },
+            {
+              "id": 5,
+              "nombre": "Generación V"
+            },
+            {
+              "id": 6,
+              "nombre": "Generación VI"
+            },
+            {
+              "id": 7,
+              "nombre": "Generación VII"
+            },
+            {
+              "id": 8,
+              "nombre": "Generación VIII"
+            }
+          ],
+          "estadisticas": {
+            "ataque": 49,
+            "defensa": 49,
+            "ataque_especial": 65,
+            "defensa_especial": 65,
+            "HP": 45,
+            "velocidad": 45
+          }
+        },
+        "movimientos": [
+          {
+            "id": 22,
+            "nombre": "Látigo Cepa",
+            "generaciones": {
+              "id": 1,
+              "nombre": "Generación I"
+            },
+            "tipos": {
+              "id": 12,
+              "nombre": "Planta"
+            },
+            "categoria": "físico",
+            "potencia": 45,
+            "precision": 100,
+            "puntos_de_poder": 25,
+            "efecto": "Inflicts regular damage with no additional effect."
+          }
+        ]
+      }
+    ]
+  },
+  "delete": {
+    "id": 1,
+    "nombre": "Golden Team",
+    "generacion": {
+      "id": 1,
+      "nombre": "Generación I"
+    },
+    "integrantes": [
+      {
+        "id": 1,
+        "apodo": "Bulby Pro",
+        "pokemon": {
+          "id": 1,
+          "nombre": "bulbasaur",
+          "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+          "tipos": [
+            {
+              "id": 4,
+              "nombre": "Veneno"
+            },
+            {
+              "id": 12,
+              "nombre": "Planta"
+            }
+          ],
+          "generaciones": [
+            {
+              "id": 1,
+              "nombre": "Generación I"
+            },
+            {
+              "id": 2,
+              "nombre": "Generación II"
+            },
+            {
+              "id": 3,
+              "nombre": "Generación III"
+            },
+            {
+              "id": 4,
+              "nombre": "Generación IV"
+            },
+            {
+              "id": 5,
+              "nombre": "Generación V"
+            },
+            {
+              "id": 6,
+              "nombre": "Generación VI"
+            },
+            {
+              "id": 7,
+              "nombre": "Generación VII"
+            },
+            {
+              "id": 8,
+              "nombre": "Generación VIII"
+            }
+          ],
+          "estadisticas": {
+            "ataque": 49,
+            "defensa": 49,
+            "ataque_especial": 65,
+            "defensa_especial": 65,
+            "HP": 45,
+            "velocidad": 45
+          }
+        },
+        "movimientos": [
+          {
+            "id": 22,
+            "nombre": "Látigo Cepa",
+            "generaciones": {
+              "id": 1,
+              "nombre": "Generación I"
+            },
+            "tipos": {
+              "id": 12,
+              "nombre": "Planta"
+            },
+            "categoria": "físico",
+            "potencia": 45,
+            "precision": 100,
+            "puntos_de_poder": 25,
+            "efecto": "Inflicts regular damage with no additional effect."
+          }
+        ]
+      }
+    ]
+  }
+}

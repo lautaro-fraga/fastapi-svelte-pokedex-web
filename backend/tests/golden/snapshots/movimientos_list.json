@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "nombre": "Destructor",
+    "generaciones": {
+      "id": 1,
+      "nombre": "Generación I"
+    },
+    "tipos": {
+      "id": 1,
+      "nombre": "Normal"
+    },
+    "categoria": "físico",
+    "potencia": 40,
+    "precision": 100,
+    "puntos_de_poder": 35,
+    "efecto": "Inflicts regular damage with no additional effect."
+  },
+  {
+    "id": 2,
+    "nombre": "Golpe Kárate",
+    "generaciones": {
+      "id": 1,
+      "nombre": "Generación I"
+    },
+    "tipos": {
+      "id": 2,
+      "nombre": "Lucha"
+    },
+    "categoria": "físico",
+    "potencia": 50,
+    "precision": 100,
+    "puntos_de_poder": 25,
+    "efecto": "Has an increased chance for a critical hit."
+  },
+  {
+    "id": 3,
+    "nombre": "Doble Bofetón",
+    "generaciones": {
+      "id": 1,
+      "nombre": "Generación I"
+    },
+    "tipos": {
+      "id": 1,
+      "nombre": "Normal"
+    },
+    "categoria": "físico",
+    "potencia": 15,
+    "precision": 85,
+    "puntos_de_poder": 10,
+    "efecto": "Hits 2-5 times in one turn."
+  },
+  {
+    "id": 4,
+    "nombre": "Puño Cometa",
+    "generaciones": {
+      "id": 1,
+      "nombre": "Generación I"
+    },
+    "tipos": {
+      "id": 1,
+      "nombre": "Normal"
+    },
+    "categoria": "físico",
+    "potencia": 18,
+    "precision": 85,
+    "puntos_de_poder": 15,
+    "efecto": "Hits 2-5 times in one turn."
+  },
+  {
+    "id": 5,
+    "nombre": "Megapuño",
+    "generaciones": {
+      "id": 1,
+      "nombre": "Generación I"
+    },
+    "tipos": {
+      "id": 1,
+      "nombre": "Normal"
+    },
+    "categoria": "físico",
+    "potencia": 80,
+    "precision": 85,
+    "puntos_de_poder": 20,
+    "efecto": "Inflicts regular damage with no additional effect."
+  }
+]

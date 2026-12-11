@@ -1,0 +1,30 @@
+# Test Report
+
+## Baseline (Phase 0)
+
+**Date:** 2026-12-11  
+**Toolchain:** Python 3.13.18 (`pipenv`), Node v20.20.2 (`npm` 10.8.2)
+
+### Commands & Results
+
+- **V-BE** (`cd backend && pipenv run pytest -q --tb=short`): **46 passed, 6 failed**, 5 warnings (6.49s)
+- **Golden Contract** (`cd backend && pipenv run pytest tests/golden -q`): **8 passed**, 5 warnings (6.48s)
+- **V-FE** (`cd frontend && npm run check && npm run build`): **PASSED** (`svelte-check`: 0 errors, 0 warnings; `vite build` succeeded)
+- **V-BOOT** (`cd backend && pipenv run uvicorn main:app --port 8000` + `curl -sf http://localhost:8000/pokemon/1`): **PASSED** (`V-BOOT OK`)
+
+### Pre-existing Failures (Baseline)
+
+These 6 failures are pre-existing in the untouched codebase and do not count against the circuit breaker in subsequent phases:
+
+1. `tests/integration_e2e/test_mov_pok_gen.py::test_search_pokemon_by_partial_name_NOTMATCH`
+   - Line 147: `assert response.status_code == 404` -> got `200 OK` (returns empty list `[]`)
+2. `tests/integration_e2e/test_mov_pok_gen.py::test_search_pokemon_by_type_NOTMATCH`
+   - Line 162: `assert response.status_code == 404` -> got `200 OK`
+3. `tests/integration_e2e/test_mov_pok_gen.py::test_search_pokemon_by_TYPE_PARTIAL_NOTMATCH`
+   - Line 177: `assert response.status_code == 404` -> got `200 OK`
+4. `tests/integration_e2e/test_mov_pok_gen.py::test_get_pokemon_by_ID_MATCH`
+   - Line 192: `assert (468 == 15)` (expected 15 machine moves for Pokémon ID 1, got 468)
+5. `tests/integration_e2e/test_mov_pok_gen.py::test_get_pokemon_by_ID_NOTMATCH`
+   - Line 205: `assert response.status_code == 404` -> got `200 OK`
+6. `tests/test_dbequipos.py::TestDatabase::test_update_no_existente`
+   - Line 119-120: `with pytest.raises(HTTPException, match="404: Equipo not found"):` raised `404: Generación no encontrada` instead (`database/database.py:752` checks generation before team)
