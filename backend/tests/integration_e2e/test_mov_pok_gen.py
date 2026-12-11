@@ -12,26 +12,26 @@ from core.dependencies import get_DAL, get_session
 from database import Database
 from database.seed.seeder import SeedDB
 from main import app
-from models.sqlmodel import (
+from models import (
     Pokemon,
-    Pokemon_Evolution,
-    Type_Pokemon,
-    Ability_Pokemon,
-    Generation_Pokemon,
-    Movements_Method_Pokemon,
+    PokemonEvolution as Pokemon_Evolution,
+    PokemonType as Type_Pokemon,
+    PokemonAbility as Ability_Pokemon,
+    PokemonGeneration as Generation_Pokemon,
+    PokemonMoveMethod as Movements_Method_Pokemon,
     Movement,
-    Movements_Generation,
-    Movements_Types,
+    MoveGeneration as Movements_Generation,
+    MoveType as Movements_Types,
     Type,
-    Type_Weakness,
+    TypeWeakness as Type_Weakness,
     Ability,
     Generation,
     Method,
-    Member_Movement,
-    FiltrosEquipo,
+    MemberMovement as Member_Movement,
     Team,
     Member,
 )
+from schemas.team import TeamFilters as FiltrosEquipo
 
 
 @pytest.fixture(scope="session")

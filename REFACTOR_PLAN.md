@@ -316,18 +316,18 @@ classDiagram
 | `FiltrosEquipo` (was in the ORM file) | `TeamFilters` | `schemas/team.py` |
 | `PokemonEquipo`, `list_movimiento` | — (unused, deleted) | — |
 
-- [ ] **3.1 Create the `schemas/` package** — *Programmer*
+- [x] **3.1 Create the `schemas/` package** — *Programmer*
   - [NEW] `backend/schemas/{__init__,common,pokemon,move,member,team}.py` as described in the table
   - Switch Pydantic v1-style `class Config` to `model_config = ConfigDict(...)` (removes the deprecated `allow_population_by_alias`)
-- [ ] **3.2 Split the ORM into domain modules and clean it up** — *Programmer*
+- [x] **3.2 Split the ORM into domain modules and clean it up** — *Programmer*
   - [NEW] `backend/models/pokemon.py` (`Pokemon`, `PokemonEvolution`, `Ability`, `Type`, `TypeWeakness`, `Generation`, `Method`), `backend/models/move.py` (`Movement`), `backend/models/team.py` (`Team`, `Member`, `MemberMovement`), `backend/models/links.py` (`PokemonType`, `PokemonAbility`, `PokemonGeneration`, `PokemonMoveMethod`, `MoveGeneration`, `MoveType`)
   - [MODIFY] `backend/models/__init__.py`: re-export every table so `SQLModel.metadata` sees all of them
   - Class names become PascalCase, with **explicit `__tablename__` set to the current table names** (`"movements_types"`, …) so the existing DB keeps working until Phase 4
   - Fix F6: `MoveType.type_id = Field(foreign_key="type.id", …)`. Delete the 8 unused `*WithRelationships` classes.
   - [DELETE] `backend/models/{sqlmodel,general,equipos,integrantes,movimientos,pokemones}.py`
-- [ ] **3.3 Point routes and the query layer at the new classes** — *Programmer*
+- [x] **3.3 Point routes and the query layer at the new classes** — *Programmer*
   - [MODIFY] `backend/routes/*.py`, `backend/database/queries/*.py`, `backend/database/seed/seeder.py`
-- [ ] **3.4 Update import paths in tests** — *Programmer* (imports only)
+- [x] **3.4 Update import paths in tests** — *Programmer* (imports only)
 - [ ] **3.5 Sync tests and validate the contract** — *Tester*
   - Update test code that uses renamed classes (`Equipo(...)` → `TeamResponse(...)`, etc.)
   - ✅ **V-BE** · **golden test green with snapshots unchanged** (this proves the contract held)

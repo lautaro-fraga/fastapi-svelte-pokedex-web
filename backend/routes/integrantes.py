@@ -1,13 +1,12 @@
 from fastapi import APIRouter, status
 from core.dependencies import DatabaseDep, SessionDep
-from models.integrantes import (
-    Integrante,
-    IntegranteUpsert,
-    MovimientoInput,
-    IntegranteUpdateInput,
+from schemas.common import ErrorResponse
+from schemas.member import (
+    MemberCreate,
+    MemberMoveCreate,
+    MemberResponse,
+    MemberUpdate,
 )
-from models.movimientos import Movimiento
-from models.equipos import Error
 
 router_int = APIRouter()
 
@@ -17,7 +16,7 @@ def agregar_integrante(
     session: SessionDep,
     db: DatabaseDep,
     id_equipo: int,
-    integrante_nuevo: IntegranteUpsert,
+    integrante_nuevo: MemberCreate,
 ):
     return db.agregar_integrante(session, id_equipo, integrante_nuevo)
 
@@ -28,7 +27,7 @@ def agregar_movimiento(
     db: DatabaseDep,
     id_equipo: int,
     id_integrante: int,
-    movimiento_input: MovimientoInput,
+    movimiento_input: MemberMoveCreate,
 ):
     return db.agregar_movimiento_a_integrante(
         session, id_equipo, id_integrante, movimiento_input
@@ -37,26 +36,26 @@ def agregar_movimiento(
 
 @router_int.put(
     "/{id_integrante}/",
-    responses={status.HTTP_404_NOT_FOUND: {"model": Error}},
+    responses={status.HTTP_404_NOT_FOUND: {"model": ErrorResponse}},
 )
 def editar_integrante(
     session: SessionDep,
     db: DatabaseDep,
     id_equipo: int,
     id_integrante: int,
-    integrante_actualizado: IntegranteUpdateInput,
-) -> Integrante:
+    integrante_actualizado: MemberUpdate,
+) -> MemberResponse:
     return db.editar_integrante_equipo(session, id_equipo, id_integrante, integrante_actualizado)
 
 
 @router_int.delete(
     "/{id_integrante}/",
-    responses={status.HTTP_404_NOT_FOUND: {"model": Error}},
+    responses={status.HTTP_404_NOT_FOUND: {"model": ErrorResponse}},
 )
 def eliminar_integrante(
     session: SessionDep,
     db: DatabaseDep,
     id_equipo: int,
     id_integrante: int,
-) -> Integrante:
+) -> MemberResponse:
     return db.eliminar_integrante_equipo(session, id_equipo, id_integrante)

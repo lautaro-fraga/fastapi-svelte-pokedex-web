@@ -6,11 +6,11 @@ models_dir = os.path.abspath(os.path.join(SCRIPT_PATH, ".."))
 sys.path.insert(1, models_dir)
 
 import pytest
-from models.equipos import EquipoUpsert
-from models.integrantes import (
-    IntegranteUpsert,
-    MovimientoInput,
-    IntegranteUpdateInput,
+from schemas.team import TeamWrite as EquipoUpsert
+from schemas.member import (
+    MemberCreate as IntegranteUpsert,
+    MemberMoveCreate as MovimientoInput,
+    MemberUpdate as IntegranteUpdateInput,
 )
 from database import Database
 from sqlmodel import Session

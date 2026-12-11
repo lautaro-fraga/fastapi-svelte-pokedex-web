@@ -3,29 +3,29 @@ from typing import List, Optional, Tuple, Union
 from fastapi import HTTPException, status
 from sqlmodel import Session, delete, select
 
-from models import movimientos as mov_class
-from models.integrantes import (
-    Integrante,
-    IntegranteConStats,
-    IntegranteUpdateInput,
-    IntegranteUpsert,
-    MovimientoInput,
-)
-from models.sqlmodel import (
-    Generation_Pokemon,
+from models import (
     Member,
-    Member_Movement,
-    Movements_Generation,
-    Movements_Method_Pokemon,
+    MemberMovement,
+    MoveGeneration,
     Pokemon,
+    PokemonGeneration,
+    PokemonMoveMethod,
     Team,
 )
+from schemas.member import (
+    MemberCreate,
+    MemberMoveCreate,
+    MemberResponse,
+    MemberUpdate,
+    MemberWithStats,
+)
+from schemas.move import MoveResponse
 
 
 class MemberQueries:
     def crear_integrantes_con_stats(
         self, session: Session, team_id: int
-    ) -> List[IntegranteConStats]:
+    ) -> List[MemberWithStats]:
         integrantes_con_stats = []
         for integrante in session.exec(
             select(Member)
@@ -37,15 +37,15 @@ class MemberQueries:
             )
             ids_movimientos = list(
                 session.exec(
-                    select(Member_Movement.movement_id).where(
-                        Member_Movement.member_id == integrante.global_id
+                    select(MemberMovement.movement_id).where(
+                        MemberMovement.member_id == integrante.global_id
                     )
                 )
             )
             movimientos = self.get_simple_movement(
                 session, 0, 4, id=tuple(ids_movimientos)
             )
-            integrante_con_stats = IntegranteConStats(
+            integrante_con_stats = MemberWithStats(
                 id=integrante.id_within_team,
                 apodo=integrante.nickname,
                 pokemon=pokemon_con_stats,
@@ -55,15 +55,15 @@ class MemberQueries:
         return integrantes_con_stats
 
     def agregar_integrante(
-        self, session: Session, id_equipo: int, integrante_nuevo: IntegranteUpsert
-    ) -> Integrante:
+        self, session: Session, id_equipo: int, integrante_nuevo: MemberCreate
+    ) -> MemberResponse:
         equipo = session.exec(select(Team).where(Team.id == id_equipo)).first()
         if not equipo:
             raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Equipo not found")
 
         pokemon_y_min_gen = session.exec(
-            select(Pokemon, Generation_Pokemon.generation_id)
-            .join(Generation_Pokemon, Pokemon.id == Generation_Pokemon.pokemon_id)
+            select(Pokemon, PokemonGeneration.generation_id)
+            .join(PokemonGeneration, Pokemon.id == PokemonGeneration.pokemon_id)
             .where(Pokemon.id == integrante_nuevo.id_pokemon)
         ).first()
 
@@ -145,9 +145,9 @@ class MemberQueries:
         self, session: Session, id_equipo: int, id_integrante: int
     ) -> Tuple[int]:
         movimientos = session.exec(
-            select(Member_Movement.movement_id)
-            .select_from(Member_Movement)
-            .join(Member, Member.global_id == Member_Movement.member_id)
+            select(MemberMovement.movement_id)
+            .select_from(MemberMovement)
+            .join(Member, Member.global_id == MemberMovement.member_id)
             .where(
                 Member.team_id == id_equipo,
                 Member.id_within_team == id_integrante,
@@ -163,12 +163,12 @@ class MemberQueries:
         self, session: Session, pokemon_id: int, movimiento_ids: Tuple[int]
     ) -> Tuple[int]:
         ids_validos = session.exec(
-            select(Movements_Method_Pokemon.movement_id)
-            .select_from(Movements_Method_Pokemon)
+            select(PokemonMoveMethod.movement_id)
+            .select_from(PokemonMoveMethod)
             .distinct()
             .where(
-                Movements_Method_Pokemon.pokemon_id == pokemon_id,
-                Movements_Method_Pokemon.movement_id.in_(movimiento_ids),
+                PokemonMoveMethod.pokemon_id == pokemon_id,
+                PokemonMoveMethod.movement_id.in_(movimiento_ids),
             )
         ).all()
 
@@ -189,8 +189,8 @@ class MemberQueries:
         session: Session,
         id_equipo: int,
         id_integrante: int,
-        movimiento_input: MovimientoInput,
-    ) -> mov_class.Movimiento:
+        movimiento_input: MemberMoveCreate,
+    ) -> MoveResponse:
         integrante = self.buscar_integrante(session, id_equipo, id_integrante)
 
         id_movimientos_integrante = self.buscar_movimientos_de_integrante(
@@ -215,7 +215,7 @@ class MemberQueries:
         )
         self.verificar_movimientos_validos_para_equipo(session, id_equipo, ids)
         mov_id = ids[0]
-        session.add(Member_Movement(member_id=integrante.global_id, movement_id=mov_id))
+        session.add(MemberMovement(member_id=integrante.global_id, movement_id=mov_id))
         session.commit()
         return self.get_simple_movement(session, 0, 1, id=mov_id)
 
@@ -227,8 +227,8 @@ class MemberQueries:
         ).first()
         for id in ids_movimientos:
             min_gen = session.exec(
-                select(Movements_Generation.generation_id).where(
-                    Movements_Generation.movement_id == id
+                select(MoveGeneration.generation_id).where(
+                    MoveGeneration.movement_id == id
                 )
             ).first()
             if min_gen > id_gen_equipo:
@@ -242,8 +242,8 @@ class MemberQueries:
         session: Session,
         id_equipo: int,
         id_integrante: int,
-        integrante_actualizado: IntegranteUpdateInput,
-    ) -> Integrante:
+        integrante_actualizado: MemberUpdate,
+    ) -> MemberResponse:
         member = self.buscar_integrante(session, id_equipo, id_integrante)
 
         if integrante_actualizado.apodo is not None:
@@ -273,11 +273,11 @@ class MemberQueries:
             )
 
         session.exec(
-            delete(Member_Movement).where(Member_Movement.member_id == member.global_id)
+            delete(MemberMovement).where(MemberMovement.member_id == member.global_id)
         )
         for id_movimiento in ids_validos:
             session.add(
-                Member_Movement(member_id=member.global_id, movement_id=id_movimiento)
+                MemberMovement(member_id=member.global_id, movement_id=id_movimiento)
             )
 
         session.commit()
@@ -290,14 +290,14 @@ class MemberQueries:
 
     def eliminar_integrante_equipo(
         self, session: Session, id_equipo: int, id_integrante: int
-    ) -> Integrante:
+    ) -> MemberResponse:
         member = self.buscar_integrante(session, id_equipo, id_integrante)
         integrante_borrado = self.devolver_integrante(
             session, id_equipo=id_equipo, id_integrante=id_integrante
         )
         session.exec(
-            delete(Member_Movement).where(
-                Member_Movement.member_id == member.global_id,
+            delete(MemberMovement).where(
+                MemberMovement.member_id == member.global_id,
             )
         )
         session.delete(member)
@@ -307,7 +307,7 @@ class MemberQueries:
 
     def devolver_integrante(
         self, session: Session, id_equipo: int, id_integrante: int
-    ) -> Integrante:
+    ) -> MemberResponse:
         member = self.buscar_integrante(session, id_equipo, id_integrante)
         pokemon = self.build_simple_pokemon(session, 0, 1, member.pokemon_id)
         if not pokemon:
@@ -321,7 +321,7 @@ class MemberQueries:
         movimientos = []
         if ids_movimientos:
             movimientos = self.get_simple_movement(session, 0, 4, id=ids_movimientos)
-        integrante = Integrante(
+        integrante = MemberResponse(
             id=member.id_within_team,
             apodo=member.nickname,
             pokemon=pokemon,

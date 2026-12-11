@@ -6,17 +6,17 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 import pytest
 from sqlmodel import SQLModel, Session, create_engine
 from sqlmodel.pool import StaticPool
-from models.sqlmodel import (
+from models import (
     Generation,
     Type,
     Pokemon,
     Movement,
     Method,
-    Generation_Pokemon,
-    Type_Pokemon,
-    Movements_Generation,
-    Movements_Types,
-    Movements_Method_Pokemon,
+    PokemonGeneration as Generation_Pokemon,
+    PokemonType as Type_Pokemon,
+    MoveGeneration as Movements_Generation,
+    MoveType as Movements_Types,
+    PokemonMoveMethod as Movements_Method_Pokemon,
 )
 
 

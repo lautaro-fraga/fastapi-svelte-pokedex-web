@@ -1,6 +1,6 @@
 from __future__ import annotations
 from fastapi import APIRouter, Query, HTTPException, status
-import models.pokemones as models
+from schemas.pokemon import PokemonDetail, PokemonSummary
 from typing import List, Optional, Union
 from core.dependencies import DatabaseDep, SessionDep
 
@@ -15,7 +15,7 @@ def list_pokemon(
     tipo: Optional[int] = None,
     offset: int = Query(default=0),
     limit: int = Query(default=25, le=50),
-) -> List[models.Simple_Pokemon]:
+) -> List[PokemonSummary]:
     """Objetivo: listar pokemons acorde a tipo (int) y nombre_parcial, ambos arg. opcionales.
     Los parametros offset y limit son utilizados en el SELECT QUERY, delimitando la cantidad
     de resultados recibidos"""
@@ -27,7 +27,7 @@ def list_pokemon(
 
 
 @router_pok.get("/pokemon/{id}")
-def find_pokemon(db: DatabaseDep, session: SessionDep, id: int) -> Union[models.Pokemon, List]:
+def find_pokemon(db: DatabaseDep, session: SessionDep, id: int) -> Union[PokemonDetail, List]:
     """Devuelve el correspondiente pokemon acorde al id (int) ingresado. Si no
     se encuentra ningún pokemon, se deevuelve un STATUS 404 y un JSON con
     el mensaje adecuado"""

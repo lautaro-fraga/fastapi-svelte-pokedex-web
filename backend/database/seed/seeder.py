@@ -37,21 +37,21 @@ from database.seed.csv_loader import (
     extract_add_abilties,
     extract_type_weakness,
 )
-from models.sqlmodel import (
+from models import (
     Ability,
-    Ability_Pokemon,
     Generation,
-    Generation_Pokemon,
     Method,
+    MoveGeneration,
+    MoveType,
     Movement,
-    Movements_Generation,
-    Movements_Method_Pokemon,
-    Movements_Types,
     Pokemon,
-    Pokemon_Evolution,
+    PokemonAbility,
+    PokemonEvolution,
+    PokemonGeneration,
+    PokemonMoveMethod,
+    PokemonType,
     Type,
-    Type_Pokemon,
-    Type_Weakness,
+    TypeWeakness,
 )
 
 logger = logging.getLogger(__name__)
@@ -91,7 +91,7 @@ class SeedDB:
 
     def is_db_type_seeded(self, session: Session) -> bool:
         result = session.exec(select(Type).limit(1)).first()
-        result2 = session.exec(select(Type_Weakness).limit(1)).first()
+        result2 = session.exec(select(TypeWeakness).limit(1)).first()
         return result is None or result2 is None
 
     def is_db_method_seeded(self, session: Session) -> bool:
@@ -188,13 +188,13 @@ class SeedDB:
 
             if p_evol is not None:
                 for evol in p_evol:
-                    evolution = Pokemon_Evolution(
+                    evolution = PokemonEvolution(
                         pokemon_id=p_id, evolution_id=evol[ID]
                     )
                     session.add(evolution)
 
             for tipo in p_tipos:
-                tipo_pokemon = Type_Pokemon(pokemon_id=p_id, type_id=tipo[ID])
+                tipo_pokemon = PokemonType(pokemon_id=p_id, type_id=tipo[ID])
                 session.add(tipo_pokemon)
 
             for method, method_id in [
@@ -204,20 +204,20 @@ class SeedDB:
             ]:
                 if method in p:
                     for move_id in p[method]:
-                        instance = Movements_Method_Pokemon(
+                        instance = PokemonMoveMethod(
                             pokemon_id=p_id, movement_id=move_id, method_id=method_id
                         )
                         session.add(instance)
 
             for habilidad in p_hab:
-                tipo_pokemon = Ability_Pokemon(
+                tipo_pokemon = PokemonAbility(
                     pokemon_id=p_id, ability_id=habilidad[ID]
                 )
                 session.add(tipo_pokemon)
 
             if p_gen is not None:
                 for gen in p_gen:
-                    tipo_pokemon = Generation_Pokemon(
+                    tipo_pokemon = PokemonGeneration(
                         pokemon_id=p_id, generation_id=gen[ID]
                     )
                     session.add(tipo_pokemon)
@@ -265,11 +265,11 @@ class SeedDB:
             session.add(move_for_db)
 
             mov_type_id = mov_type[ID]
-            movID_typeID = Movements_Types(movement_id=mov_id, type_id=mov_type_id)
+            movID_typeID = MoveType(movement_id=mov_id, type_id=mov_type_id)
             session.add(movID_typeID)
 
             mov_gen_id = mov_gen[ID]
-            movID_genID = Movements_Generation(
+            movID_genID = MoveGeneration(
                 movement_id=mov_id, generation_id=mov_gen_id
             )
             session.add(movID_genID)
@@ -311,7 +311,7 @@ class SeedDB:
             debilidades = dict[WEAKNESS]
             for debilidad in debilidades:
                 deb_id = debilidad[ID]
-                session.add(Type_Weakness(type_id=tipo_id, weakness_id=deb_id))
+                session.add(TypeWeakness(type_id=tipo_id, weakness_id=deb_id))
 
     def seed_methods(self, session: Session):
         """Agrega los datos del diccionario general a las relaciones: methods"""

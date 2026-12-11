@@ -13,10 +13,23 @@ from fastapi.testclient import TestClient
 
 from core.dependencies import get_DAL, get_session
 from main import app
-from models.general import basico
-from models.pokemones import Simple_Pokemon, PokemonConStats, Statistics
-from models.equipos import Equipo, EquipoShow, EquipoConStats, EquipoUpsert
-from models.integrantes import Integrante, IntegranteConStats
+from schemas.common import NamedEntity as basico
+from schemas.pokemon import (
+    PokemonSummary as Simple_Pokemon,
+    PokemonWithStats as PokemonConStats,
+    Stats as Statistics,
+)
+from schemas.team import (
+    TeamCreate,
+    TeamResponse as Equipo,
+    TeamSummary as EquipoShow,
+    TeamDetail as EquipoConStats,
+    TeamUpdate,
+)
+from schemas.member import (
+    MemberResponse as Integrante,
+    MemberWithStats as IntegranteConStats,
+)
 from tests.mock_utils import mock_session
 
 client = TestClient(app)
@@ -101,7 +114,7 @@ def test_create_equipo(mock_db):
     assert content["integrantes"] == []
 
     mock_db.add_equipo.assert_called_once_with(
-        mock_session, EquipoUpsert(nombre="Team Rocket", id_generacion=2)
+        mock_session, TeamCreate(nombre="Team Rocket", id_generacion=2)
     )
 
 
@@ -125,7 +138,7 @@ def test_update_equipo(mock_db):
     assert content["integrantes"] == []
 
     mock_db.update_equipo.assert_called_once_with(
-        mock_session, id, EquipoUpsert(nombre="Team Rocket", id_generacion=4)
+        mock_session, id, TeamUpdate(nombre="Team Rocket", id_generacion=4)
     )
 
 

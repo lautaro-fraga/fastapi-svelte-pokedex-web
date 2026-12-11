@@ -9,9 +9,14 @@ sys.path.insert(1, models_dir)
 from fastapi import HTTPException
 from database import Database
 import pytest
-from models.equipos import EquipoConStats, EquipoShow, EquipoUpsert
-from models.general import basico
-from models.sqlmodel import FiltrosEquipo, Generation
+from schemas.team import (
+    TeamDetail as EquipoConStats,
+    TeamSummary as EquipoShow,
+    TeamWrite as EquipoUpsert,
+    TeamFilters as FiltrosEquipo,
+)
+from schemas.common import NamedEntity as basico
+from models import Generation
 from sqlmodel import SQLModel, Session, create_engine
 from tests.mock_utils import mock_session as session
 

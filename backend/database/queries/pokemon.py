@@ -29,23 +29,28 @@ from constants import (
     WEAKNESS,
     WEIGHT,
 )
-from models import general as general_class
-from models import movimientos as mov_class
-from models import pokemones as pok_class
-from models.sqlmodel import (
+from models import (
     Ability,
-    Ability_Pokemon,
     Generation,
-    Generation_Pokemon,
     Method,
+    MoveGeneration,
+    MoveType,
     Movement,
-    Movements_Generation,
-    Movements_Method_Pokemon,
-    Movements_Types,
     Pokemon,
+    PokemonAbility,
+    PokemonGeneration,
+    PokemonMoveMethod,
+    PokemonType,
     Type,
-    Type_Pokemon,
-    Type_Weakness,
+    TypeWeakness,
+)
+from schemas.common import NamedEntity
+from schemas.move import MoveResponse
+from schemas.pokemon import (
+    PokemonDetail,
+    PokemonEvolution,
+    PokemonSummary,
+    PokemonWithStats,
 )
 
 
@@ -89,17 +94,17 @@ class PokemonQueries:
         weakness = aliased(Type)
         type_query = (
             select(
-                Type_Pokemon.pokemon_id,
+                PokemonType.pokemon_id,
                 Type.id,
                 Type.nombre,
-                Type_Weakness.weakness_id,
+                TypeWeakness.weakness_id,
                 weakness.nombre,
             )
             .select_from(Type)
-            .join(Type_Weakness, Type.id == Type_Weakness.type_id)
-            .join(weakness, Type_Weakness.weakness_id == weakness.id)
-            .join(Type_Pokemon, Type.id == Type_Pokemon.type_id)
-            .where(Type_Pokemon.pokemon_id.in_(id))
+            .join(TypeWeakness, Type.id == TypeWeakness.type_id)
+            .join(weakness, TypeWeakness.weakness_id == weakness.id)
+            .join(PokemonType, Type.id == PokemonType.type_id)
+            .where(PokemonType.pokemon_id.in_(id))
         )
 
         types = session.exec(type_query).all()
@@ -123,10 +128,10 @@ class PokemonQueries:
         self, session: Session, pokemons: Dict, id: Tuple[int]
     ):
         gen_query = (
-            select(Generation_Pokemon.pokemon_id, Generation.id, Generation.nombre)
+            select(PokemonGeneration.pokemon_id, Generation.id, Generation.nombre)
             .select_from(Generation)
-            .join(Generation_Pokemon, Generation.id == Generation_Pokemon.generation_id)
-            .where(Generation_Pokemon.pokemon_id.in_(id))
+            .join(PokemonGeneration, Generation.id == PokemonGeneration.generation_id)
+            .where(PokemonGeneration.pokemon_id.in_(id))
         )
 
         generations = session.exec(gen_query).all()
@@ -139,10 +144,10 @@ class PokemonQueries:
         self, session: Session, pokemons: Dict, id: Tuple[int]
     ):
         abil_query = (
-            select(Ability_Pokemon.pokemon_id, Ability.id, Ability.nombre)
+            select(PokemonAbility.pokemon_id, Ability.id, Ability.nombre)
             .select_from(Ability)
-            .join(Ability_Pokemon, Ability.id == Ability_Pokemon.ability_id)
-            .where(Ability_Pokemon.pokemon_id.in_(id))
+            .join(PokemonAbility, Ability.id == PokemonAbility.ability_id)
+            .where(PokemonAbility.pokemon_id.in_(id))
         )
         abilities = session.exec(abil_query).all()
 
@@ -156,7 +161,7 @@ class PokemonQueries:
     ):
         move_query = (
             select(
-                Movements_Method_Pokemon.pokemon_id,
+                PokemonMoveMethod.pokemon_id,
                 Movement.id,
                 Movement.nombre,
                 Method.nombre,
@@ -172,15 +177,15 @@ class PokemonQueries:
             )
             .select_from(Movement)
             .join(
-                Movements_Method_Pokemon,
-                Movements_Method_Pokemon.movement_id == Movement.id,
+                PokemonMoveMethod,
+                PokemonMoveMethod.movement_id == Movement.id,
             )
-            .join(Method, Movements_Method_Pokemon.method_id == Method.id)
-            .join(Movements_Generation, Movements_Generation.movement_id == Movement.id)
-            .join(Generation, Movements_Generation.generation_id == Generation.id)
-            .join(Movements_Types, Movements_Types.movement_id == Movement.id)
-            .join(Type, Type.id == Movements_Types.type_id)
-            .where(Movements_Method_Pokemon.pokemon_id.in_(id))
+            .join(Method, PokemonMoveMethod.method_id == Method.id)
+            .join(MoveGeneration, MoveGeneration.movement_id == Movement.id)
+            .join(Generation, MoveGeneration.generation_id == Generation.id)
+            .join(MoveType, MoveType.movement_id == Movement.id)
+            .join(Type, Type.id == MoveType.type_id)
+            .where(PokemonMoveMethod.pokemon_id.in_(id))
             .order_by(Movement.nombre)
         )
 
@@ -206,10 +211,10 @@ class PokemonQueries:
             ) = move
 
             method = MOVE_METHOD_TO_KEY.get(meth_name)
-            generation = general_class.basico(**{ID: gen_id, NAME: gen_name})
-            tipo = general_class.basico(**{ID: type_id, NAME: type_nombre})
+            generation = NamedEntity(**{ID: gen_id, NAME: gen_name})
+            tipo = NamedEntity(**{ID: type_id, NAME: type_nombre})
 
-            movimiento = mov_class.Movimiento(
+            movimiento = MoveResponse(
                 id=move_id,
                 nombre=move_name,
                 generaciones=generation,
@@ -255,7 +260,7 @@ class PokemonQueries:
             if not len(evol) == 4:
                 continue
             p_id, evol_id, evol_nombre, evol_imagen = evol
-            evolution = pok_class.Evolution(
+            evolution = PokemonEvolution(
                 id=evol_id, nombre=evol_nombre, imagen=evol_imagen
             )
             pokemons[p_id][INVOLUTIONS].append(evolution)
@@ -263,14 +268,14 @@ class PokemonQueries:
             if not len(evol) == 4:
                 continue
             p_id, evol_id, evol_nombre, evol_imagen = evol
-            evolution = pok_class.Evolution(
+            evolution = PokemonEvolution(
                 id=evol_id, nombre=evol_nombre, imagen=evol_imagen
             )
             pokemons[p_id][EVOLUTIONS].append(evolution)
 
     def build_simple_pokemon(
         self, session: Session, offset: int, limit: int, id: Optional[Tuple[int]] = None
-    ) -> List[pok_class.Simple_Pokemon]:
+    ) -> List[PokemonSummary]:
         constraints = []
         if id is None:
             constraints.append(True)
@@ -295,7 +300,7 @@ class PokemonQueries:
         self.add_pokemon_type_record_to_dict(session, pokemons, retrieved_ids)
         self.add_pokemon_generation_record_to_dict(session, pokemons, retrieved_ids)
 
-        return [pok_class.Simple_Pokemon(**pok) for pok in (pokemons.values())]
+        return [PokemonSummary(**pok) for pok in (pokemons.values())]
 
     def build_pokemon(
         self,
@@ -304,7 +309,7 @@ class PokemonQueries:
         limit: int,
         id: Tuple[int],
         pokemon_with_stats: bool = False,
-    ) -> List[pok_class.Pokemon]:
+    ) -> List[PokemonDetail]:
         pokemons: dict[int, any] = {}
         if isinstance(id, int):
             id = tuple([id])
@@ -338,19 +343,19 @@ class PokemonQueries:
         self.add_pokemon_type_record_to_dict(session, pokemons, retrieved_ids)
         self.add_pokemon_generation_record_to_dict(session, pokemons, retrieved_ids)
         if pokemon_with_stats:
-            return [pok_class.PokemonConStats(**pok) for pok in (pokemons.values())]
+            return [PokemonWithStats(**pok) for pok in (pokemons.values())]
         self.add_pokemon_abilities_record_to_dict(session, pokemons, retrieved_ids)
         self.add_pokemon_movements_record_to_dict(session, pokemons, retrieved_ids)
         self.add_full_evolution_chain_record_to_dict(session, pokemons, retrieved_ids)
-        return [pok_class.Pokemon(**pok) for pok in (pokemons.values())]
+        return [PokemonDetail(**pok) for pok in (pokemons.values())]
 
     def list_pokemons(
         self, session: Session, offset: int, limit: int
-    ) -> List[pok_class.Simple_Pokemon]:
+    ) -> List[PokemonSummary]:
         pokemons = self.build_simple_pokemon(session, offset, limit, id=None)
         return pokemons
 
-    def search_pok(self, session: Session, id: int) -> List[pok_class.Pokemon]:
+    def search_pok(self, session: Session, id: int) -> List[PokemonDetail]:
         try:
             int(id)
         except ValueError:
@@ -368,7 +373,7 @@ class PokemonQueries:
         limit: int,
         partial: Optional[str],
         type: Optional[int],
-    ) -> List[pok_class.Simple_Pokemon]:
+    ) -> List[PokemonSummary]:
         results: List[int] = []
         constraints = []
         if partial is not None:
@@ -387,9 +392,9 @@ class PokemonQueries:
 
         if type is not None:
             pok_query = pok_query.join(
-                Type_Pokemon, Type_Pokemon.pokemon_id == Pokemon.id
+                PokemonType, PokemonType.pokemon_id == Pokemon.id
             )
-            constraints.append(Type_Pokemon.type_id == type)
+            constraints.append(PokemonType.type_id == type)
         if partial is not None:
             constraints.append(Pokemon.nombre.like(f"%{partial}%"))
 
@@ -406,7 +411,7 @@ class PokemonQueries:
 
     def crear_pokemon_con_stats(
         self, session: Session, id: int
-    ) -> pok_class.PokemonConStats:
+    ) -> PokemonWithStats:
         pokemon = self.build_pokemon(
             session, 0, 1, id=tuple([id]), pokemon_with_stats=True
         )

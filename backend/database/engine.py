@@ -4,6 +4,7 @@ from sqlalchemy import Engine
 from sqlmodel import SQLModel, Session, create_engine
 
 from core.config import settings
+import models  # noqa: F401  # register all ORM tables with SQLModel.metadata
 
 _engine: Optional[Engine] = None
 

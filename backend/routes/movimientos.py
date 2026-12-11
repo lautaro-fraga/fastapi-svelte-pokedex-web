@@ -1,7 +1,7 @@
 from __future__ import annotations
 from fastapi import APIRouter, Query, HTTPException, status
 from typing import List, Optional
-import models.movimientos as class_mov
+from schemas.move import MoveDetail, MoveResponse
 from core.dependencies import DatabaseDep, SessionDep
 
 router_mov = APIRouter()
@@ -10,7 +10,7 @@ router_mov = APIRouter()
 @router_mov.get("/movimientos/{id}")
 def show_movimiento(
     db: DatabaseDep, session: SessionDep, id: int
-) -> class_mov.Ext_Movement:
+) -> MoveDetail:
     """Función de la ruta movimiento/{id}:
     Parametros: ID tipo int (verificado por FastAPI).
 
@@ -32,7 +32,7 @@ def list_movimientos(
     tipo: Optional[int] = None,
     offset: int = Query(default=0),
     limit: int = Query(default=25, le=50),
-) -> List[class_mov.Movimiento]:
+) -> List[MoveResponse]:
     """Función de la ruta movimiento/{id}:
     Parametros: offset y limit de tipo int (verificado por FastAPI) como queries.
 

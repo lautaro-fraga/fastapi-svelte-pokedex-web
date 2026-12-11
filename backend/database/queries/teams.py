@@ -3,20 +3,25 @@ from typing import List
 from fastapi import HTTPException, status
 from sqlmodel import Session, delete, func, select
 
-from models.equipos import Equipo, EquipoConStats, EquipoShow, EquipoUpsert
-from models.integrantes import Integrante
-from models.sqlmodel import (
-    FiltrosEquipo,
-    Generation_Pokemon,
+from models import (
     Member,
-    Member_Movement,
-    Movements_Generation,
+    MemberMovement,
+    MoveGeneration,
+    PokemonGeneration,
     Team,
+)
+from schemas.member import MemberResponse
+from schemas.team import (
+    TeamDetail,
+    TeamFilters,
+    TeamResponse,
+    TeamSummary,
+    TeamWrite,
 )
 
 
 class TeamQueries:
-    def list_equipos(self, session: Session, filters) -> list[EquipoShow]:
+    def list_equipos(self, session: Session, filters) -> list[TeamSummary]:
         query = self._build_list_query(filters)
         list_equipos = []
 
@@ -35,7 +40,7 @@ class TeamQueries:
         for equipo in equipos:
             cant_integrantes = team_count[equipo.id] if equipo.id in team_count else 0
             list_equipos.append(
-                EquipoShow(
+                TeamSummary(
                     id=equipo.id,
                     nombre=equipo.nombre,
                     generacion=self.find_gen(session, equipo.generation_id),
@@ -53,8 +58,8 @@ class TeamQueries:
                 )
 
     def add_equipo(
-        self, session: Session, equipo_a_crear: EquipoUpsert
-    ) -> EquipoConStats:
+        self, session: Session, equipo_a_crear: TeamWrite
+    ) -> TeamDetail:
         self.existe_nombre_equipo(session, equipo_a_crear.nombre)
 
         gen_verificada = self.find_gen(session, equipo_a_crear.id_generacion)
@@ -63,7 +68,7 @@ class TeamQueries:
         session.add(equipo)
         session.commit()
         session.refresh(equipo)
-        return EquipoConStats(
+        return TeamDetail(
             id=session.exec(
                 select(Team.id).where(Team.nombre == equipo_a_crear.nombre)
             ).first(),
@@ -80,10 +85,10 @@ class TeamQueries:
             )
         return equipo
 
-    def show_equipo(self, session: Session, id: int) -> EquipoConStats:
+    def show_equipo(self, session: Session, id: int) -> TeamDetail:
         equipo = self.look_team_by_id(session, id)
         integrantes_con_stats = self.crear_integrantes_con_stats(session, id)
-        equipo_con_stats = EquipoConStats(
+        equipo_con_stats = TeamDetail(
             id=equipo.id,
             nombre=equipo.nombre,
             generacion=self.find_gen(session, equipo.generation_id),
@@ -91,12 +96,12 @@ class TeamQueries:
         )
         return equipo_con_stats
 
-    def delete_equipo(self, session: Session, id) -> EquipoConStats:
+    def delete_equipo(self, session: Session, id) -> TeamDetail:
         equipo_show = self.show_equipo(session, id=id)
 
         for member_movement in session.exec(
-            select(Member_Movement)
-            .join(Member, Member_Movement.member_id == Member.global_id)
+            select(MemberMovement)
+            .join(Member, MemberMovement.member_id == Member.global_id)
             .where(Member.team_id == id)
         ):
             session.delete(member_movement)
@@ -107,7 +112,7 @@ class TeamQueries:
         session.commit()
         return equipo_show
 
-    def update_equipo(self, session: Session, id, nuevo_equipo: EquipoUpsert) -> Equipo:
+    def update_equipo(self, session: Session, id, nuevo_equipo: TeamWrite) -> TeamResponse:
         gen_verificada = self.find_gen(session, nuevo_equipo.id_generacion)
         equipo = self.look_team_by_id(session, id)
 
@@ -117,7 +122,7 @@ class TeamQueries:
             integrantes = []
 
         ids_pokemons_integrantes = []
-        integrantes_para_devolver: List[Integrante] = []
+        integrantes_para_devolver: List[MemberResponse] = []
 
         for integrante in integrantes:
             ids_pokemons_integrantes.append(integrante.pokemon_id)
@@ -130,12 +135,12 @@ class TeamQueries:
         pokemon_id_min_gen = (
             session.exec(
                 select(
-                    Generation_Pokemon.pokemon_id,
-                    func.min(Generation_Pokemon.generation_id.label("min_gen")),
+                    PokemonGeneration.pokemon_id,
+                    func.min(PokemonGeneration.generation_id.label("min_gen")),
                 )
-                .group_by(Generation_Pokemon.pokemon_id)
-                .order_by(Generation_Pokemon.generation_id)
-                .where(Generation_Pokemon.pokemon_id.in_(ids_pokemons_integrantes))
+                .group_by(PokemonGeneration.pokemon_id)
+                .order_by(PokemonGeneration.generation_id)
+                .where(PokemonGeneration.pokemon_id.in_(ids_pokemons_integrantes))
             ).all()
             if integrantes
             else []
@@ -160,8 +165,8 @@ class TeamQueries:
         for integrante in integrantes_para_devolver:
             for movimiento in integrante.movimientos:
                 min_gen = session.exec(
-                    select(Movements_Generation.generation_id).where(
-                        Movements_Generation.movement_id == movimiento.id
+                    select(MoveGeneration.generation_id).where(
+                        MoveGeneration.movement_id == movimiento.id
                     )
                 ).first()
                 if min_gen > equipo.generation_id:
@@ -174,14 +179,14 @@ class TeamQueries:
         session.commit()
         session.refresh(equipo)
 
-        return Equipo(
+        return TeamResponse(
             id=equipo.id,
             nombre=equipo.nombre,
             generacion=gen_verificada,
             integrantes=integrantes_para_devolver,
         )
 
-    def _build_list_query(self, filters: FiltrosEquipo):
+    def _build_list_query(self, filters: TeamFilters):
         constraint = []
         if filters:
             for key, val in filters.model_dump(

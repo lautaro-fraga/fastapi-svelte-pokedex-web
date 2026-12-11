@@ -59,3 +59,22 @@ These 6 failures are pre-existing in the untouched codebase and do not count aga
 - **V-BOOT & CORS** (`uvicorn main:app --port 8000` + `curl -sf http://localhost:8000/pokemon/1` + `OPTIONS /pokemon` preflight): **PASSED** (`V-BOOT OK`, `access-control-allow-origin: http://x`)
 - **No import side effects** (`python -c "import main"`): **PASSED** (`database.db` mtime unchanged)
 - **`sys.path` check** (`grep -rn "sys.path" backend --include="*.py" --exclude-dir=tests`): **PASSED** (0 matches)
+
+---
+
+## Phase 3 — Model simplification
+
+**Attempt:** 1/3  
+**Status:** PASSED (0 new failures; matches baseline)
+
+### Test Sync
+- Updated `backend/tests/test_equipos.py` (`test_create_equipo`, `test_update_equipo`) to assert `TeamCreate` and `TeamUpdate` instead of `TeamWrite`.
+
+### Commands & Results
+
+- **V-BE** (`cd backend && pipenv run pytest -q --tb=short`): **54 passed, 6 failed**, 0 warnings (11.75s) — exact same 6 pre-existing baseline failures
+- **Golden Contract** (`cd backend && pipenv run pytest tests/golden -q`): **8 passed**, 0 warnings (5.48s) — snapshots unchanged
+- **V-FE** (`cd frontend && npm run check && npm run build`): **PASSED** (`svelte-check`: 0 errors, 0 warnings; `vite build` succeeded)
+- **V-BOOT** (`uvicorn main:app --port 8000` + `curl -sf http://localhost:8000/pokemon/1`): **PASSED** (`V-BOOT OK`)
+- **OpenAPI paths** (`sorted(app.openapi()['paths'])`): **PASSED** (matches Phase 2 output exactly)
+- **Grep check** (`class Config|WithRelationships|basico|Simple_Pokemon`): **PASSED** (0 matches)

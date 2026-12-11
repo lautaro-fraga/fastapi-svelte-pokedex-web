@@ -1,7 +1,7 @@
 import sys
 import os
 
-from models.general import basico
+from schemas.common import NamedEntity as basico
 
 SCRIPT_PATH = os.path.dirname(os.path.abspath(__file__))
 models_dir = os.path.abspath(os.path.join(SCRIPT_PATH, ".."))
@@ -13,17 +13,17 @@ from fastapi.testclient import TestClient
 import pytest
 from core.dependencies import get_DAL
 from main import app
-from models.movimientos import Movimiento
-from models.integrantes import (
-    Integrante,
-    IntegranteUpsert,
-    MovimientoInput,
-    IntegranteUpdateInput,
+from schemas.move import MoveResponse as Movimiento
+from schemas.member import (
+    MemberResponse as Integrante,
+    MemberCreate as IntegranteUpsert,
+    MemberMoveCreate as MovimientoInput,
+    MemberUpdate as IntegranteUpdateInput,
 )
 from database import Database
 from tests.mock_utils import mock_session
 from fastapi import HTTPException, status
-from models.pokemones import Simple_Pokemon
+from schemas.pokemon import PokemonSummary as Simple_Pokemon
 
 
 client = TestClient(app)

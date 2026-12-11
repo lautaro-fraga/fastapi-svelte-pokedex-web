@@ -5,11 +5,15 @@ SCRIPT_PATH = os.path.dirname(os.path.abspath(__file__))
 models_dir = os.path.abspath(os.path.join(SCRIPT_PATH, ".."))
 sys.path.insert(1, models_dir)
 
-from models.equipos import EquipoShow, Equipo, EquipoUpsert
-from models.general import basico
-from models.integrantes import Integrante
-from models.pokemones import Simple_Pokemon
-from models.movimientos import Movimiento
+from schemas.team import (
+    TeamSummary as EquipoShow,
+    TeamResponse as Equipo,
+    TeamWrite as EquipoUpsert,
+)
+from schemas.common import NamedEntity as basico
+from schemas.member import MemberResponse as Integrante
+from schemas.pokemon import PokemonSummary as Simple_Pokemon
+from schemas.move import MoveResponse as Movimiento
 from database.seed.csv_loader import construct_database
 
 pokedex, movimientos = construct_database()
