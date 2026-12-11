@@ -28,3 +28,18 @@ These 6 failures are pre-existing in the untouched codebase and do not count aga
    - Line 205: `assert response.status_code == 404` -> got `200 OK`
 6. `tests/test_dbequipos.py::TestDatabase::test_update_no_existente`
    - Line 119-120: `with pytest.raises(HTTPException, match="404: Equipo not found"):` raised `404: Generación no encontrada` instead (`database/database.py:752` checks generation before team)
+
+---
+
+## Phase 1 — Remove dead code ("Who's That Pokémon")
+
+**Attempt:** 1/3  
+**Status:** PASSED (0 new failures; matches baseline)
+
+### Commands & Results
+
+- **Grep leftover check** (`who'?s that|whos_that|/random|brillo|class="pokeball"`): **PASSED** (0 matches)
+- **V-FE** (`cd frontend && npm run check && npm run build`): **PASSED** (`svelte-check`: 0 errors, 0 warnings; `vite build` succeeded; `/random` route and `/whos_that_pokemon.jpg` warning removed)
+- **V-BE** (`cd backend && pipenv run pytest -q --tb=short`): **54 passed, 6 failed**, 5 warnings (12.47s) — exact same 6 pre-existing baseline failures
+- **Golden Contract** (`cd backend && pipenv run pytest tests/golden -q`): **8 passed**, 5 warnings (5.46s)
+- **V-BOOT** (`uvicorn main:app --port 8000` + `curl -sf http://localhost:8000/pokemon/1`): **PASSED** (`V-BOOT OK`)

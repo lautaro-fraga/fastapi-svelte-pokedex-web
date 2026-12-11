@@ -100,13 +100,13 @@ flowchart LR
 
 ## Phase 1 — Remove dead code ("Who's That Pokémon")
 
-- [ ] **1.1 Delete the `/random` route** — *Programmer*
+- [x] **1.1 Delete the `/random` route** — *Programmer*
   - [DELETE] `frontend/src/routes/random/+page.svelte` (and the empty `random/` directory)
-- [ ] **1.2 Remove the navbar entry** — *Programmer*
+- [x] **1.2 Remove the navbar entry** — *Programmer*
   - [MODIFY] `frontend/src/lib/navbar.svelte`: delete `<li><a href="/random" class="dropdown-link">???</a></li>`
-- [ ] **1.3 Prune the now-unused CSS** — *Programmer*
+- [x] **1.3 Prune the now-unused CSS** — *Programmer*
   - [MODIFY] `frontend/src/lib/pokeball.css`: delete `.body`, `.pokeball`, `.pokeball::before/::after`, `.pokeball .brillo`, `.pokeball:hover`. **Keep** `.pokeball-home`, `.pokeball-home:hover` and `@keyframes shake` (used by the home page).
-- [ ] **1.4 Confirm there are no leftovers in assets or backend** — *Programmer*
+- [x] **1.4 Confirm there are no leftovers in assets or backend** — *Programmer*
   - `whos_that_pokemon.jpg` doesn't exist in `static/`, so there is nothing to delete. The backend has no related endpoints, services or models, so it needs no changes. Record both facts in the commit message.
   - ✅ `grep -rniE "who'?s that|whos_that|/random|brillo|class=\"pokeball\"" frontend/src backend --include=*.{svelte,js,ts,css,py}` → no matches
 - [ ] **1.5 Validate and commit** — *Tester → Programmer*

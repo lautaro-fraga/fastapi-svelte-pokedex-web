@@ -36,7 +36,6 @@
                 <ul class="dropdown-menu">
                     <li><a href="/generaciones" class="dropdown-link">Generaciones</a></li>
                     <li><a href="/tipos" class="dropdown-link">Tipos</a></li>
-                    <li><a href="/random" class="dropdown-link">???</a></li>
                 </ul>
             </li>
         </ul>
