@@ -10,6 +10,15 @@ from fastapi import HTTPException
 from sqlmodel import Session
 
 from database import Database
+from models import (
+    Generation,
+    Move,
+    MoveGeneration,
+    MoveType,
+    Pokemon,
+    PokemonGeneration,
+    PokemonMoveMethod,
+)
 from schemas.member import MemberCreate, MemberMoveCreate, MemberUpdate
 from schemas.team import TeamWrite
 
@@ -214,3 +223,114 @@ class TestDBMember:
         except HTTPException as e:
             assert e.status_code == 404
             assert str(e.detail) == "Member not found"
+
+    def test_freed_slot_ids_get_reused(self, session: Session, db: Database):
+        team = db.create_team(session, TeamWrite(name="Slot Team", generation_id=1))
+        m1 = db.add_member(session, team.id, MemberCreate(pokemon_id=3, nickname="One"))
+        m2 = db.add_member(session, team.id, MemberCreate(pokemon_id=3, nickname="Two"))
+        assert (m1.id, m2.id) == (1, 2)
+
+        db.delete_member(session, team.id, 1)
+        m_reused = db.add_member(
+            session, team.id, MemberCreate(pokemon_id=3, nickname="Reused")
+        )
+        assert m_reused.id == 1
+
+    def test_add_member_later_generation_raises_400(
+        self, session: Session, db: Database
+    ):
+        session.add(Generation(id=5, name="Generación V"))
+        session.add(
+            Pokemon(
+                id=591,
+                name="amoonguss",
+                image="url-591",
+                height=0.6,
+                weight=10.5,
+                attack=85,
+                defense=70,
+                special_attack=85,
+                special_defense=80,
+                speed=30,
+                hp=114,
+            )
+        )
+        session.add(PokemonGeneration(pokemon_id=591, generation_id=5))
+        session.commit()
+
+        team = db.create_team(session, TeamWrite(name="Gen1 Team", generation_id=1))
+        with pytest.raises(HTTPException) as exc_info:
+            db.add_member(session, team.id, MemberCreate(pokemon_id=591, nickname="Late"))
+        assert exc_info.value.status_code == 400
+        assert exc_info.value.detail == "Pokemon is not valid for this generation"
+
+    def test_add_move_duplicate_and_later_generation(
+        self, session: Session, db: Database
+    ):
+        session.add(Generation(id=2, name="Generación II"))
+        session.add(
+            Move(
+                id=301,
+                name="Late Move",
+                category="físico",
+                power=50,
+                accuracy=100,
+                power_points=10,
+                effect="Test",
+            )
+        )
+        session.add(MoveGeneration(move_id=301, generation_id=2))
+        session.add(MoveType(move_id=301, type_id=12))
+        session.add(PokemonMoveMethod(move_id=301, method_id=1, pokemon_id=3))
+        session.commit()
+
+        team = db.create_team(session, TeamWrite(name="Move Validation", generation_id=1))
+        member = db.add_member(session, team.id, MemberCreate(pokemon_id=3, nickname="V"))
+        db.add_move_to_member(session, team.id, member.id, MemberMoveCreate(move_id=230))
+
+        with pytest.raises(HTTPException) as exc_dup:
+            db.add_move_to_member(
+                session, team.id, member.id, MemberMoveCreate(move_id=230)
+            )
+        assert exc_dup.value.status_code == 400
+        assert exc_dup.value.detail == "Member already knows this move"
+
+        with pytest.raises(HTTPException) as exc_gen:
+            db.add_move_to_member(
+                session, team.id, member.id, MemberMoveCreate(move_id=301)
+            )
+        assert exc_gen.value.status_code == 400
+        assert exc_gen.value.detail == "Move does not belong to the team's generation"
+
+    def test_update_member_duplicates_and_clear_moves(
+        self, session: Session, db: Database
+    ):
+        team = db.create_team(session, TeamWrite(name="Update Moves", generation_id=1))
+        member = db.add_member(session, team.id, MemberCreate(pokemon_id=3, nickname="V"))
+        db.add_move_to_member(session, team.id, member.id, MemberMoveCreate(move_id=230))
+
+        with pytest.raises(HTTPException) as exc_dup:
+            db.update_member(
+                session,
+                team.id,
+                member.id,
+                MemberUpdate(nickname="V", moves=[230, 230]),
+            )
+        assert exc_dup.value.status_code == 400
+        assert exc_dup.value.detail == "A member cannot have the same move twice"
+
+        cleared = db.update_member(
+            session, team.id, member.id, MemberUpdate(nickname="V2", moves=[])
+        )
+        assert cleared.nickname == "V2"
+        assert cleared.moves == []
+
+    @pytest.mark.xfail(
+        reason="F9: MemberUpdate with moves=None bypasses Pydantic if constructed and crashes on len(None)",
+        strict=True,
+    )
+    def test_update_member_moves_none_crashes(self, session: Session, db: Database):
+        team = db.create_team(session, TeamWrite(name="None Moves", generation_id=1))
+        member = db.add_member(session, team.id, MemberCreate(pokemon_id=3, nickname="V"))
+        payload = MemberUpdate.model_construct(nickname="V", moves=None)
+        db.update_member(session, team.id, member.id, payload)

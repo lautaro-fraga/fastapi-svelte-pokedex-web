@@ -7,6 +7,8 @@ import pytest
 from sqlmodel import Session, SQLModel, create_engine
 from sqlmodel.pool import StaticPool
 
+from database.seed.seeder import Seeder
+
 from models import (
     Generation,
     Method,
@@ -78,4 +80,24 @@ def session(engine):
         session.add(PokemonType(type_id=12, pokemon_id=3))
         session.add(PokemonType(type_id=4, pokemon_id=3))
         session.commit()
+        yield session
+
+
+@pytest.fixture(scope="session")
+def seeded_engine():
+    """Session-scoped in-memory SQLite engine seeded from CSVs."""
+    engine = create_engine(
+        "sqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    SQLModel.metadata.create_all(engine)
+    Seeder(engine=engine).seed_if_needed()
+    return engine
+
+
+@pytest.fixture()
+def seeded_session(seeded_engine):
+    """Function-scoped SQLModel session bound to the seeded in-memory engine."""
+    with Session(seeded_engine) as session:
         yield session

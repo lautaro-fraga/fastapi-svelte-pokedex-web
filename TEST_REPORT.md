@@ -99,3 +99,41 @@ These 6 failures are pre-existing in the untouched codebase and do not count aga
 - **V-BOOT & 404 check** (`uvicorn main:app --port 8000` + `curl /pokemon/1` + `curl /teams/` + `curl /equipos/`): **PASSED** (`V-BOOT_OK`, `/teams/` 200, `/equipos/` 404)
 - **Spanish leftovers grep** (`backend/` & `frontend/src/`): **PASSED** (0 matches)
 - **Spanish/legacy filenames check** (`backend/` & `frontend/src/`): **PASSED** (0 matches)
+
+---
+
+## Phase 5 — Test audit and expansion (Tester)
+
+**Attempt:** 1/3  
+**Status:** PASSED (0 new failures; coverage gate **96% >= 80%**)
+
+### New & Extended Test Suites
+- **Unit (`tests/unit/`):**
+  - `test_schemas.py`: `TeamCreate`/`TeamUpdate`, `MemberUpdate`, `Stats`, `MoveResponse.type` union (`NamedEntity` / `"NOT AVAILABLE"`), `TeamFilters` bounds, `PokemonDetail` defaults.
+  - `test_config.py`: `Settings` defaults and env var parsing (`POKEDEX_DB_PATH`, `POKEDEX_DB_ECHO`, `POKEDEX_RESET_DB`, `POKEDEX_CORS_ORIGINS`).
+  - `test_app_factory.py`: no import side effects, `create_app()` OpenAPI paths, CORS preflight, `lifespan` execution order.
+- **Database & Seed (`tests/db/`, `tests/test_team_queries.py`, `tests/test_member_queries.py`):**
+  - `test_pokemon_queries.py`: `list_pokemon`, `get_pokemon` (weaknesses, evolutions/pre-evolutions, machine/level/egg moves by method ID — F7 regression, unknown ID → `[]`), `search_pokemon`.
+  - `test_move_queries.py`: `query_moves` pagination/filters, `get_move_detail` grouping, `MoveType` FK target `type.id` (F6 regression).
+  - `test_type_generation_queries.py`: `list_types` with weaknesses, `list_generations` ordering, `get_generation` 404.
+  - `test_team_queries.py` (extended): name/id filters, `member_count`, duplicate name 400, generation downgrade rejection for members/moves, `MemberMove` cleanup on delete.
+  - `test_member_queries.py` (extended): slot reuse, later-generation Pokemon rejection, duplicate/later-generation moves, `moves=[]` clear, `moves=None` documented as `xfail`.
+  - `test_seed.py`: `csv_loader` counts (1092 Pokémon, method IDs `{1, 2, 3, 4}`) and `Seeder.seed_if_needed()` idempotency.
+- **Routes & Integration (`tests/routes/`, `tests/integration/`):**
+  - `test_pokemon_routes.py`, `test_move_routes.py`, `test_generation_routes.py`, `test_type_routes.py`.
+  - `test_team_flow.py`: full seeded E2E team lifecycle (create → 6 members → add move → invalid/valid generation change → edit member → delete member → show → delete team).
+
+### Commands & Results
+
+- **Full Suite + Coverage** (`cd backend && pipenv run coverage run -m pytest -q --tb=short`): **97 passed, 1 xfailed, 6 failed** (exact 6 pre-existing baseline failures)
+- **Coverage Report** (`coverage report --fail-under=80 --include="core/*,database/*,routes/*,schemas/*,models/*"`): **96% TOTAL** (1191 stmts, 51 missed)
+  - `core/`: `config.py` 100%, `lifespan.py` 100%, `middleware.py` 100%, `dependencies.py` 67%
+  - `database/`: `queries/*` 94%–100%, `seed/*` 94%–98%, `engine.py` 48%
+  - `models/`: **100%**
+  - `routes/`: **100%**
+  - `schemas/`: **100%**
+
+### Known Production Bugs Left for Programmer (F9)
+1. `MemberQueries.update_member` crashes with `TypeError: object of type 'NoneType' has no len()` if `MemberUpdate` is constructed with `moves=None` (documented via `@pytest.mark.xfail` in `test_member_queries.py`).
+2. `GET /pokemon/{id}` and `GET /pokemon` search endpoints return `200 []` instead of `404` when no Pokémon match (5 pre-existing baseline failures in `test_pokemon_move_generation.py`).
+3. `TeamQueries.update_team` validates `get_generation` before `get_team_or_404`, returning `404: Generation not found` instead of `404: Team not found` when both are missing (`test_update_non_existent` in `test_team_queries.py`).
