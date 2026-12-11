@@ -5,25 +5,24 @@ from schemas.common import NamedEntity, TypeWithWeaknesses
 
 
 class TypeQueries:
-    def get_tipos(self, session: Session) -> list[TypeWithWeaknesses]:
-        tipos = session.exec(select(Type).order_by(Type.id)).all()
-        relaciones = session.exec(
-            select(TypeWeakness.type_id, Type.id, Type.nombre).join(
+    def list_types(self, session: Session) -> list[TypeWithWeaknesses]:
+        types = session.exec(select(Type).order_by(Type.id)).all()
+        relations = session.exec(
+            select(TypeWeakness.type_id, Type.id, Type.name).join(
                 Type, Type.id == TypeWeakness.weakness_id
             )
         ).all()
 
-        tipos_con_debilidades = []
-        for tipo in tipos:
-            tipos_con_debilidades.append(
-                TypeWithWeaknesses(id=tipo.id, nombre=tipo.nombre, debilidades=[])
-            )
+        types_with_weaknesses = [
+            TypeWithWeaknesses(id=item.id, name=item.name, weaknesses=[])
+            for item in types
+        ]
 
-        for tipo in tipos_con_debilidades:
-            for id_tipo, id_debilidad, nombre_debilidad in relaciones:
-                if tipo.id == id_tipo:
-                    tipo.debilidades.append(
-                        NamedEntity(id=id_debilidad, nombre=nombre_debilidad)
+        for entry in types_with_weaknesses:
+            for type_id, weakness_id, weakness_name in relations:
+                if entry.id == type_id:
+                    entry.weaknesses.append(
+                        NamedEntity(id=weakness_id, name=weakness_name)
                     )
 
-        return tipos_con_debilidades
+        return types_with_weaknesses

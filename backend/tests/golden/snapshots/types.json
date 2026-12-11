@@ -1,0 +1,324 @@
+[
+  {
+    "id": 1,
+    "name": "Normal",
+    "weaknesses": [
+      {
+        "id": 2,
+        "name": "Lucha"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Lucha",
+    "weaknesses": [
+      {
+        "id": 3,
+        "name": "Volador"
+      },
+      {
+        "id": 14,
+        "name": "Psíquico"
+      },
+      {
+        "id": 18,
+        "name": "Hada"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Volador",
+    "weaknesses": [
+      {
+        "id": 6,
+        "name": "Roca"
+      },
+      {
+        "id": 13,
+        "name": "Eléctrico"
+      },
+      {
+        "id": 15,
+        "name": "Hielo"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Veneno",
+    "weaknesses": [
+      {
+        "id": 5,
+        "name": "Tierra"
+      },
+      {
+        "id": 14,
+        "name": "Psíquico"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Tierra",
+    "weaknesses": [
+      {
+        "id": 11,
+        "name": "Agua"
+      },
+      {
+        "id": 12,
+        "name": "Planta"
+      },
+      {
+        "id": 15,
+        "name": "Hielo"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Roca",
+    "weaknesses": [
+      {
+        "id": 2,
+        "name": "Lucha"
+      },
+      {
+        "id": 5,
+        "name": "Tierra"
+      },
+      {
+        "id": 9,
+        "name": "Acero"
+      },
+      {
+        "id": 11,
+        "name": "Agua"
+      },
+      {
+        "id": 12,
+        "name": "Planta"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Bicho",
+    "weaknesses": [
+      {
+        "id": 3,
+        "name": "Volador"
+      },
+      {
+        "id": 6,
+        "name": "Roca"
+      },
+      {
+        "id": 10,
+        "name": "Fuego"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Fantasma",
+    "weaknesses": [
+      {
+        "id": 8,
+        "name": "Fantasma"
+      },
+      {
+        "id": 17,
+        "name": "Siniestro"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Acero",
+    "weaknesses": [
+      {
+        "id": 2,
+        "name": "Lucha"
+      },
+      {
+        "id": 5,
+        "name": "Tierra"
+      },
+      {
+        "id": 10,
+        "name": "Fuego"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Fuego",
+    "weaknesses": [
+      {
+        "id": 5,
+        "name": "Tierra"
+      },
+      {
+        "id": 6,
+        "name": "Roca"
+      },
+      {
+        "id": 11,
+        "name": "Agua"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Agua",
+    "weaknesses": [
+      {
+        "id": 12,
+        "name": "Planta"
+      },
+      {
+        "id": 13,
+        "name": "Eléctrico"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Planta",
+    "weaknesses": [
+      {
+        "id": 3,
+        "name": "Volador"
+      },
+      {
+        "id": 4,
+        "name": "Veneno"
+      },
+      {
+        "id": 7,
+        "name": "Bicho"
+      },
+      {
+        "id": 10,
+        "name": "Fuego"
+      },
+      {
+        "id": 15,
+        "name": "Hielo"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Eléctrico",
+    "weaknesses": [
+      {
+        "id": 5,
+        "name": "Tierra"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Psíquico",
+    "weaknesses": [
+      {
+        "id": 7,
+        "name": "Bicho"
+      },
+      {
+        "id": 8,
+        "name": "Fantasma"
+      },
+      {
+        "id": 17,
+        "name": "Siniestro"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Hielo",
+    "weaknesses": [
+      {
+        "id": 2,
+        "name": "Lucha"
+      },
+      {
+        "id": 6,
+        "name": "Roca"
+      },
+      {
+        "id": 9,
+        "name": "Acero"
+      },
+      {
+        "id": 10,
+        "name": "Fuego"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Dragón",
+    "weaknesses": [
+      {
+        "id": 15,
+        "name": "Hielo"
+      },
+      {
+        "id": 16,
+        "name": "Dragón"
+      },
+      {
+        "id": 18,
+        "name": "Hada"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Siniestro",
+    "weaknesses": [
+      {
+        "id": 2,
+        "name": "Lucha"
+      },
+      {
+        "id": 7,
+        "name": "Bicho"
+      },
+      {
+        "id": 18,
+        "name": "Hada"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Hada",
+    "weaknesses": [
+      {
+        "id": 4,
+        "name": "Veneno"
+      },
+      {
+        "id": 9,
+        "name": "Acero"
+      }
+    ]
+  },
+  {
+    "id": 10001,
+    "name": "???",
+    "weaknesses": []
+  },
+  {
+    "id": 10002,
+    "name": "Shadow",
+    "weaknesses": []
+  }
+]

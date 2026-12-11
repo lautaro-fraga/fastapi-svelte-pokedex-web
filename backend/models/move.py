@@ -1,13 +1,13 @@
 from sqlmodel import Field, SQLModel
 
 
-class Movement(SQLModel, table=True):
-    __tablename__ = "movement"
+class Move(SQLModel, table=True):
+    __tablename__ = "move"
 
     id: int = Field(primary_key=True)
-    nombre: str
-    categoria: str
-    potencia: int
-    precision: int
-    puntos_de_poder: int
-    efecto: str
+    name: str
+    category: str
+    power: int
+    accuracy: int
+    power_points: int
+    effect: str

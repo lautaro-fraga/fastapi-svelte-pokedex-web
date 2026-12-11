@@ -1,15 +1,15 @@
 from fastapi import APIRouter
 
-from routes import equipos, generaciones, integrantes, movimientos, pokemones, tipos
+from routes import generations, members, moves, pokemon, teams, types
 
 api_router = APIRouter()
-api_router.include_router(generaciones.router_generación, tags=["Generaciones"])
-api_router.include_router(movimientos.router_mov, tags=["Movimientos"])
-api_router.include_router(pokemones.router_pok, tags=["Pokemons"])
-api_router.include_router(equipos.router_equipo, tags=["Equipos"])
+api_router.include_router(generations.router, tags=["Generations"])
+api_router.include_router(moves.router, tags=["Moves"])
+api_router.include_router(pokemon.router, tags=["Pokemon"])
+api_router.include_router(teams.router, tags=["Teams"])
 api_router.include_router(
-    integrantes.router_int,
-    prefix="/equipos/{id_equipo}/integrantes",
-    tags=["integrantes"],
+    members.router,
+    prefix="/teams/{team_id}/members",
+    tags=["Members"],
 )
-api_router.include_router(tipos.router_tipos, prefix="/tipos", tags=["Tipos"])
+api_router.include_router(types.router, prefix="/types", tags=["Types"])

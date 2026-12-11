@@ -1,3 +1,3 @@
-from database.seed.seeder import SeedDB
+from database.seed.seeder import SeedDB, Seeder
 
-__all__ = ["SeedDB"]
+__all__ = ["SeedDB", "Seeder"]

@@ -1,0 +1,17 @@
+meta {
+  name: assign-move
+  type: http
+  seq: 9
+}
+
+post {
+  url: http://localhost:8000/teams/1/members/1/moves
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+      "move_id": 228
+  }
+}

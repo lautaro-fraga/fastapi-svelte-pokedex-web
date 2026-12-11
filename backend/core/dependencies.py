@@ -16,7 +16,7 @@ def init_data_access_layer() -> Database:
     return _database_instance
 
 
-def get_DAL() -> Database:
+def get_database() -> Database:
     global _database_instance
     if _database_instance is None:
         _database_instance = Database()
@@ -24,4 +24,4 @@ def get_DAL() -> Database:
 
 
 SessionDep = Annotated[Session, Depends(get_session)]
-DatabaseDep = Annotated[Database, Depends(get_DAL)]
+DatabaseDep = Annotated[Database, Depends(get_database)]

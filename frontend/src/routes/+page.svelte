@@ -2,15 +2,15 @@
     import "$lib/header-style.css";
     import "$lib/pokeball.css"
 
-    function irAPokemonRandom() {
-        const primerRango = Math.random() < 0.9;
+    function goToRandomPokemon() {
+        const usePrimaryRange = Math.random() < 0.9;
         let id;
-        if (primerRango) {
+        if (usePrimaryRange) {
             id = Math.floor(Math.random() * 898) + 1;
         } else {
             id = Math.floor(Math.random() * 194) + 10000;
         }
-        window.location.href = `/pokemon/${id}`
+        window.location.href = `/pokemon/${id}`;
     }
 </script>
 
@@ -23,7 +23,7 @@
         </a> to read the documentation and code
     </p>
 
-    <button class="pokeball-home" type="button" on:click={irAPokemonRandom} title="???" aria-label="Ir a Pokemon">
+    <button class="pokeball-home" type="button" on:click={goToRandomPokemon} title="Random Pokemon" aria-label="Go to random Pokemon">
         <img
             src="/POKEBALL.png"
             alt="Pokeball IMG"

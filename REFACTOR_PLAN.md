@@ -385,14 +385,14 @@ Goal: all code, comments, file names, API paths, JSON fields, DB columns and UI 
 
 ### Tasks — Backend
 
-- [ ] **4.1 ORM to English** — *Programmer*
+- [x] **4.1 ORM to English** — *Programmer*
   - [MODIFY] `backend/models/{pokemon,move,team,links}.py`: columns and `__tablename__` per the mapping; `Movement` → `Move`, `MemberMovement` → `MemberMove`
-- [ ] **4.2 Constants and method lookup by ID** — *Programmer*
+- [x] **4.2 Constants and method lookup by ID** — *Programmer*
   - [MODIFY] `backend/constants.py`: English values (`NAME = "name"`, …); remove unused `WEAKNESS_SEEN`, `EGG`, `MACHINE`, `LEVEL`
   - Fix F7: `MOVE_METHOD_ID_TO_KEY = {LEVEL_ID: LEVEL_MOVES, EGG_ID: EGG_MOVES, MACHINE_ID: MACHINE_MOVES}`. Queries select `Method.id` instead of `Method.nombre`.
-- [ ] **4.3 Schema fields to English** — *Programmer*
+- [x] **4.3 Schema fields to English** — *Programmer*
   - [MODIFY] `backend/schemas/*.py` per the JSON mapping
-- [ ] **4.4 Query layer identifiers** — *Programmer*
+- [x] **4.4 Query layer identifiers** — *Programmer*
   - [MODIFY] `backend/database/queries/*.py`, `backend/database/repository.py`, `backend/core/dependencies.py`
 
   | Old | New | Old | New |
@@ -407,39 +407,39 @@ Goal: all code, comments, file names, API paths, JSON fields, DB columns and UI 
   | `update_equipo` / `delete_equipo` | `update_team` / `delete_team` | `editar_integrante_equipo` / `eliminar_integrante_equipo` | `update_member` / `delete_member` |
   | `existe_nombre_equipo` / `look_team_by_id` | `ensure_team_name_available` / `get_team_or_404` | `devolver_integrante` / `crear_integrantes_con_stats` | `build_member_response` / `build_members_with_stats` |
   | `get_DAL` | `get_database` | local vars `equipo`, `integrante`, `movimiento`, … | `team`, `member`, `move`, … |
-- [ ] **4.5 Routes to English** — *Programmer*
+- [x] **4.5 Routes to English** — *Programmer*
   - [MOVE] `routes/equipos.py` → `routes/teams.py`, `routes/integrantes.py` → `routes/members.py`, `routes/movimientos.py` → `routes/moves.py`, `routes/pokemones.py` → `routes/pokemon.py`, `routes/generaciones.py` → `routes/generations.py`, `routes/tipos.py` → `routes/types.py`
   - Paths, params, handler names (`list` / `show` / `create` → `list_teams` / `get_team` / `create_team`; also avoids shadowing the built-in `list`), router variables (`router_generación` → `router`), English tags
   - [MODIFY] `routes/api_router.py`
-- [ ] **4.6 Error messages to English** — *Programmer*
+- [x] **4.6 Error messages to English** — *Programmer*
   - e.g. `"Equipo no encontrado"` → `"Team not found"`, `"Ya existe un equipo con ese nombre"` → `"A team with that name already exists"`, `"El equipo ya tiene 6 integrantes"` → `"Team already has 6 members"`, `"SOLO caracteres alfabéticos para NOMBRE"` → `"partial_name must contain only letters"`. Same for every `HTTPException.detail` in `queries/*` and `routes/*`.
-- [ ] **4.7 Docstrings and comments to English** — *Programmer*
+- [x] **4.7 Docstrings and comments to English** — *Programmer*
   - [MODIFY] all of `backend/**/*.py` except `tests/`, including `database/seed/{seeder,csv_loader}.py` (`dic_movimientos` → `moves_by_id`, …)
-- [ ] **4.8 Remove Alembic** — *Programmer*
+- [x] **4.8 Remove Alembic** — *Programmer*
   - [DELETE] `backend/alembic/`, `backend/alembic.ini`
   - [MODIFY] `backend/Pipfile`: remove `alembic`, then `pipenv lock`
-- [ ] **4.9 Regenerate the database** — *Programmer*
+- [x] **4.9 Regenerate the database** — *Programmer*
   - `rm backend/database.db`, then run **V-BOOT**. The first start re-seeds from the CSVs.
-- [ ] **4.10 Bruno collection** — *Programmer*
+- [x] **4.10 Bruno collection** — *Programmer*
   - [MOVE] `backend/bruno/equipos/` → `teams/`, `generaciones/` → `generations/`, `movimientos/` → `moves/`
   - Rename requests to kebab-case (`asignar movimiento.bru` → `assign-move.bru`, `create integrante.bru` → `create-member.bru`, …)
   - Update URLs and JSON bodies
 
 ### Tasks — Frontend
 
-- [ ] **4.11 Route directories** — *Programmer*
+- [x] **4.11 Route directories** — *Programmer*
   - [MOVE] `src/routes/equipos/**` → `src/routes/teams/**`, `movimientos/**` → `moves/**`, `generaciones/**` → `generations/**`, `tipos/**` → `types/**` (reserved `+page.*` filenames stay)
-- [ ] **4.12 `$lib` reorganization** — *Programmer*
+- [x] **4.12 `$lib` reorganization** — *Programmer*
   - [MOVE] `lib/components/NotFound.svelte` → `lib/components/not-found.svelte`, `lib/navbar.svelte` → `lib/components/navbar.svelte`
   - [NEW] `lib/api.js` with `export const API_BASE_URL = "http://localhost:8000"`. It replaces the 21 hardcoded URLs, which currently mix `localhost` and `127.0.0.1`.
   - [DELETE] `lib/index.ts` (only holds the scaffold comment)
-- [ ] **4.13 Pages and components** — *Programmer*
+- [x] **4.13 Pages and components** — *Programmer*
   - [MODIFY] every `+page.svelte` / `+page.server.js`, `typeahead.svelte`, `pagination.svelte`, `navbar.svelte`, `+layout.svelte`
   - Fetch URLs, JSON field access (`.nombre` × 61, `.integrantes` × 28, …), form-action field names, identifiers (`irAPokemonRandom` → `goToRandomPokemon`), Spanish CSS class names
   - Navbar links: `/movimientos` → `/moves`, `/movimientos/0` → `/moves/0`, `/equipos` → `/teams`, `/generaciones` → `/generations`, `/tipos` → `/types`
-- [ ] **4.14 UI text to English** — *Programmer*
+- [x] **4.14 UI text to English** — *Programmer*
   - `Inicio` → `Home`, `Volver` → `Back`, `Movimientos` → `Moves`, `Equipos` → `Teams`, `Ver` → `Browse`, `Buscar` → `Search`, `Generaciones` → `Generations`, `Tipos` → `Types`, and all `aria-label`/`alt` text and messages
-- [ ] **4.15 Package metadata** — *Programmer*
+- [x] **4.15 Package metadata** — *Programmer*
   - [MODIFY] `frontend/package.json`: `"name": "pokedex-frontend"`, then `npm install` to refresh `package-lock.json`
 
 ### Tasks — Tests & validation

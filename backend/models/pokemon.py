@@ -5,16 +5,16 @@ class Pokemon(SQLModel, table=True):
     __tablename__ = "pokemon"
 
     id: int = Field(primary_key=True)
-    nombre: str = Field(unique=True)
-    imagen: str = Field(unique=True)
-    altura: int
-    peso: int
-    Ataque: int
-    Defensa: int
-    Ataque_Especial: int
-    Defensa_Especial: int
-    HP: int
-    Velocidad: int
+    name: str = Field(unique=True)
+    image: str = Field(unique=True)
+    height: int
+    weight: int
+    attack: int
+    defense: int
+    special_attack: int
+    special_defense: int
+    hp: int
+    speed: int
 
 
 class PokemonEvolution(SQLModel, table=True):
@@ -28,14 +28,14 @@ class Ability(SQLModel, table=True):
     __tablename__ = "ability"
 
     id: int = Field(primary_key=True)
-    nombre: str
+    name: str
 
 
 class Type(SQLModel, table=True):
     __tablename__ = "type"
 
     id: int = Field(primary_key=True)
-    nombre: str = Field(unique=True)
+    name: str = Field(unique=True)
 
 
 class TypeWeakness(SQLModel, table=True):
@@ -49,11 +49,11 @@ class Generation(SQLModel, table=True):
     __tablename__ = "generation"
 
     id: int = Field(primary_key=True)
-    nombre: str = Field(unique=True)
+    name: str = Field(unique=True)
 
 
 class Method(SQLModel, table=True):
     __tablename__ = "method"
 
     id: int = Field(primary_key=True)  # 1, 2, 4 -> level, egg, machine
-    nombre: str = Field(unique=True)
+    name: str = Field(unique=True)

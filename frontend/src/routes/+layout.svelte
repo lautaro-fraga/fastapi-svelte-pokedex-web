@@ -1,5 +1,5 @@
 <script>
-    import NavBar from "$lib/navbar.svelte"
+    import NavBar from "$lib/components/navbar.svelte"
 </script>
 
 <div class="app">

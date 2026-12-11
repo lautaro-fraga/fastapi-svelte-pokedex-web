@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "name": "Generación I"
+  },
+  {
+    "id": 2,
+    "name": "Generación II"
+  },
+  {
+    "id": 3,
+    "name": "Generación III"
+  },
+  {
+    "id": 4,
+    "name": "Generación IV"
+  },
+  {
+    "id": 5,
+    "name": "Generación V"
+  },
+  {
+    "id": 6,
+    "name": "Generación VI"
+  },
+  {
+    "id": 7,
+    "name": "Generación VII"
+  },
+  {
+    "id": 8,
+    "name": "Generación VIII"
+  }
+]

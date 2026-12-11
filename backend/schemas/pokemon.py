@@ -1,23 +1,21 @@
 from typing import List, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 from schemas.common import NamedEntity, TypeWithWeaknesses
 
 
 class Stats(BaseModel):
-    model_config = ConfigDict(alias_generator=str.lower, populate_by_name=True)
-
-    Ataque: int
-    Defensa: int
-    Ataque_Especial: int
-    Defensa_Especial: int
-    HP: int = Field(alias="HP")
-    Velocidad: int
+    attack: int
+    defense: int
+    special_attack: int
+    special_defense: int
+    hp: int
+    speed: int
 
 
 class PokemonBase(NamedEntity):
-    imagen: str
+    image: str
 
 
 class PokemonEvolution(PokemonBase):
@@ -27,29 +25,29 @@ class PokemonEvolution(PokemonBase):
 class PokemonSummary(PokemonBase):
     model_config = ConfigDict(extra="ignore")
 
-    tipos: List[NamedEntity]
-    generaciones: List[NamedEntity] = []
+    types: List[NamedEntity]
+    generations: List[NamedEntity] = []
 
 
 class PokemonWithStats(PokemonSummary):
-    estadisticas: Stats
+    stats: Stats
 
 
 class PokemonForMove(PokemonBase):
     model_config = ConfigDict(extra="ignore")
 
-    altura: float
-    peso: float
+    height: float
+    weight: float
 
 
 from schemas.move import MoveResponse  # noqa: E402
 
 
 class PokemonDetail(PokemonWithStats, PokemonForMove):
-    tipos: List[TypeWithWeaknesses] = []
-    habilidades: List[NamedEntity]
-    evoluciones: List[PokemonEvolution] = []
-    involuciones: List[PokemonEvolution] = []
-    movimientos_huevo: Optional[List[MoveResponse]] = []
-    movimientos_maquina: Optional[List[MoveResponse]] = []
-    movimientos_nivel: Optional[List[MoveResponse]] = []
+    types: List[TypeWithWeaknesses] = []
+    abilities: List[NamedEntity]
+    evolutions: List[PokemonEvolution] = []
+    pre_evolutions: List[PokemonEvolution] = []
+    egg_moves: Optional[List[MoveResponse]] = []
+    machine_moves: Optional[List[MoveResponse]] = []
+    level_moves: Optional[List[MoveResponse]] = []

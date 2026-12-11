@@ -3,14 +3,14 @@ from pydantic import BaseModel
 
 class NamedEntity(BaseModel):
     id: int
-    nombre: str
+    name: str
 
 
 GenerationResponse = NamedEntity
 
 
 class TypeWithWeaknesses(NamedEntity):
-    debilidades: list[NamedEntity]
+    weaknesses: list[NamedEntity]
 
 
 class ErrorResponse(BaseModel):

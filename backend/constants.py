@@ -1,48 +1,63 @@
 LOCAL_LANGUAGE_ID = "7"
-ID = "id"
-NAME = "nombre"
-IMAGE = "imagen"
-TYPE = "tipos"
-WEAKNESS = "debilidades"
-GEN = "generaciones"
-HEIGHT = "altura"
-WEIGHT = "peso"
-ABILITIES = "habilidades"
-STATS = "estadisticas"
-EVOLUTIONS = "evoluciones"
-INVOLUTIONS = "involuciones"
-EGG_POKEMONS = "pokemon_por_huevo"
-EGG_MOVES = "movimientos_huevo"
-EGG = "Huevo"
-MACHINE_POKEMONS = "pokemon_por_maquina"
-MACHINE_MOVES = "movimientos_maquina"
-MACHINE = "Maquina"
-LEVEL_POKEMONS = "pokemon_por_nivel"
-LEVEL_MOVES = "movimientos_nivel"
-LEVEL = "Nivel"
-EGG_ID = 2
-LEVEL_ID = 1
-MACHINE_ID = 4
-POWER = "potencia"
-ACCURACY = "precision"
-POWER_POINTS = "puntos_de_poder"
-CLASS = "categoria"
-EFFECT = "efecto"
-WEAKNESS_SEEN = "DEBILIDAD_VISTA"
-ATAQUE = "ataque"
-DEFENSA = "defensa"
-ATAQUE_SP = "ataque_especial"
-DEFENS_SP = "defensa_especial"
-HP = "HP"
-VELOCIDAD = "velocidad"
 
-MOVE_METHOD_TO_KEY = {
-    "Huevo": EGG_MOVES,
-    "Nivel": LEVEL_MOVES,
-    "Máquina": MACHINE_MOVES,
+ID = "id"
+NAME = "name"
+IMAGE = "image"
+TYPE = "type"
+TYPES = "types"
+WEAKNESSES = "weaknesses"
+GENERATION = "generation"
+GENERATIONS = "generations"
+HEIGHT = "height"
+WEIGHT = "weight"
+ABILITIES = "abilities"
+STATS = "stats"
+EVOLUTIONS = "evolutions"
+PRE_EVOLUTIONS = "pre_evolutions"
+
+EGG_POKEMON = "egg_pokemon"
+EGG_MOVES = "egg_moves"
+MACHINE_POKEMON = "machine_pokemon"
+MACHINE_MOVES = "machine_moves"
+LEVEL_POKEMON = "level_pokemon"
+LEVEL_MOVES = "level_moves"
+
+LEVEL_ID = 1
+EGG_ID = 2
+MACHINE_ID = 4
+
+POWER = "power"
+ACCURACY = "accuracy"
+POWER_POINTS = "power_points"
+CATEGORY = "category"
+EFFECT = "effect"
+
+ATTACK = "attack"
+DEFENSE = "defense"
+SPECIAL_ATTACK = "special_attack"
+SPECIAL_DEFENSE = "special_defense"
+HP = "hp"
+SPEED = "speed"
+
+NOT_AVAILABLE = "NOT AVAILABLE"
+
+MOVE_METHOD_ID_TO_KEY = {
+    LEVEL_ID: LEVEL_MOVES,
+    EGG_ID: EGG_MOVES,
+    MACHINE_ID: MACHINE_MOVES,
 }
-MOVE_METHOD_TO_POKEMON_KEY = {
-    "Huevo": EGG_POKEMONS,
-    "Nivel": LEVEL_POKEMONS,
-    "Máquina": MACHINE_POKEMONS,
+
+MOVE_METHOD_ID_TO_POKEMON_KEY = {
+    LEVEL_ID: LEVEL_POKEMON,
+    EGG_ID: EGG_POKEMON,
+    MACHINE_ID: MACHINE_POKEMON,
+}
+
+STAT_ID_TO_KEY = {
+    1: HP,
+    2: ATTACK,
+    3: DEFENSE,
+    4: SPECIAL_ATTACK,
+    5: SPECIAL_DEFENSE,
+    6: SPEED,
 }

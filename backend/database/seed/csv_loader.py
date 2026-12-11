@@ -1,26 +1,29 @@
 import csv
 import sys
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from constants import (
     ABILITIES,
     ACCURACY,
-    CLASS,
+    CATEGORY,
     EFFECT,
-    EGG_MOVES,
     EVOLUTIONS,
-    GEN,
+    GENERATION,
+    GENERATIONS,
     HEIGHT,
+    ID,
     IMAGE,
-    LEVEL_MOVES,
     LOCAL_LANGUAGE_ID,
-    MACHINE_MOVES,
+    MOVE_METHOD_ID_TO_KEY,
     NAME,
+    NOT_AVAILABLE,
     POWER,
     POWER_POINTS,
+    STAT_ID_TO_KEY,
     STATS,
     TYPE,
-    WEAKNESS,
+    TYPES,
+    WEAKNESSES,
     WEIGHT,
 )
 from core.config import BACKEND_DIR
@@ -53,90 +56,68 @@ DATA_DIR = BACKEND_DIR / "data"
 
 
 def create_dictionary_move_class_name() -> Dict[int, str]:
-    """Crea y devuelve un diccionario de movimientos de la forma {ID_clase: nombre_clase}
-    Ejemplo: {2: "físico"}"""
-    movement_id_classname = {}
+    """Build a mapping of {damage_class_id: localized_class_name}."""
+    move_class_names: Dict[int, str] = {}
     path_class = DATA_DIR / MOVE_DAMAGE_CLASS_PROSE
-    # move_damage_class_id,local_language_id,name,description
     with open(path_class, encoding="utf-8") as csv_file:
-        read_file = csv.reader(csv_file)
-        for row in read_file:
+        for row in csv.reader(csv_file):
             if not row[0].isdigit():
                 continue
             if row[1] == LOCAL_LANGUAGE_ID:
                 class_id, class_name = int(row[0]), row[2]
-                movement_id_classname[class_id] = class_name
-    return movement_id_classname
+                move_class_names[class_id] = class_name
+    return move_class_names
 
 
 def create_dictionary_move_class_effect() -> Dict[int, str]:
-    """Crea y devuelve un diccionario para los movimientos de la forma {clave: valor},
-    {movimiento_efecto_id: nombre_efecto}.
-    Ejemplo: {39: "Causes a one-hit KO.}"""
+    """Build a mapping of {move_effect_id: short_effect_text}."""
     path_class_effect = DATA_DIR / MOVE_EFFECT_PROSE
-    # move_effect_id,local_language_id,short_effect,effect
-    movement_effect = {}
+    move_effects: Dict[int, str] = {}
     with open(path_class_effect, encoding="utf-8") as class_effect:
-        read_class_effect = csv.reader(class_effect)
-        for row in read_class_effect:
+        for row in csv.reader(class_effect):
             if not row[0].isdigit():
                 continue
-            if row[1] == "9":  # No hay en español
-                effect_id, efecto = int(row[0]), row[2]
-                movement_effect[effect_id] = efecto
-    return movement_effect
+            if row[1] == "9":  # English prose (not available in Spanish)
+                effect_id, effect_text = int(row[0]), row[2]
+                move_effects[effect_id] = effect_text
+    return move_effects
 
 
 def create_dictionary_move_names() -> Dict[int, str]:
-    """Crea y devuelve un diccionario para los movimientos de la forma {clave: valor},
-    {movimiento_id: movimiento_nombre}.
-    Ejemplo: {1: "Destructor"}"""
+    """Build a mapping of {move_id: localized_move_name}."""
     path_move_names = DATA_DIR / MOVE_NAMES
-    # move_id,local_language_id,name
-    movement_names = {}
-    with open(path_move_names, encoding="utf-8") as move_names:
-        read_move_names = csv.reader(move_names)
-        for row in read_move_names:
+    move_names: Dict[int, str] = {}
+    with open(path_move_names, encoding="utf-8") as move_names_file:
+        for row in csv.reader(move_names_file):
             if not row[0].isdigit():
                 continue
             if row[1] == LOCAL_LANGUAGE_ID:
-                move_id, nombre = int(row[0]), row[2]
-                movement_names[move_id] = nombre
-    return movement_names
+                move_id, move_name = int(row[0]), row[2]
+                move_names[move_id] = move_name
+    return move_names
 
 
-def create_movement_dictionary(
-    generations_dict: Dict,
+def create_move_dictionary(
+    generations_dict: Dict[int, Dict[str, Any]],
     effect_dict: Dict[int, str],
     classname_dict: Dict[int, str],
-    type_dict: Dict[int, str],
+    type_dict: Dict[int, Dict[str, Any]],
     name_dict: Dict[int, str],
 ) -> Dict[int, Dict[str, Any]]:
-    """Argumentos: diccionario de generaciones, efectos, tipos (sirve tanto para
-    movimientos como pokemons) y nombres_movimientos.
-    Crea y devuelve un diccionario general de movimientos del estilo:
-    id_mov (1): {
-    "Nombre": "Destructor"
-    "Generación": (1, "Generación 1")
-    "Tipo": (1, "Normal")
-    ...
-    }
-    """
-    movement_dictionary = {}
+    """Build the full dictionary of moves indexed by move ID."""
+    move_dictionary: Dict[int, Dict[str, Any]] = {}
     path_moves = DATA_DIR / MOVES
-    # id,identifier,generation_id,type_id,power,pp,accuracy,priority,target_id,damage_class_id,effect_id,effect_chance,contest_type_id,contest_effect_id,super_contest_effect_id
     with open(path_moves, encoding="utf-8") as csv_file:
-        read_moves = csv.reader(csv_file)
-        for row in read_moves:
+        for row in csv.reader(csv_file):
             if not row[0].isdigit():
                 continue
             (
-                movement_id,
+                move_id,
                 generation_id,
                 type_id,
                 power,
                 power_points,
-                accurary,
+                accuracy,
                 damage_class_id,
                 effect_id,
             ) = (
@@ -150,86 +131,64 @@ def create_movement_dictionary(
                 int(row[10]),
             )
             if type_id in type_dict:
-                tipo_id, tipo_nombre, *rest = type_dict[type_id].values()
-                new_type = {"id": tipo_id, NAME: tipo_nombre}
+                resolved_type_id, resolved_type_name, *_ = type_dict[type_id].values()
+                move_type: Any = {ID: resolved_type_id, NAME: resolved_type_name}
             else:
-                new_type = "NO DISPONIBLE"
-            movement_dictionary[movement_id] = {}
-            movement_dictionary[movement_id].update(
-                {
-                    "id": movement_id,
-                    NAME: name_dict.get(movement_id, "NO DISPONIBLE"),
-                    GEN: generations_dict.get(generation_id, "NO DISPONIBLE"),
-                    TYPE: new_type,
-                    CLASS: classname_dict.get(damage_class_id, "NO DISPONIBLE"),
-                    EFFECT: effect_dict.get(effect_id, "NO DISPONIBLE"),
-                    ACCURACY: accurary,
-                    POWER_POINTS: power_points,
-                    POWER: power,
-                }
-            )
-    return movement_dictionary
+                move_type = NOT_AVAILABLE
+            move_dictionary[move_id] = {
+                ID: move_id,
+                NAME: name_dict.get(move_id, NOT_AVAILABLE),
+                GENERATION: generations_dict.get(generation_id, NOT_AVAILABLE),
+                TYPE: move_type,
+                CATEGORY: classname_dict.get(damage_class_id, NOT_AVAILABLE),
+                EFFECT: effect_dict.get(effect_id, NOT_AVAILABLE),
+                ACCURACY: accuracy,
+                POWER_POINTS: power_points,
+                POWER: power,
+            }
+    return move_dictionary
 
 
 def create_move_methods_dictionary() -> Dict[int, str]:
-    """Crea y devuelve un diccionario que contiene los ID de los move_methods
-    y sus respectivos nombres o clasificaciones
-    {1: "nivel"}"""
-    path_pok_move_methods = DATA_DIR / POKEMON_MOVE_METHODS
-    # pokemon_move_method_id,local_language_id,name,description
-    move_methods_dictionary = {}
-    with open(path_pok_move_methods, encoding="utf-8") as csv_file:
-        read_pok_move_methods = csv.reader(csv_file)
-        for row in read_pok_move_methods:
+    """Build a mapping of {move_method_id: localized_method_name}."""
+    path_move_methods = DATA_DIR / POKEMON_MOVE_METHODS
+    move_methods: Dict[int, str] = {}
+    with open(path_move_methods, encoding="utf-8") as csv_file:
+        for row in csv.reader(csv_file):
             if not row[0].isdigit():
                 continue
             if row[1] != LOCAL_LANGUAGE_ID:
                 continue
-            move_method_id, name = int(row[0]), row[2]
-            move_methods_dictionary[move_method_id] = name
-    return move_methods_dictionary
+            move_method_id, method_name = int(row[0]), row[2]
+            move_methods[move_method_id] = method_name
+    return move_methods
 
 
 def add_moves_to_pokedex(
     pokemon_by_id: Dict[int, Dict[str, Any]],
     move_by_id: Dict[int, Dict[str, Any]],
-    move_by_methods: Dict[int, str],
+    move_methods: Dict[int, str],
 ) -> Dict[int, Dict[str, Any]]:
-    """Recibe el diccionario 'pokedex' y lo devuelve con los movimientos para cada
-    pokemon por ID en función del método de aprendizaje, huevo, máquina o nivel.
-    Para ello crea un nuevo diccionario para cada posible método (e.g: movimientos_
-    nivel) cuyas claves serán set de todos los IDs de los movimientos.
-    """
-    path_pok_moves = DATA_DIR / POKEMON_MOVES
-    # pokemon_id,version_group_id,move_id,pokemon_move_method_id,level,order
-
-    move_method_to_key = {
-        "Huevo": EGG_MOVES,
-        "Nivel": LEVEL_MOVES,
-        "Máquina": MACHINE_MOVES,
-    }
-
-    with open(path_pok_moves, encoding="utf-8") as csv_file:
-        read_pok_moves = csv.reader(csv_file)
-        for row in read_pok_moves:
+    """Attach move ID sets grouped by learn method (level, egg, machine) to each Pokemon."""
+    path_pokemon_moves = DATA_DIR / POKEMON_MOVES
+    with open(path_pokemon_moves, encoding="utf-8") as csv_file:
+        for row in csv.reader(csv_file):
             if not row[0].isdigit():
                 continue
             pokemon_id, move_id, move_method_id = int(row[0]), int(row[2]), int(row[3])
             if (
                 pokemon_id not in pokemon_by_id
                 or move_id not in move_by_id
-                or move_method_id not in move_by_methods
+                or move_method_id not in move_methods
             ):
                 continue
 
-            pokedex_access = pokemon_by_id[pokemon_id]
-
-            method = move_method_to_key.get(move_by_methods[move_method_id])
-            if method is None:
+            method_key = MOVE_METHOD_ID_TO_KEY.get(move_method_id)
+            if method_key is None:
                 continue
 
-            pokedex_access[method] = pokemon_by_id[pokemon_id].get(method, set())
-            pokedex_access[method].add(move_id)
+            entry = pokemon_by_id[pokemon_id]
+            entry.setdefault(method_key, set()).add(move_id)
 
     return pokemon_by_id
 
@@ -237,22 +196,17 @@ def add_moves_to_pokedex(
 def extract_add_evolutions(
     pokemon_by_id: Dict[int, Dict[str, Any]],
 ) -> Dict[int, Dict[str, Any]]:
-    """Recibe y devuelve el diccionario "pokedex" con las evoluciones de cada ID
-    del pokedex dentro de un diccionario de "id", imagen y nombre del pokemon-evo
-    lución."""
-    path_pok_evolutions = DATA_DIR / POKEMON_EVOLUTIONS
-    # id,evolution_id /// 1 evolution per id
-    with open(path_pok_evolutions, encoding="utf-8") as csv_file:
-        read_pok_evolutions = csv.reader(csv_file)
-        for row in read_pok_evolutions:
+    """Attach direct evolution summaries to each Pokemon."""
+    path_evolutions = DATA_DIR / POKEMON_EVOLUTIONS
+    with open(path_evolutions, encoding="utf-8") as csv_file:
+        for row in csv.reader(csv_file):
             if not row[0].isdigit():
                 continue
-            id = int(row[0])
+            pokemon_id = int(row[0])
             evol_id = int(row[1])
-            pokemon_by_id[id][EVOLUTIONS] = pokemon_by_id[id].get(EVOLUTIONS, [])
-            pokemon_by_id[id][EVOLUTIONS].append(
+            pokemon_by_id[pokemon_id].setdefault(EVOLUTIONS, []).append(
                 {
-                    "id": evol_id,
+                    ID: evol_id,
                     IMAGE: pokemon_by_id[evol_id][IMAGE],
                     NAME: pokemon_by_id[evol_id][NAME],
                 }
@@ -260,158 +214,111 @@ def extract_add_evolutions(
     return pokemon_by_id
 
 
-def extract_add_abilties(
-    pokemon_by_id: Dict[int, Dict[str, Any]] = None,
-) -> List[Dict[int, Dict[str, Any]]]:
-    """Recibe y devuelve el diccionario "pokedex" con las habilidades para cada ID de
-    pokemon, junto con el diccionario de habilidades {id: id, nombre: nombre}
-    Accede a dos archivos como constantes de donde se extrae el nombre de la habilidad
-    en base a su ID y el propio ID del pokemon a quien le corresponse esa habilidad."""
-    path_abilities_name = DATA_DIR / ABILITY_NAMES
-    # ability_id,local_language_id,name
-    temp_dict = {}  # id: (id, name)
-    with open(path_abilities_name, encoding="utf-8") as csv_file:
-        read_abilities_name = csv.reader(csv_file)
-        for row in read_abilities_name:
+def extract_add_abilities(
+    pokemon_by_id: Optional[Dict[int, Dict[str, Any]]] = None,
+) -> Tuple[Optional[Dict[int, Dict[str, Any]]], Dict[int, Dict[str, Any]]]:
+    """Load abilities and optionally attach them to each Pokemon in pokemon_by_id."""
+    path_ability_names = DATA_DIR / ABILITY_NAMES
+    abilities_by_id: Dict[int, Dict[str, Any]] = {}
+    with open(path_ability_names, encoding="utf-8") as csv_file:
+        for row in csv.reader(csv_file):
             if not row[0].isdigit():
                 continue
             if row[1] == LOCAL_LANGUAGE_ID:
-                abil_id = int(row[0])
-                abil_name = row[2]
-                temp_dict[abil_id] = {"id": abil_id, NAME: abil_name}
-    path_pok_abilities = DATA_DIR / POKEMON_ABILITIES
+                ability_id = int(row[0])
+                ability_name = row[2]
+                abilities_by_id[ability_id] = {ID: ability_id, NAME: ability_name}
+
+    path_pokemon_abilities = DATA_DIR / POKEMON_ABILITIES
     if pokemon_by_id is not None:
-        # pokemon_id,ability_id,is_hidden,slot
-        with open(path_pok_abilities, encoding="utf-8") as csv_file:
-            read_pok_abilities = csv.reader(csv_file)
-            for row in read_pok_abilities:
+        with open(path_pokemon_abilities, encoding="utf-8") as csv_file:
+            for row in csv.reader(csv_file):
                 if not row[0].isdigit():
                     continue
-                pok_id = int(row[0])
+                pokemon_id = int(row[0])
                 ability_id = int(row[1])
-                if pok_id not in pokemon_by_id:
+                if pokemon_id not in pokemon_by_id:
                     continue
-                pokemon_by_id[pok_id][ABILITIES] = pokemon_by_id[pok_id].get(
-                    ABILITIES, []
+                pokemon_by_id[pokemon_id].setdefault(ABILITIES, []).append(
+                    abilities_by_id[ability_id]
                 )
-                pokemon_by_id[pok_id][ABILITIES].append(temp_dict[ability_id])
-    return pokemon_by_id, temp_dict
+    return pokemon_by_id, abilities_by_id
 
 
 def extract_add_stats(
     pokemon_by_id: Dict[int, Dict[str, Any]],
 ) -> Dict[int, Dict[str, Any]]:
-    """Recibe y devuelve el diccionario "pokedex" con las estadísticas para cada ID de
-    pokemon.
-    Accede a dos archivos como constantes de donde se extrae el nombre de la estadística
-    y su valor, para finalmente agregarlos al diccionario acorde al ID del pokemon
-
-    Ejemplo clave-valor dentro del diccionario pokedex: id_pokemon: {
-    "ataque": 10
-    "defensa": 10...}"""
-
-    path_stat_names = DATA_DIR / STAT_NAMES
-    # stat_id,local_language_id,name
-    dict_idstat_name = {}  # {id_stat: "nombre"}
-    with open(path_stat_names, encoding="utf-8") as csv_file:
-        read_file = csv.reader(csv_file)
-        for row in read_file:
-            if row[1] == LOCAL_LANGUAGE_ID:  # first line omitted
-                stat_id = int(row[0])
-                stat_name = row[2]
-                dict_idstat_name[stat_id] = stat_name
-
-    path_pok_stats = DATA_DIR / POKEMON_STATS
-    # pokemon_id,stat_id,base_stat,effort
-    with open(path_pok_stats, encoding="utf-8") as csv_file:
-        read_pokstats = csv.reader(csv_file)
-        for row in read_pokstats:
+    """Attach base stats keyed by English stat names to each Pokemon."""
+    path_pokemon_stats = DATA_DIR / POKEMON_STATS
+    with open(path_pokemon_stats, encoding="utf-8") as csv_file:
+        for row in csv.reader(csv_file):
             if not row[0].isdigit():
                 continue
             pokemon_id = int(row[0])
-            id_stat = int(row[1])
+            stat_id = int(row[1])
             base_stat = int(row[2])
-            if pokemon_id not in pokemon_by_id:
+            if pokemon_id not in pokemon_by_id or stat_id not in STAT_ID_TO_KEY:
                 continue
-            pokemon_by_id[pokemon_id][STATS] = pokemon_by_id[pokemon_id].get(STATS, {})
-            pokemon_by_id[pokemon_id][STATS][dict_idstat_name[id_stat]] = base_stat
+            pokemon_by_id[pokemon_id].setdefault(STATS, {})[
+                STAT_ID_TO_KEY[stat_id]
+            ] = base_stat
     return pokemon_by_id
 
 
 def create_generation_dictionary() -> Dict[int, Dict[str, Any]]:
-    """No recibe ningún argumento. Crea y devuelve un diccionario para los nombres de las
-    generaciones: {clave: valor}, {id_generación: {id: id_generación, nombre: nombre_generación}}.
-    Ejemplo: {1: ("id": 1, "nombre": "Generación I")}
-    """
+    """Build a mapping of {generation_id: {id, name}}."""
     path_generation_names = DATA_DIR / GENERATION_NAMES
-    # generation_id,local_language_id,name
-
-    dict_generaciones = {}  # {id_generación: (id, nombre)}
+    generations_by_id: Dict[int, Dict[str, Any]] = {}
     with open(path_generation_names, encoding="utf-8") as csv_file:
-        read_file = csv.reader(csv_file)
-        for row in read_file:
+        for row in csv.reader(csv_file):
             if row[1] == LOCAL_LANGUAGE_ID:
                 generation_id = int(row[0])
                 generation_name = row[2]
-                dict_generaciones[generation_id] = {
-                    "id": generation_id,
+                generations_by_id[generation_id] = {
+                    ID: generation_id,
                     NAME: generation_name,
                 }
-    return dict_generaciones
+    return generations_by_id
 
 
 def add_generations_to_pokedex(
     pokemon_by_id: Dict[int, Dict[str, Any]],
-    dict_generaciones: Dict[int, Dict[str, Any]],
+    generations_by_id: Dict[int, Dict[str, Any]],
 ) -> Dict[int, Dict[str, Any]]:
-    """Recibe dos argumentos: diccionario "pokedex" y el diccionario de las generaciones.
-    Modifica y devuelve el "pokedex", agregando la clave "Generación" y su valor, un
-    diccionario del estilo {id: id_generación, nombre: nombre_generación}
-    para cada pokemon en el "pokedex"
-
-    Ejemplo: {1: {
-    "nombre": "bulbasaur"
-    ...
-    "generación": {"id": 1, "nombre": "Generación I")...}
-    }
-    }"""
-    path_pok_generations = DATA_DIR / POKEMON_GENERATIONS
-    # pokemon_id,generation_id
-    with open(path_pok_generations, encoding="utf-8") as csv_file:
-        read_file1 = csv.reader(csv_file)
-        for row in read_file1:
+    """Attach generation entries to each Pokemon."""
+    path_pokemon_generations = DATA_DIR / POKEMON_GENERATIONS
+    with open(path_pokemon_generations, encoding="utf-8") as csv_file:
+        for row in csv.reader(csv_file):
             if not row[0].isdigit():
                 continue
-            generation_id1 = int(row[1])
             pokemon_id = int(row[0])
+            generation_id = int(row[1])
             if (
                 pokemon_id not in pokemon_by_id
-                or generation_id1 not in dict_generaciones
+                or generation_id not in generations_by_id
             ):
                 continue
-            pokemon_by_id[pokemon_id][GEN] = pokemon_by_id[pokemon_id].get(GEN, [])
-            pokemon_by_id[pokemon_id][GEN].append(dict_generaciones[generation_id1])
+            pokemon_by_id[pokemon_id].setdefault(GENERATIONS, []).append(
+                generations_by_id[generation_id]
+            )
     return pokemon_by_id
 
 
 def extract_basic_pokemon_info() -> Dict[int, Dict[str, Any]]:
-    """Crea y devuelve un diccionario con los datos más básicos de los pokemons. La clave
-    es el ID, mientras que los valores: nombre, imagen, altura, y peso."""
+    """Load basic Pokemon attributes (id, name, image, height, weight)."""
     file_path = DATA_DIR / POKEMON
-    # id,identifier,species_id,height,weight,base_experience,order,is_default
-    pokemon_by_id = {}
+    pokemon_by_id: Dict[int, Dict[str, Any]] = {}
     with open(file_path, encoding="utf-8") as csv_file:
-        read_file = csv.reader(csv_file)
-        for row in read_file:
+        for row in csv.reader(csv_file):
             if not row[0].isdigit():
                 continue
-            id = int(row[0])
+            pokemon_id = int(row[0])
             name = row[1]
             height = float(row[3]) / 10
             weight = float(row[4]) / 10
-            image = f"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{id}.png"
-            pokemon_by_id[id] = {
-                "id": id,
+            image = f"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{pokemon_id}.png"
+            pokemon_by_id[pokemon_id] = {
+                ID: pokemon_id,
                 NAME: name,
                 IMAGE: image,
                 HEIGHT: height,
@@ -421,97 +328,82 @@ def extract_basic_pokemon_info() -> Dict[int, Dict[str, Any]]:
 
 
 def create_pokemon_type_dictionary() -> Dict[int, Dict[str, Any]]:
-    """Crea y devuelve un diccionario cuya clave es el número de tipo, y su valor, una
-    tupla del Número y su Nombre. Ejemplo: {1: [1, "normal"]}"""
+    """Build a mapping of {type_id: {id, name}}."""
     name_path = DATA_DIR / TYPE_NAMES
-    # type_id,local_language_id,name
-    name_type = {}  # type_id: (type_id, name) /// después garbage collctor
+    types_by_id: Dict[int, Dict[str, Any]] = {}
     with open(name_path, encoding="utf-8") as csv_file:
-        read_file = csv.reader(csv_file)
-        for row in read_file:
+        for row in csv.reader(csv_file):
             if not row[0].isdigit():
                 continue
             if row[1] == LOCAL_LANGUAGE_ID:
                 type_id = int(row[0])
                 type_name = row[2]
-                name_type[type_id] = {"id": type_id, NAME: type_name}
-    return name_type
+                types_by_id[type_id] = {ID: type_id, NAME: type_name}
+    return types_by_id
 
 
 def extract_type_weakness(
-    name_type: Dict[int, Dict[str, Any]],
-) -> Dict[int, List[Tuple[str, str, Tuple[int, str]]]]:
-    """Recibe el diccionario tipo_id: [id, nombre], le agrega tuplas de las debilidades
-    de ese tipo de pokemon, de la forma (id, nombre) y
-    devuelve ese mismo diccionario modificado"""
+    types_by_id: Dict[int, Dict[str, Any]],
+) -> Dict[int, Dict[str, Any]]:
+    """Attach 2x damage weaknesses to each type entry."""
     path_type_efficacy = DATA_DIR / TYPE_EFFICACY
-    # damage_type_id,target_type_id,damage_factor
+    weaknesses_by_type: Dict[int, List[Dict[str, Any]]] = {}
     with open(path_type_efficacy, encoding="utf-8") as type_eff:
-        weaknesses_type_name = {}  # type_id: [(weakness_id, name), (w_id, name)...]
-        read_type_eff = csv.reader(type_eff)
-        for row in read_type_eff:
+        for row in csv.reader(type_eff):
             if not row[0].isdigit():
                 continue
-            dam_type_id = int(row[0])
-            tar_type_id = int(row[1])
-            dam_factor = int(row[2])
-            if dam_factor == 200:  # 200% percent more damage from dam_ty to tar_ty
-                weaknesses_type_name[tar_type_id] = weaknesses_type_name.get(
-                    tar_type_id, []
-                )
-                weaknesses_type_name[tar_type_id].append(
-                    {"id": dam_type_id, NAME: name_type[dam_type_id][NAME]}
+            damage_type_id = int(row[0])
+            target_type_id = int(row[1])
+            damage_factor = int(row[2])
+            if damage_factor == 200:
+                weaknesses_by_type.setdefault(target_type_id, []).append(
+                    {ID: damage_type_id, NAME: types_by_id[damage_type_id][NAME]}
                 )
 
-    for type in name_type:  # type_id: {"id": type_id, NAME: type_name}
-        if type in weaknesses_type_name:
-            name_type[type][WEAKNESS] = weaknesses_type_name[type]
-    return name_type
+    for type_id in types_by_id:
+        if type_id in weaknesses_by_type:
+            types_by_id[type_id][WEAKNESSES] = weaknesses_by_type[type_id]
+    return types_by_id
 
 
 def add_pokemon_type_to_pokedex(
-    pokemon_by_id: Dict[int, Dict[str, Any]], name_type: Dict[int, List[str]]
-) -> Tuple[Dict[int, Dict[str, Any]], Dict[int, List[int]]]:
-    """Recibe el diccionario pokedex general al que le agrega a cada ID de pokemon, su
-    tipo y debilidad. Devuelve ésta última versión del diccionario"""
+    pokemon_by_id: Dict[int, Dict[str, Any]],
+    types_by_id: Dict[int, Dict[str, Any]],
+) -> Dict[int, Dict[str, Any]]:
+    """Attach types and weaknesses to each Pokemon."""
     type_path = DATA_DIR / POKEMON_TYPES
-    # pokemon_id,type_id,slot
     with open(type_path, encoding="utf-8") as csv_file:
-        read_file1 = csv.reader(csv_file)
-        for row in read_file1:
+        for row in csv.reader(csv_file):
             if not row[0].isdigit():
                 continue
-            id_OF_type = int(row[1])
             pokemon_id = int(row[0])
+            type_id = int(row[1])
             if pokemon_id not in pokemon_by_id:
                 continue
-            pokemon_by_id[pokemon_id][TYPE] = pokemon_by_id[pokemon_id].get(TYPE, [])
-            pokemon_by_id[pokemon_id][TYPE].append(name_type[id_OF_type])
+            pokemon_by_id[pokemon_id].setdefault(TYPES, []).append(types_by_id[type_id])
     return pokemon_by_id
 
 
 def construct_database() -> Tuple[Dict[int, Dict[str, Any]], Dict[int, Dict[str, Any]]]:
-    """Esta función utilizará todas las anteriores, sin recibir ningún argumento, y
-    devolverá el pokedex finalizado (los movimientos sin sus detalles),
-    el diccionario de los movimientos"""
+    """Load and assemble the full Pokemon and move dictionaries from CSV files."""
     try:
         pokedex = extract_basic_pokemon_info()
         type_dict = create_pokemon_type_dictionary()
-        generation_dictionary = create_generation_dictionary()
+        generation_dict = create_generation_dictionary()
         type_weakness_dict = extract_type_weakness(type_dict)
         move_methods = create_move_methods_dictionary()
 
         pokedex = add_pokemon_type_to_pokedex(pokedex, type_weakness_dict)
-        pokedex = add_generations_to_pokedex(pokedex, generation_dictionary)
+        pokedex = add_generations_to_pokedex(pokedex, generation_dict)
         pokedex = extract_add_stats(pokedex)
-        pokedex, ability_dictionary = extract_add_abilties(pokedex)
+        pokedex, _ = extract_add_abilities(pokedex)
         pokedex = extract_add_evolutions(pokedex)
 
         move_effect_dict = create_dictionary_move_class_effect()
         move_classname_dict = create_dictionary_move_class_name()
         move_names_dict = create_dictionary_move_names()
-        move_dict = create_movement_dictionary(
-            generation_dictionary,
+        move_dict = create_move_dictionary(
+            generation_dict,
             move_effect_dict,
             move_classname_dict,
             type_weakness_dict,
@@ -523,11 +415,11 @@ def construct_database() -> Tuple[Dict[int, Dict[str, Any]], Dict[int, Dict[str,
     except FileNotFoundError:
         import traceback
 
-        print("Archivo no fue hallado. Revisar TRACEBACK\n\n", traceback.format_exc())
+        print("CSV file not found. Traceback:\n\n", traceback.format_exc())
     except KeyError:
         import traceback
 
-        print("ERROR DE KEYS. Revisar TRACEBACK\n\n", traceback.format_exc())
+        print("Key error while parsing CSV data. Traceback:\n\n", traceback.format_exc())
     except Exception:
         import traceback
 

@@ -5,7 +5,7 @@ class Team(SQLModel, table=True):
     __tablename__ = "team"
 
     id: int = Field(primary_key=True)
-    nombre: str = Field(unique=True)
+    name: str = Field(unique=True)
     generation_id: int = Field(foreign_key="generation.id")
 
 
@@ -19,8 +19,8 @@ class Member(SQLModel, table=True):
     pokemon_id: int = Field(foreign_key="pokemon.id")
 
 
-class MemberMovement(SQLModel, table=True):
-    __tablename__ = "member_movement"
+class MemberMove(SQLModel, table=True):
+    __tablename__ = "member_move"
 
-    movement_id: int = Field(foreign_key="movement.id", primary_key=True)
+    move_id: int = Field(foreign_key="move.id", primary_key=True)
     member_id: int = Field(foreign_key="member.global_id", primary_key=True)

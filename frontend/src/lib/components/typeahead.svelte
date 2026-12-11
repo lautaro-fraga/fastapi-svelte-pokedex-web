@@ -30,7 +30,7 @@
 
     async function fetchResults() {
         let url = new URL(endpoint)
-        let params = { nombre_parcial: query }
+        let params = { partial_name: query }
         url.search = new URLSearchParams(params).toString();
 
         const response = await fetch(url);
@@ -43,7 +43,7 @@
     }
 
     function selectResult(result) {
-        query = result.nombre;
+        query = result.name;
         showDropdown = false;
         dispatch('select', { result });
     }
@@ -72,7 +72,7 @@
         <div class="dropdown">
             {#each results as result}
                 <div class="dropdown-item" role="button" tabindex="0" onmousedown={() => selectResult(result)}>
-                    {result.nombre}
+                    {result.name}
                 </div>
             {/each}
         </div>

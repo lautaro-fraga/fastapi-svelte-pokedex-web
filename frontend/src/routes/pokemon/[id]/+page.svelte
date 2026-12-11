@@ -1,82 +1,82 @@
 <script>
     import "$lib/header-style.css";
-    import "$lib/table-style.css"
+    import "$lib/table-style.css";
     import "$lib/pokemon.css";
     import { toTitleCase } from "$lib/functions";
-    import NotFound from "$lib/components/NotFound.svelte";
+    import NotFound from "$lib/components/not-found.svelte";
+
     export let data;
     const { pokemon, errorType } = data;
 </script>
 
-
 {#if pokemon.length === 0}
-    <NotFound message="Pokémon no encontrado" />
+    <NotFound message="Pokemon not found" />
 {:else if errorType === 422}
-    <NotFound message="INVALID ID SYNTAX"/>
+    <NotFound message="Invalid ID syntax" />
 {:else}
 <div class="page-layout">
     <nav class="pokemon-sidebar">
         <ul>
-            <li><a href="#stats">Puntos Base</a></li>
-            <li><a href="#evoluciones">Evoluciones</a></li>
-            <li><a href="#mov_level">Movimientos por nivel</a></li>
-            <li><a href="#mov_egg">Movimientos por huevo</a></li>
-            <li><a href="#mov_mach">Movimientos por máquina</a></li>
+            <li><a href="#stats">Base Stats</a></li>
+            <li><a href="#evolutions">Evolutions</a></li>
+            <li><a href="#level_moves">Level-up Moves</a></li>
+            <li><a href="#egg_moves">Egg Moves</a></li>
+            <li><a href="#machine_moves">Machine Moves</a></li>
         </ul>
     </nav>
     <div class="pokemon-detail-container">
         <div class="main-info">
-            <h1>{toTitleCase(pokemon.nombre)}</h1>
+            <h1>{toTitleCase(pokemon.name)}</h1>
             <img
                 class="pokemon-img-large"
-                src={pokemon.imagen}
-                alt={pokemon.nombre}
+                src={pokemon.image}
+                alt={pokemon.name}
             />
             <div class="desc-block">
                 <div class="pokemon-meta">
-                    <div><strong>N.º</strong> {pokemon.id}</div>
-                    <div><strong>Altura:</strong> {pokemon.altura} m</div>
-                    <div><strong>Peso:</strong> {pokemon.peso} kg</div>
+                    <div><strong>#</strong>{pokemon.id}</div>
+                    <div><strong>Height:</strong> {pokemon.height} m</div>
+                    <div><strong>Weight:</strong> {pokemon.weight} kg</div>
                 </div>
                 <div class="type-block">
-                    <strong>Tipos:</strong>
-                    {#each pokemon.tipos as tipo}
+                    <strong>Types:</strong>
+                    {#each pokemon.types as typeItem}
                         <span
-                            class="pill background-color-{tipo.nombre.toLowerCase()}"
-                            >{tipo.nombre}</span
+                            class="pill background-color-{typeItem.name.toLowerCase()}"
+                            >{typeItem.name}</span
                         >
                     {/each}
                 </div>
                 <div class="gen-block">
-                    <strong>Generaciones:</strong>
-                    {#if pokemon.generaciones.length === 0}
+                    <strong>Generations:</strong>
+                    {#if pokemon.generations.length === 0}
                         <span>-</span>
                     {:else}
-                        {#each pokemon.generaciones as gen}
+                        {#each pokemon.generations as gen}
                             <span
                                 style="color: black;"
                                 class="pill background-color-gen{gen.id}"
-                                >{gen.nombre}</span
+                                >{gen.name}</span
                             >
                         {/each}
                     {/if}
                 </div>
                 <div class="abilities-block">
-                    <strong>Habilidades:</strong>
-                    {#each pokemon.habilidades as habilidad}
+                    <strong>Abilities:</strong>
+                    {#each pokemon.abilities as ability}
                         <span class="pill background-color-ability">
-                            {toTitleCase(habilidad.nombre)}
+                            {toTitleCase(ability.name)}
                         </span>
                     {/each}
                 </div>
             </div>
         </div>
-        <div id=stats class="stats-block">
-            <h3>Puntos de base</h3>
+        <div id="stats" class="stats-block">
+            <h3>Base Stats</h3>
             <div class="stats-bars">
-                {#each Object.entries(pokemon.estadisticas) as [stat, value]}
+                {#each Object.entries(pokemon.stats) as [stat, value]}
                     <div class="stat-row">
-                        <span class="stat-label">{stat}</span>
+                        <span class="stat-label">{stat.replaceAll("_", " ")}</span>
                         <div class="stat-bar-background">
                             <div
                                 class="stat-bar"
@@ -89,59 +89,59 @@
             </div>
         </div>
 
-        <div id=evoluciones class="evolutions-block">
-            <h3>Evoluciones</h3>
+        <div id="evolutions" class="evolutions-block">
+            <h3>Evolutions</h3>
             <div class="evolutions-list">
-                {#if pokemon.evoluciones.length === 0}
-                    <p>No tiene evoluciones.</p>
+                {#if pokemon.evolutions.length === 0}
+                    <p>No evolutions.</p>
                 {:else}
-                    {#each pokemon.evoluciones as evo}
+                    {#each pokemon.evolutions as evo}
                         <div class="evo-item">
                             <a href={`/pokemon/${evo.id}`} data-sveltekit-reload>
-                                <img src={evo.imagen} alt={evo.nombre} />
+                                <img src={evo.image} alt={evo.name} />
                             </a>
-                            <div>{toTitleCase(evo.nombre)}</div>
+                            <div>{toTitleCase(evo.name)}</div>
                         </div>
                     {/each}
                 {/if}
             </div>
         </div>
         <div class="evolutions-block">
-            <h3>Involuciones</h3>
+            <h3>Pre-evolutions</h3>
             <div class="evolutions-list">
-                {#if pokemon.involuciones.length === 0}
-                    <p>No tiene involuciones.</p>
+                {#if pokemon.pre_evolutions.length === 0}
+                    <p>No pre-evolutions.</p>
                 {:else}
-                    {#each pokemon.involuciones as evo}
+                    {#each pokemon.pre_evolutions as evo}
                         <div class="evo-item">
                             <a href={`/pokemon/${evo.id}`} data-sveltekit-reload>
-                                <img src={evo.imagen} alt={evo.nombre} />
+                                <img src={evo.image} alt={evo.name} />
                             </a>
-                            <div>{toTitleCase(evo.nombre)}</div>
+                            <div>{toTitleCase(evo.name)}</div>
                         </div>
                     {/each}
                 {/if}
             </div>
         </div>
-        <div id=mov_level class="mov-index-block">
-            <h3>Categorías para movimientos</h3>
-            <span class="categoria-pill fisico">
-                <span class="categoria-icon" title="Fisico">⚔️</span>
-                Fisico
+        <div id="level_moves" class="move-index-block">
+            <h3>Move Categories</h3>
+            <span class="category-pill physical">
+                <span class="category-icon" title="Physical">⚔️</span>
+                Physical
             </span>
-            <span class="categoria-pill especial">
-                <span class="categoria-icon" title="Especial">🌀</span>
-                Especial
+            <span class="category-pill special">
+                <span class="category-icon" title="Special">🌀</span>
+                Special
             </span>
-            <span class="categoria-pill estado">
-                <span class="categoria-icon" title="Estado">✨</span>
-                Estado
+            <span class="category-pill status">
+                <span class="category-icon" title="Status">✨</span>
+                Status
             </span>
         </div>
-        <div class="movements-block">
-            <h3>Movimientos por Nivel</h3>
-            {#if pokemon.movimientos_nivel.length === 0}
-                <p>No aprende movimientos por nivel.</p>
+        <div class="moves-block">
+            <h3>Level-up Moves</h3>
+            {#if pokemon.level_moves.length === 0}
+                <p>Does not learn moves by level-up.</p>
             {:else}
                 <table>
                     <colgroup>
@@ -152,33 +152,33 @@
                     </colgroup>
                     <thead>
                         <tr>
-                            <th>Nombre</th>
-                            <th>Generación</th>
-                            <th>Tipo</th>
-                            <th>Categoría</th>
+                            <th>Name</th>
+                            <th>Generation</th>
+                            <th>Type</th>
+                            <th>Category</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {#each pokemon.movimientos_nivel as mov}
+                        {#each pokemon.level_moves as move}
                             <tr>
                                 <td>
-                                    <a href={`/movimientos/${mov.id}`} data-sveltekit-reload>
-                                        {mov.nombre}
+                                    <a href={`/moves/${move.id}`} data-sveltekit-reload>
+                                        {move.name}
                                     </a>
                                 </td>
-                                <td>{mov.generaciones.nombre}</td>
+                                <td>{move.generation.name}</td>
                                 <td>
-                                    <span class="categoria-pill background-color-{mov.tipos.nombre.toLowerCase()}">
-                                        {mov.tipos.nombre}
+                                    <span class="category-pill background-color-{move.type.name.toLowerCase()}">
+                                        {move.type.name}
                                     </span>
                                 </td>
-                                <td class="categoria-icon"> 
-                                    {#if mov.categoria.toLowerCase() === 'físico'}
-                                        <span title="Físico">⚔️</span>
-                                    {:else if mov.categoria.toLowerCase() === 'especial'}
-                                        <span title="Especial">🌀</span>
-                                    {:else if mov.categoria.toLowerCase() === 'estado'}
-                                        <span title="Estado">✨</span>
+                                <td class="category-icon">
+                                    {#if move.category.toLowerCase() === 'físico'}
+                                        <span title="Physical">⚔️</span>
+                                    {:else if move.category.toLowerCase() === 'especial'}
+                                        <span title="Special">🌀</span>
+                                    {:else if move.category.toLowerCase() === 'estado'}
+                                        <span title="Status">✨</span>
                                     {/if}
                                 </td>
                             </tr>
@@ -187,10 +187,10 @@
                 </table>
             {/if}
         </div>
-        <div id=mov_egg class="movements-block">
-            <h3>Movimientos por Huevo</h3>
-            {#if pokemon.movimientos_huevo.length === 0}
-                <p>No aprende movimientos por huevo.</p>
+        <div id="egg_moves" class="moves-block">
+            <h3>Egg Moves</h3>
+            {#if pokemon.egg_moves.length === 0}
+                <p>Does not learn moves by breeding.</p>
             {:else}
                 <table>
                     <colgroup>
@@ -201,33 +201,33 @@
                     </colgroup>
                     <thead>
                         <tr>
-                            <th>Nombre</th>
-                            <th>Generación</th>
-                            <th>Tipo</th>
-                            <th>Categoría</th>
+                            <th>Name</th>
+                            <th>Generation</th>
+                            <th>Type</th>
+                            <th>Category</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {#each pokemon.movimientos_huevo as mov}
+                        {#each pokemon.egg_moves as move}
                             <tr>
                                 <td>
-                                    <a href={`/movimientos/${mov.id}`} data-sveltekit-reload>
-                                        {mov.nombre}
+                                    <a href={`/moves/${move.id}`} data-sveltekit-reload>
+                                        {move.name}
                                     </a>
                                 </td>
-                                <td>{mov.generaciones.nombre}</td>
+                                <td>{move.generation.name}</td>
                                 <td>
-                                    <span class="categoria-pill background-color-{mov.tipos.nombre.toLowerCase()}">
-                                        {mov.tipos.nombre}
+                                    <span class="category-pill background-color-{move.type.name.toLowerCase()}">
+                                        {move.type.name}
                                     </span>
                                 </td>
-                                <td class="categoria-icon"> 
-                                    {#if mov.categoria.toLowerCase() === 'físico'}
-                                        <span title="Físico">⚔️</span>
-                                    {:else if mov.categoria.toLowerCase() === 'especial'}
-                                        <span title="Especial">🌀</span>
-                                    {:else if mov.categoria.toLowerCase() === 'estado'}
-                                        <span title="Estado">✨</span>
+                                <td class="category-icon">
+                                    {#if move.category.toLowerCase() === 'físico'}
+                                        <span title="Physical">⚔️</span>
+                                    {:else if move.category.toLowerCase() === 'especial'}
+                                        <span title="Special">🌀</span>
+                                    {:else if move.category.toLowerCase() === 'estado'}
+                                        <span title="Status">✨</span>
                                     {/if}
                                 </td>
                             </tr>
@@ -236,10 +236,10 @@
                 </table>
             {/if}
         </div>
-        <div id=mov_mach class="movements-block">
-            <h3>Movimientos por Máquina</h3>
-            {#if pokemon.movimientos_maquina.length === 0}
-                <p>No aprende movimientos por máquina.</p>
+        <div id="machine_moves" class="moves-block">
+            <h3>Machine Moves</h3>
+            {#if pokemon.machine_moves.length === 0}
+                <p>Does not learn moves by machine.</p>
             {:else}
                 <table>
                     <colgroup>
@@ -250,33 +250,33 @@
                     </colgroup>
                     <thead>
                         <tr>
-                            <th>Nombre</th>
-                            <th>Generación</th>
-                            <th>Tipo</th>
-                            <th>Categoría</th>
+                            <th>Name</th>
+                            <th>Generation</th>
+                            <th>Type</th>
+                            <th>Category</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {#each pokemon.movimientos_maquina as mov}
+                        {#each pokemon.machine_moves as move}
                             <tr>
                                 <td>
-                                    <a href={`/movimientos/${mov.id}`} data-sveltekit-reload>
-                                        {mov.nombre}
+                                    <a href={`/moves/${move.id}`} data-sveltekit-reload>
+                                        {move.name}
                                     </a>
                                 </td>
-                                <td>{mov.generaciones.nombre}</td>
+                                <td>{move.generation.name}</td>
                                 <td>
-                                    <span class="categoria-pill background-color-{mov.tipos.nombre.toLowerCase()}">
-                                        {mov.tipos.nombre}
+                                    <span class="category-pill background-color-{move.type.name.toLowerCase()}">
+                                        {move.type.name}
                                     </span>
                                 </td>
-                                <td class="categoria-icon"> 
-                                    {#if mov.categoria.toLowerCase() === 'físico'}
-                                        <span title="Físico">⚔️</span>
-                                    {:else if mov.categoria.toLowerCase() === 'especial'}
-                                        <span title="Especial">🌀</span>
-                                    {:else if mov.categoria.toLowerCase() === 'estado'}
-                                        <span title="Estado">✨</span>
+                                <td class="category-icon">
+                                    {#if move.category.toLowerCase() === 'físico'}
+                                        <span title="Physical">⚔️</span>
+                                    {:else if move.category.toLowerCase() === 'especial'}
+                                        <span title="Special">🌀</span>
+                                    {:else if move.category.toLowerCase() === 'estado'}
+                                        <span title="Status">✨</span>
                                     {/if}
                                 </td>
                             </tr>
@@ -373,7 +373,7 @@
     font-size: 1.1rem;
 }
 
-.type-block, .gen-block .abilities-block {
+.type-block, .gen-block, .abilities-block {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -396,7 +396,6 @@
     color: #333;
 }
 
-/* Stats block */
 .stats-block {
     background: #fff;
     border-radius: 12px;
@@ -447,7 +446,6 @@
     font-weight: 600;
 }
 
-/* Evolutions block */
 .evolutions-block {
     background: #fff;
     border-radius: 12px;
@@ -469,9 +467,9 @@
     gap: 0.4rem;
     min-width: 100px;
 }
-.evo-item img:hover{
-  transform: scale(1.1);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+.evo-item img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
 }
 
 .evo-item img {
@@ -483,7 +481,7 @@
     margin-bottom: 0.4rem;
 }
 
-.mov-index-block {
+.move-index-block {
     width: 100%;
     background: #fff;
     display: flex;
@@ -493,28 +491,28 @@
     align-items: center;
     justify-content: center;
 }
-.mov-index-block .categoria-pill {
+.move-index-block .category-pill {
     width: 40%;
     line-height: 2.25rem;
     font-size: 1rem;
 }
-.mov-index-block .categoria-icon {
+.move-index-block .category-icon {
     font-size: 2.5rem;
     text-align: center;
     vertical-align: middle;
 }
 
-.fisico {
-  background: #f08030;
+.physical {
+    background: #f08030;
 }
-.especial {
-  background: #6890f0;
+.special {
+    background: #6890f0;
 }
-.estado {
-  background: #a8a878;
-  color: #222;
+.status {
+    background: #a8a878;
+    color: #222;
 }
-.movements-block {
+.moves-block {
     background: #fff;
     border-radius: 12px;
     padding: 1.2rem;
@@ -522,37 +520,37 @@
     margin-top: 0.25rem;
 }
 
-.movements-block table {
+.moves-block table {
     width: 100%;
     font-size: 1.1rem;
 }
 
-.movements-block tr {
+.moves-block tr {
     text-align: center;
 }
-.movements-block th, .movements-block td {
+.moves-block th, .moves-block td {
     border: 1px solid #e0e0e0;
     padding: 0.5rem;
 }
 
-.movements-block th {
+.moves-block th {
     background: #f8f8fc;
 }
 
-.movements-block a {
+.moves-block a {
     text-decoration: none;
     font-weight: bold;
     color: #0000EE;
 }
 
-.movements-block .categoria-pill {
+.moves-block .category-pill {
     width: 60%;
 }
-.categoria-pill:hover {
-  transform: scale(1.07);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+.category-pill:hover {
+    transform: scale(1.07);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
 }
-.categoria-icon {
+.category-icon {
     font-size: 1.5em;
     text-align: center;
     vertical-align: middle;

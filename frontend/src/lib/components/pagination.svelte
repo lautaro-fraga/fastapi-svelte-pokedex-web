@@ -29,9 +29,6 @@
 
 <div class="pagination">
     {#if currentPage > 0}
-        <!-- <button onclick={firstPage} class="pagination-btn">
-            Primera
-        </button> -->
         <button onclick={prevPage} class="pagination-btn">
             {currentPage}
         </button>
@@ -45,9 +42,6 @@
         <button onclick={nextPage} class="pagination-btn">
             {currentPage + 2}
         </button>
-        <!-- <button onclick={lastPage} class="pagination-btn">
-            Última
-        </button> -->
     {/if}
 </div>
 

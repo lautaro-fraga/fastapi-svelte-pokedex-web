@@ -1,0 +1,18 @@
+meta {
+  name: update-member
+  type: http
+  seq: 7
+}
+
+put {
+  url: http://localhost:8000/teams/1/members/1/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+      "nickname": "Champion",
+      "moves": [228]
+  }
+}

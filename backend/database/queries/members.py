@@ -1,11 +1,11 @@
-from typing import List, Optional, Tuple, Union
+from typing import List, Tuple
 
 from fastapi import HTTPException, status
 from sqlmodel import Session, delete, select
 
 from models import (
     Member,
-    MemberMovement,
+    MemberMove,
     MoveGeneration,
     Pokemon,
     PokemonGeneration,
@@ -23,308 +23,281 @@ from schemas.move import MoveResponse
 
 
 class MemberQueries:
-    def crear_integrantes_con_stats(
+    def build_members_with_stats(
         self, session: Session, team_id: int
     ) -> List[MemberWithStats]:
-        integrantes_con_stats = []
-        for integrante in session.exec(
+        members_with_stats = []
+        for member in session.exec(
             select(Member)
             .where(Member.team_id == team_id)
             .order_by(Member.id_within_team)
         ):
-            pokemon_con_stats = self.crear_pokemon_con_stats(
-                session, integrante.pokemon_id
-            )
-            ids_movimientos = list(
+            pokemon_with_stats = self.get_pokemon_with_stats(session, member.pokemon_id)
+            move_ids = list(
                 session.exec(
-                    select(MemberMovement.movement_id).where(
-                        MemberMovement.member_id == integrante.global_id
+                    select(MemberMove.move_id).where(
+                        MemberMove.member_id == member.global_id
                     )
                 )
             )
-            movimientos = self.get_simple_movement(
-                session, 0, 4, id=tuple(ids_movimientos)
+            moves = self.query_moves(session, 0, 4, move_ids=tuple(move_ids))
+            members_with_stats.append(
+                MemberWithStats(
+                    id=member.id_within_team,
+                    nickname=member.nickname,
+                    pokemon=pokemon_with_stats,
+                    moves=moves,
+                )
             )
-            integrante_con_stats = MemberWithStats(
-                id=integrante.id_within_team,
-                apodo=integrante.nickname,
-                pokemon=pokemon_con_stats,
-                movimientos=movimientos,
-            )
-            integrantes_con_stats.append(integrante_con_stats)
-        return integrantes_con_stats
+        return members_with_stats
 
-    def agregar_integrante(
-        self, session: Session, id_equipo: int, integrante_nuevo: MemberCreate
+    def add_member(
+        self, session: Session, team_id: int, member_data: MemberCreate
     ) -> MemberResponse:
-        equipo = session.exec(select(Team).where(Team.id == id_equipo)).first()
-        if not equipo:
-            raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Equipo not found")
+        team = session.exec(select(Team).where(Team.id == team_id)).first()
+        if not team:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Team not found")
 
-        pokemon_y_min_gen = session.exec(
+        pokemon_and_min_gen = session.exec(
             select(Pokemon, PokemonGeneration.generation_id)
             .join(PokemonGeneration, Pokemon.id == PokemonGeneration.pokemon_id)
-            .where(Pokemon.id == integrante_nuevo.id_pokemon)
+            .where(Pokemon.id == member_data.pokemon_id)
         ).first()
 
-        if not pokemon_y_min_gen:
+        if not pokemon_and_min_gen:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND, detail="Pokemon not found"
             )
-        pokemon, min_generation_id = pokemon_y_min_gen
+        pokemon, min_generation_id = pokemon_and_min_gen
 
-        integrantes_existentes = session.exec(
-            select(Member).where(Member.team_id == equipo.id)
+        existing_members = session.exec(
+            select(Member).where(Member.team_id == team.id)
         ).all()
 
-        if len(integrantes_existentes) >= 6:
+        if len(existing_members) >= 6:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="El equipo ya tiene 6 integrantes",
+                detail="Team already has 6 members",
             )
 
-        if min_generation_id > equipo.generation_id:
+        if min_generation_id > team.generation_id:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="El pokemon no es válido para esta generación",
+                detail="Pokemon is not valid for this generation",
             )
 
-        id_integrante = self.obtener_id_integrante(integrantes_existentes)
+        slot_id = self.next_free_member_slot(existing_members)
 
-        integrante = Member(
-            team_id=equipo.id,
-            id_within_team=id_integrante,
-            nickname=integrante_nuevo.apodo,
+        member = Member(
+            team_id=team.id,
+            id_within_team=slot_id,
+            nickname=member_data.nickname,
             pokemon_id=pokemon.id,
         )
-        session.add(integrante)
+        session.add(member)
         session.commit()
-        session.refresh(integrante)
+        session.refresh(member)
 
-        integrante_a_devolver = self.devolver_integrante(
-            session, id_equipo=equipo.id, id_integrante=id_integrante
-        )
-        return integrante_a_devolver
+        return self.build_member_response(session, team_id=team.id, member_id=slot_id)
 
-    def obtener_id_integrante(self, integrantes: List[Member]) -> int:
-        ids_usados = {integrante.id_within_team for integrante in integrantes}
-        for i in range(1, 7):
-            if i not in ids_usados:
-                return i
+    def next_free_member_slot(self, members: List[Member]) -> int:
+        used_ids = {member.id_within_team for member in members}
+        for slot in range(1, 7):
+            if slot not in used_ids:
+                return slot
 
-    def buscar_integrante(
-        self, session: Session, id_equipo: int, id_integrante: Optional[int] = None
-    ) -> Union[Member, List[Member]]:
-        flex_constraint = [Member.team_id == id_equipo]
-        busqueda_individual = False
-        if isinstance(id_integrante, int):
-            flex_constraint.append(Member.id_within_team == id_integrante)
-            busqueda_individual = True
-
-        records = session.exec(
-            select(Member).select_from(Member).where(*flex_constraint)
-        )
-
-        if not busqueda_individual:
-            integrantes = records.all()
-            if not integrantes:
-                raise HTTPException(
-                    status_code=status.HTTP_404_NOT_FOUND, detail="Integrante not found"
-                )
-            return integrantes
-
-        else:
-            integrante = records.first()
-            if not integrante:
-                raise HTTPException(
-                    status_code=status.HTTP_404_NOT_FOUND, detail="Integrante not found"
-                )
-            return integrante
-
-    def buscar_movimientos_de_integrante(
-        self, session: Session, id_equipo: int, id_integrante: int
-    ) -> Tuple[int]:
-        movimientos = session.exec(
-            select(MemberMovement.movement_id)
-            .select_from(MemberMovement)
-            .join(Member, Member.global_id == MemberMovement.member_id)
-            .where(
-                Member.team_id == id_equipo,
-                Member.id_within_team == id_integrante,
-            )
-        )
-        if not movimientos:
+    def list_members(self, session: Session, team_id: int) -> List[Member]:
+        members = session.exec(
+            select(Member).select_from(Member).where(Member.team_id == team_id)
+        ).all()
+        if not members:
             raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND, detail="Movimiento not found"
+                status_code=status.HTTP_404_NOT_FOUND, detail="Member not found"
             )
-        return tuple([id for id in movimientos])
+        return members
 
-    def verificar_movimientos_validos_para_id(
-        self, session: Session, pokemon_id: int, movimiento_ids: Tuple[int]
-    ) -> Tuple[int]:
-        ids_validos = session.exec(
-            select(PokemonMoveMethod.movement_id)
+    def get_member(self, session: Session, team_id: int, member_id: int) -> Member:
+        member = session.exec(
+            select(Member)
+            .select_from(Member)
+            .where(Member.team_id == team_id, Member.id_within_team == member_id)
+        ).first()
+        if not member:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, detail="Member not found"
+            )
+        return member
+
+    def get_member_move_ids(
+        self, session: Session, team_id: int, member_id: int
+    ) -> Tuple[int, ...]:
+        moves = session.exec(
+            select(MemberMove.move_id)
+            .select_from(MemberMove)
+            .join(Member, Member.global_id == MemberMove.member_id)
+            .where(
+                Member.team_id == team_id,
+                Member.id_within_team == member_id,
+            )
+        )
+        if not moves:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, detail="Move not found"
+            )
+        return tuple(move_id for move_id in moves)
+
+    def validate_moves_for_pokemon(
+        self, session: Session, pokemon_id: int, move_ids: Tuple[int, ...]
+    ) -> List[int]:
+        valid_ids = session.exec(
+            select(PokemonMoveMethod.move_id)
             .select_from(PokemonMoveMethod)
             .distinct()
             .where(
                 PokemonMoveMethod.pokemon_id == pokemon_id,
-                PokemonMoveMethod.movement_id.in_(movimiento_ids),
+                PokemonMoveMethod.move_id.in_(move_ids),
             )
         ).all()
 
-        if not ids_validos:
+        if not valid_ids:
             raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST, detail="Movimiento inválido"
+                status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid move"
             )
-        for id in movimiento_ids:
-            if id not in ids_validos:
+        for move_id in move_ids:
+            if move_id not in valid_ids:
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=f"El movimiento {id} no es válido para el Pokémon {pokemon_id}",
+                    detail=f"Move {move_id} is not valid for Pokemon {pokemon_id}",
                 )
-        return ids_validos
+        return valid_ids
 
-    def agregar_movimiento_a_integrante(
+    def add_move_to_member(
         self,
         session: Session,
-        id_equipo: int,
-        id_integrante: int,
-        movimiento_input: MemberMoveCreate,
-    ) -> MoveResponse:
-        integrante = self.buscar_integrante(session, id_equipo, id_integrante)
+        team_id: int,
+        member_id: int,
+        move_data: MemberMoveCreate,
+    ) -> List[MoveResponse]:
+        member = self.get_member(session, team_id, member_id)
 
-        id_movimientos_integrante = self.buscar_movimientos_de_integrante(
-            session, id_equipo, id_integrante
-        )
+        member_move_ids = self.get_member_move_ids(session, team_id, member_id)
 
-        if len(id_movimientos_integrante) >= 4:
+        if len(member_move_ids) >= 4:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="El integrante ya tiene 4 movimientos",
+                detail="Member already has 4 moves",
             )
-        if movimiento_input.id_movimiento in id_movimientos_integrante:
+        if move_data.move_id in member_move_ids:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="El integrante ya tiene ese movimiento",
+                detail="Member already knows this move",
             )
 
-        pokemon = self.buscar_pokemon(session, integrante.pokemon_id)
+        pokemon = self.get_pokemon_or_404(session, member.pokemon_id)
 
-        ids = self.verificar_movimientos_validos_para_id(
-            session, pokemon.id, tuple([movimiento_input.id_movimiento])
+        valid_ids = self.validate_moves_for_pokemon(
+            session, pokemon.id, (move_data.move_id,)
         )
-        self.verificar_movimientos_validos_para_equipo(session, id_equipo, ids)
-        mov_id = ids[0]
-        session.add(MemberMovement(member_id=integrante.global_id, movement_id=mov_id))
+        self.validate_moves_for_team_generation(session, team_id, valid_ids)
+        move_id = valid_ids[0]
+        session.add(MemberMove(member_id=member.global_id, move_id=move_id))
         session.commit()
-        return self.get_simple_movement(session, 0, 1, id=mov_id)
+        return self.query_moves(session, 0, 1, move_ids=move_id)
 
-    def verificar_movimientos_validos_para_equipo(
-        self, session: Session, id_equipo: int, ids_movimientos: Tuple[int]
-    ):
-        id_gen_equipo = session.exec(
-            select(Team.generation_id).where(Team.id == id_equipo)
+    def validate_moves_for_team_generation(
+        self, session: Session, team_id: int, move_ids: Tuple[int, ...]
+    ) -> None:
+        team_generation_id = session.exec(
+            select(Team.generation_id).where(Team.id == team_id)
         ).first()
-        for id in ids_movimientos:
+        for move_id in move_ids:
             min_gen = session.exec(
                 select(MoveGeneration.generation_id).where(
-                    MoveGeneration.movement_id == id
+                    MoveGeneration.move_id == move_id
                 )
             ).first()
-            if min_gen > id_gen_equipo:
+            if min_gen > team_generation_id:
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
-                    detail="El movimiento no es de la generación del equipo",
+                    detail="Move does not belong to the team's generation",
                 )
 
-    def editar_integrante_equipo(
+    def update_member(
         self,
         session: Session,
-        id_equipo: int,
-        id_integrante: int,
-        integrante_actualizado: MemberUpdate,
+        team_id: int,
+        member_id: int,
+        member_data: MemberUpdate,
     ) -> MemberResponse:
-        member = self.buscar_integrante(session, id_equipo, id_integrante)
+        member = self.get_member(session, team_id, member_id)
 
-        if integrante_actualizado.apodo is not None:
-            member.nickname = integrante_actualizado.apodo
+        if member_data.nickname is not None:
+            member.nickname = member_data.nickname
 
-        if integrante_actualizado.movimientos is not None:
-            if len(integrante_actualizado.movimientos) > 4:
+        if member_data.moves is not None:
+            if len(member_data.moves) > 4:
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
-                    detail="Un integrante no puede tener más de 4 movimientos",
+                    detail="A member cannot have more than 4 moves",
                 )
 
-        if len(integrante_actualizado.movimientos) != len(
-            set(integrante_actualizado.movimientos)
-        ):
+        if len(member_data.moves) != len(set(member_data.moves)):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="El integrante NO puede tener dos veces el mismo movimiento",
+                detail="A member cannot have the same move twice",
             )
 
         pokemon = self.build_simple_pokemon(session, 0, 1, member.pokemon_id)[0]
 
-        ids_validos = []
-        if not integrante_actualizado.movimientos == []:
-            ids_validos = self.verificar_movimientos_validos_para_id(
-                session, pokemon.id, integrante_actualizado.movimientos
+        valid_ids = []
+        if member_data.moves != []:
+            valid_ids = self.validate_moves_for_pokemon(
+                session, pokemon.id, member_data.moves
             )
 
-        session.exec(
-            delete(MemberMovement).where(MemberMovement.member_id == member.global_id)
-        )
-        for id_movimiento in ids_validos:
-            session.add(
-                MemberMovement(member_id=member.global_id, movement_id=id_movimiento)
-            )
+        session.exec(delete(MemberMove).where(MemberMove.member_id == member.global_id))
+        for move_id in valid_ids:
+            session.add(MemberMove(member_id=member.global_id, move_id=move_id))
 
         session.commit()
         session.refresh(member)
 
-        integrante_a_devolver = self.devolver_integrante(
-            session, member.team_id, member.id_within_team
-        )
-        return integrante_a_devolver
+        return self.build_member_response(session, member.team_id, member.id_within_team)
 
-    def eliminar_integrante_equipo(
-        self, session: Session, id_equipo: int, id_integrante: int
+    def delete_member(
+        self, session: Session, team_id: int, member_id: int
     ) -> MemberResponse:
-        member = self.buscar_integrante(session, id_equipo, id_integrante)
-        integrante_borrado = self.devolver_integrante(
-            session, id_equipo=id_equipo, id_integrante=id_integrante
+        member = self.get_member(session, team_id, member_id)
+        deleted_member = self.build_member_response(
+            session, team_id=team_id, member_id=member_id
         )
         session.exec(
-            delete(MemberMovement).where(
-                MemberMovement.member_id == member.global_id,
+            delete(MemberMove).where(
+                MemberMove.member_id == member.global_id,
             )
         )
         session.delete(member)
         session.commit()
 
-        return integrante_borrado
+        return deleted_member
 
-    def devolver_integrante(
-        self, session: Session, id_equipo: int, id_integrante: int
+    def build_member_response(
+        self, session: Session, team_id: int, member_id: int
     ) -> MemberResponse:
-        member = self.buscar_integrante(session, id_equipo, id_integrante)
+        member = self.get_member(session, team_id, member_id)
         pokemon = self.build_simple_pokemon(session, 0, 1, member.pokemon_id)
         if not pokemon:
             raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND, detail="Integrante not found"
+                status_code=status.HTTP_404_NOT_FOUND, detail="Member not found"
             )
-        pokemon = pokemon[0]
-        ids_movimientos = self.buscar_movimientos_de_integrante(
-            session, id_equipo, id_integrante
-        )
-        movimientos = []
-        if ids_movimientos:
-            movimientos = self.get_simple_movement(session, 0, 4, id=ids_movimientos)
-        integrante = MemberResponse(
+        pokemon_summary = pokemon[0]
+        move_ids = self.get_member_move_ids(session, team_id, member_id)
+        moves = []
+        if move_ids:
+            moves = self.query_moves(session, 0, 4, move_ids=move_ids)
+        return MemberResponse(
             id=member.id_within_team,
-            apodo=member.nickname,
-            pokemon=pokemon,
-            movimientos=movimientos,
+            nickname=member.nickname,
+            pokemon=pokemon_summary,
+            moves=moves,
         )
-        return integrante

@@ -6,8 +6,8 @@ from schemas.pokemon import PokemonSummary, PokemonWithStats
 
 class MemberBase(BaseModel):
     id: int
-    apodo: str
-    movimientos: list[MoveResponse]
+    nickname: str
+    moves: list[MoveResponse]
 
 
 class MemberResponse(MemberBase):
@@ -19,14 +19,14 @@ class MemberWithStats(MemberBase):
 
 
 class MemberCreate(BaseModel):
-    id_pokemon: int
-    apodo: str
+    pokemon_id: int
+    nickname: str
 
 
 class MemberUpdate(BaseModel):
-    apodo: str
-    movimientos: list[int]
+    nickname: str
+    moves: list[int]
 
 
 class MemberMoveCreate(BaseModel):
-    id_movimiento: int
+    move_id: int

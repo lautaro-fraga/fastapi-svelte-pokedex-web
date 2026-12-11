@@ -8,19 +8,19 @@ from schemas.common import NamedEntity
 class MoveResponse(NamedEntity):
     model_config = ConfigDict(extra="ignore")
 
-    generaciones: NamedEntity
-    tipos: Union[NamedEntity, Literal["NO DISPONIBLE"]]
-    categoria: str
-    potencia: int
-    precision: int
-    puntos_de_poder: int
-    efecto: str
+    generation: NamedEntity
+    type: Union[NamedEntity, Literal["NOT AVAILABLE"]]
+    category: str
+    power: int
+    accuracy: int
+    power_points: int
+    effect: str
 
 
 from schemas.pokemon import PokemonForMove  # noqa: E402
 
 
 class MoveDetail(MoveResponse):
-    pokemon_por_nivel: list[PokemonForMove] = []
-    pokemon_por_maquina: list[PokemonForMove] = []
-    pokemon_por_huevo: list[PokemonForMove] = []
+    level_pokemon: list[PokemonForMove] = []
+    machine_pokemon: list[PokemonForMove] = []
+    egg_pokemon: list[PokemonForMove] = []

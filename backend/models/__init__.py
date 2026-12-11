@@ -6,7 +6,7 @@ from models.links import (
     PokemonMoveMethod,
     PokemonType,
 )
-from models.move import Movement
+from models.move import Move
 from models.pokemon import (
     Ability,
     Generation,
@@ -16,17 +16,17 @@ from models.pokemon import (
     Type,
     TypeWeakness,
 )
-from models.team import Member, MemberMovement, Team
+from models.team import Member, MemberMove, Team
 
 __all__ = [
     "Ability",
     "Generation",
     "Member",
-    "MemberMovement",
+    "MemberMove",
     "Method",
+    "Move",
     "MoveGeneration",
     "MoveType",
-    "Movement",
     "Pokemon",
     "PokemonAbility",
     "PokemonEvolution",

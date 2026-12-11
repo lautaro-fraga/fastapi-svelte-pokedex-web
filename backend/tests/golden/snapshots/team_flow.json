@@ -1,243 +1,243 @@
 {
   "create": {
     "id": 1,
-    "nombre": "Golden Team",
-    "generacion": {
+    "name": "Golden Team",
+    "generation": {
       "id": 1,
-      "nombre": "Generación I"
+      "name": "Generación I"
     },
-    "integrantes": []
+    "members": []
   },
   "add_member": {
     "id": 1,
-    "apodo": "Bulby",
+    "nickname": "Bulby",
     "pokemon": {
       "id": 1,
-      "nombre": "bulbasaur",
-      "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
-      "tipos": [
+      "name": "bulbasaur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+      "types": [
         {
           "id": 4,
-          "nombre": "Veneno"
+          "name": "Veneno"
         },
         {
           "id": 12,
-          "nombre": "Planta"
+          "name": "Planta"
         }
       ],
-      "generaciones": [
+      "generations": [
         {
           "id": 1,
-          "nombre": "Generación I"
+          "name": "Generación I"
         },
         {
           "id": 2,
-          "nombre": "Generación II"
+          "name": "Generación II"
         },
         {
           "id": 3,
-          "nombre": "Generación III"
+          "name": "Generación III"
         },
         {
           "id": 4,
-          "nombre": "Generación IV"
+          "name": "Generación IV"
         },
         {
           "id": 5,
-          "nombre": "Generación V"
+          "name": "Generación V"
         },
         {
           "id": 6,
-          "nombre": "Generación VI"
+          "name": "Generación VI"
         },
         {
           "id": 7,
-          "nombre": "Generación VII"
+          "name": "Generación VII"
         },
         {
           "id": 8,
-          "nombre": "Generación VIII"
+          "name": "Generación VIII"
         }
       ]
     },
-    "movimientos": []
+    "moves": []
   },
   "add_move": [
     {
       "id": 22,
-      "nombre": "Látigo Cepa",
-      "generaciones": {
+      "name": "Látigo Cepa",
+      "generation": {
         "id": 1,
-        "nombre": "Generación I"
+        "name": "Generación I"
       },
-      "tipos": {
+      "type": {
         "id": 12,
-        "nombre": "Planta"
+        "name": "Planta"
       },
-      "categoria": "físico",
-      "potencia": 45,
-      "precision": 100,
-      "puntos_de_poder": 25,
-      "efecto": "Inflicts regular damage with no additional effect."
+      "category": "físico",
+      "power": 45,
+      "accuracy": 100,
+      "power_points": 25,
+      "effect": "Inflicts regular damage with no additional effect."
     }
   ],
   "edit_member": {
     "id": 1,
-    "apodo": "Bulby Pro",
+    "nickname": "Bulby Pro",
     "pokemon": {
       "id": 1,
-      "nombre": "bulbasaur",
-      "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
-      "tipos": [
+      "name": "bulbasaur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+      "types": [
         {
           "id": 4,
-          "nombre": "Veneno"
+          "name": "Veneno"
         },
         {
           "id": 12,
-          "nombre": "Planta"
+          "name": "Planta"
         }
       ],
-      "generaciones": [
+      "generations": [
         {
           "id": 1,
-          "nombre": "Generación I"
+          "name": "Generación I"
         },
         {
           "id": 2,
-          "nombre": "Generación II"
+          "name": "Generación II"
         },
         {
           "id": 3,
-          "nombre": "Generación III"
+          "name": "Generación III"
         },
         {
           "id": 4,
-          "nombre": "Generación IV"
+          "name": "Generación IV"
         },
         {
           "id": 5,
-          "nombre": "Generación V"
+          "name": "Generación V"
         },
         {
           "id": 6,
-          "nombre": "Generación VI"
+          "name": "Generación VI"
         },
         {
           "id": 7,
-          "nombre": "Generación VII"
+          "name": "Generación VII"
         },
         {
           "id": 8,
-          "nombre": "Generación VIII"
+          "name": "Generación VIII"
         }
       ]
     },
-    "movimientos": [
+    "moves": [
       {
         "id": 22,
-        "nombre": "Látigo Cepa",
-        "generaciones": {
+        "name": "Látigo Cepa",
+        "generation": {
           "id": 1,
-          "nombre": "Generación I"
+          "name": "Generación I"
         },
-        "tipos": {
+        "type": {
           "id": 12,
-          "nombre": "Planta"
+          "name": "Planta"
         },
-        "categoria": "físico",
-        "potencia": 45,
-        "precision": 100,
-        "puntos_de_poder": 25,
-        "efecto": "Inflicts regular damage with no additional effect."
+        "category": "físico",
+        "power": 45,
+        "accuracy": 100,
+        "power_points": 25,
+        "effect": "Inflicts regular damage with no additional effect."
       }
     ]
   },
   "show": {
     "id": 1,
-    "nombre": "Golden Team",
-    "generacion": {
+    "name": "Golden Team",
+    "generation": {
       "id": 1,
-      "nombre": "Generación I"
+      "name": "Generación I"
     },
-    "integrantes": [
+    "members": [
       {
         "id": 1,
-        "apodo": "Bulby Pro",
+        "nickname": "Bulby Pro",
         "pokemon": {
           "id": 1,
-          "nombre": "bulbasaur",
-          "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
-          "tipos": [
+          "name": "bulbasaur",
+          "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+          "types": [
             {
               "id": 4,
-              "nombre": "Veneno"
+              "name": "Veneno"
             },
             {
               "id": 12,
-              "nombre": "Planta"
+              "name": "Planta"
             }
           ],
-          "generaciones": [
+          "generations": [
             {
               "id": 1,
-              "nombre": "Generación I"
+              "name": "Generación I"
             },
             {
               "id": 2,
-              "nombre": "Generación II"
+              "name": "Generación II"
             },
             {
               "id": 3,
-              "nombre": "Generación III"
+              "name": "Generación III"
             },
             {
               "id": 4,
-              "nombre": "Generación IV"
+              "name": "Generación IV"
             },
             {
               "id": 5,
-              "nombre": "Generación V"
+              "name": "Generación V"
             },
             {
               "id": 6,
-              "nombre": "Generación VI"
+              "name": "Generación VI"
             },
             {
               "id": 7,
-              "nombre": "Generación VII"
+              "name": "Generación VII"
             },
             {
               "id": 8,
-              "nombre": "Generación VIII"
+              "name": "Generación VIII"
             }
           ],
-          "estadisticas": {
-            "ataque": 49,
-            "defensa": 49,
-            "ataque_especial": 65,
-            "defensa_especial": 65,
-            "HP": 45,
-            "velocidad": 45
+          "stats": {
+            "attack": 49,
+            "defense": 49,
+            "special_attack": 65,
+            "special_defense": 65,
+            "hp": 45,
+            "speed": 45
           }
         },
-        "movimientos": [
+        "moves": [
           {
             "id": 22,
-            "nombre": "Látigo Cepa",
-            "generaciones": {
+            "name": "Látigo Cepa",
+            "generation": {
               "id": 1,
-              "nombre": "Generación I"
+              "name": "Generación I"
             },
-            "tipos": {
+            "type": {
               "id": 12,
-              "nombre": "Planta"
+              "name": "Planta"
             },
-            "categoria": "físico",
-            "potencia": 45,
-            "precision": 100,
-            "puntos_de_poder": 25,
-            "efecto": "Inflicts regular damage with no additional effect."
+            "category": "físico",
+            "power": 45,
+            "accuracy": 100,
+            "power_points": 25,
+            "effect": "Inflicts regular damage with no additional effect."
           }
         ]
       }
@@ -245,89 +245,89 @@
   },
   "delete": {
     "id": 1,
-    "nombre": "Golden Team",
-    "generacion": {
+    "name": "Golden Team",
+    "generation": {
       "id": 1,
-      "nombre": "Generación I"
+      "name": "Generación I"
     },
-    "integrantes": [
+    "members": [
       {
         "id": 1,
-        "apodo": "Bulby Pro",
+        "nickname": "Bulby Pro",
         "pokemon": {
           "id": 1,
-          "nombre": "bulbasaur",
-          "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
-          "tipos": [
+          "name": "bulbasaur",
+          "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+          "types": [
             {
               "id": 4,
-              "nombre": "Veneno"
+              "name": "Veneno"
             },
             {
               "id": 12,
-              "nombre": "Planta"
+              "name": "Planta"
             }
           ],
-          "generaciones": [
+          "generations": [
             {
               "id": 1,
-              "nombre": "Generación I"
+              "name": "Generación I"
             },
             {
               "id": 2,
-              "nombre": "Generación II"
+              "name": "Generación II"
             },
             {
               "id": 3,
-              "nombre": "Generación III"
+              "name": "Generación III"
             },
             {
               "id": 4,
-              "nombre": "Generación IV"
+              "name": "Generación IV"
             },
             {
               "id": 5,
-              "nombre": "Generación V"
+              "name": "Generación V"
             },
             {
               "id": 6,
-              "nombre": "Generación VI"
+              "name": "Generación VI"
             },
             {
               "id": 7,
-              "nombre": "Generación VII"
+              "name": "Generación VII"
             },
             {
               "id": 8,
-              "nombre": "Generación VIII"
+              "name": "Generación VIII"
             }
           ],
-          "estadisticas": {
-            "ataque": 49,
-            "defensa": 49,
-            "ataque_especial": 65,
-            "defensa_especial": 65,
-            "HP": 45,
-            "velocidad": 45
+          "stats": {
+            "attack": 49,
+            "defense": 49,
+            "special_attack": 65,
+            "special_defense": 65,
+            "hp": 45,
+            "speed": 45
           }
         },
-        "movimientos": [
+        "moves": [
           {
             "id": 22,
-            "nombre": "Látigo Cepa",
-            "generaciones": {
+            "name": "Látigo Cepa",
+            "generation": {
               "id": 1,
-              "nombre": "Generación I"
+              "name": "Generación I"
             },
-            "tipos": {
+            "type": {
               "id": 12,
-              "nombre": "Planta"
+              "name": "Planta"
             },
-            "categoria": "físico",
-            "potencia": 45,
-            "precision": 100,
-            "puntos_de_poder": 25,
-            "efecto": "Inflicts regular damage with no additional effect."
+            "category": "físico",
+            "power": 45,
+            "accuracy": 100,
+            "power_points": 25,
+            "effect": "Inflicts regular damage with no additional effect."
           }
         ]
       }

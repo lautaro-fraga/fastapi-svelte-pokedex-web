@@ -1,0 +1,18 @@
+meta {
+  name: create
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8000/teams/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+      "name": "Team Rocket",
+      "generation_id": 1
+  }
+}

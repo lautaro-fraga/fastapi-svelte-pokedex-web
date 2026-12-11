@@ -78,3 +78,24 @@ These 6 failures are pre-existing in the untouched codebase and do not count aga
 - **V-BOOT** (`uvicorn main:app --port 8000` + `curl -sf http://localhost:8000/pokemon/1`): **PASSED** (`V-BOOT OK`)
 - **OpenAPI paths** (`sorted(app.openapi()['paths'])`): **PASSED** (matches Phase 2 output exactly)
 - **Grep check** (`class Config|WithRelationships|basico|Simple_Pokemon`): **PASSED** (0 matches)
+
+---
+
+## Phase 4 — Translation and renaming to English
+
+**Attempt:** 1/3  
+**Status:** PASSED (0 new failures; matches baseline)
+
+### Test Sync
+- Renamed test files to English: `test_team_routes.py`, `test_team_queries.py`, `test_member_routes.py`, `test_member_queries.py`, `integration/test_pokemon_move_generation.py`, `mock_data.py`.
+- Synced `conftest.py`, routes, queries, and integration tests to English paths, JSON fields, query params, and error messages.
+- Re-keyed all 8 golden snapshots (`generations.json`, `move_230.json`, `moves_list.json`, `types.json`, `pokemon_1.json`, `pokemon_list.json`, `pokemon_search_bulba.json`, `team_flow.json`) and verified all values remained identical.
+
+### Commands & Results
+
+- **V-BE** (`cd backend && pipenv run pytest -q --tb=short`): **54 passed, 6 failed**, 0 warnings (12.02s) — exact same 6 pre-existing baseline failures
+- **Golden Contract** (`cd backend && pipenv run pytest tests/golden -q`): **8 passed**, 0 warnings (6.06s)
+- **V-FE** (`cd frontend && npm run check && npm run build`): **PASSED** (`svelte-check`: 0 errors, 0 warnings; `vite build` succeeded)
+- **V-BOOT & 404 check** (`uvicorn main:app --port 8000` + `curl /pokemon/1` + `curl /teams/` + `curl /equipos/`): **PASSED** (`V-BOOT_OK`, `/teams/` 200, `/equipos/` 404)
+- **Spanish leftovers grep** (`backend/` & `frontend/src/`): **PASSED** (0 matches)
+- **Spanish/legacy filenames check** (`backend/` & `frontend/src/`): **PASSED** (0 matches)

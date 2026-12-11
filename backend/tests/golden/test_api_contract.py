@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 
 from database import Database
 from database.seed.seeder import SeedDB
-from core.dependencies import get_DAL, get_session
+from core.dependencies import get_database, get_session
 from main import app
 
 SNAPSHOTS_DIR = Path(__file__).resolve().parent / "snapshots"
@@ -38,14 +38,14 @@ def golden_client(golden_engine):
     """FastAPI TestClient wired to the seeded in-memory SQLite engine."""
     db_instance = Database()
 
-    def override_get_dal() -> Database:
+    def override_get_database() -> Database:
         return db_instance
 
     def override_get_session():
         with Session(golden_engine) as session:
             yield session
 
-    app.dependency_overrides[get_DAL] = override_get_dal
+    app.dependency_overrides[get_database] = override_get_database
     app.dependency_overrides[get_session] = override_get_session
     try:
         yield TestClient(app)
@@ -78,14 +78,16 @@ def assert_matches_snapshot(name: str, data: object) -> None:
     [
         ("pokemon_list", "/pokemon?limit=5"),
         ("pokemon_1", "/pokemon/1"),
-        ("pokemon_search_bulba", "/pokemon?nombre_parcial=bulba"),
-        ("movimientos_list", "/movimientos?limit=5"),
-        ("movimiento_230", "/movimientos/230"),
-        ("generaciones", "/generaciones"),
-        ("tipos", "/tipos/"),
+        ("pokemon_search_bulba", "/pokemon?partial_name=bulba"),
+        ("moves_list", "/moves?limit=5"),
+        ("move_230", "/moves/230"),
+        ("generations", "/generations"),
+        ("types", "/types/"),
     ],
 )
-def test_read_endpoints_contract(golden_client: TestClient, snapshot_name: str, path: str) -> None:
+def test_read_endpoints_contract(
+    golden_client: TestClient, snapshot_name: str, path: str
+) -> None:
     """Verify read-only API responses match golden contract snapshots."""
     response = golden_client.get(path)
     assert response.status_code == 200
@@ -95,40 +97,40 @@ def test_read_endpoints_contract(golden_client: TestClient, snapshot_name: str, 
 def test_team_flow_contract(golden_client: TestClient) -> None:
     """Verify create -> add member -> add move -> edit -> show -> delete team flow."""
     create_resp = golden_client.post(
-        "/equipos/",
-        json={"nombre": "Golden Team", "id_generacion": 1},
+        "/teams/",
+        json={"name": "Golden Team", "generation_id": 1},
     )
     assert create_resp.status_code == 201
     created_team = create_resp.json()
     team_id = created_team["id"]
 
     add_member_resp = golden_client.post(
-        f"/equipos/{team_id}/integrantes/",
-        json={"id_pokemon": 1, "apodo": "Bulby"},
+        f"/teams/{team_id}/members/",
+        json={"pokemon_id": 1, "nickname": "Bulby"},
     )
     assert add_member_resp.status_code == 201
     added_member = add_member_resp.json()
     member_id = added_member["id"]
 
     add_move_resp = golden_client.post(
-        f"/equipos/{team_id}/integrantes/{member_id}/movimientos",
-        json={"id_movimiento": 22},
+        f"/teams/{team_id}/members/{member_id}/moves",
+        json={"move_id": 22},
     )
     assert add_move_resp.status_code == 201
     added_move = add_move_resp.json()
 
     edit_member_resp = golden_client.put(
-        f"/equipos/{team_id}/integrantes/{member_id}/",
-        json={"apodo": "Bulby Pro", "movimientos": [22]},
+        f"/teams/{team_id}/members/{member_id}/",
+        json={"nickname": "Bulby Pro", "moves": [22]},
     )
     assert edit_member_resp.status_code == 200
     edited_member = edit_member_resp.json()
 
-    show_resp = golden_client.get(f"/equipos/{team_id}")
+    show_resp = golden_client.get(f"/teams/{team_id}")
     assert show_resp.status_code == 200
     shown_team = show_resp.json()
 
-    delete_resp = golden_client.delete(f"/equipos/{team_id}")
+    delete_resp = golden_client.delete(f"/teams/{team_id}")
     assert delete_resp.status_code == 200
     deleted_team = delete_resp.json()
 

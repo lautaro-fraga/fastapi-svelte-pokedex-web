@@ -1,36 +1,36 @@
-import { error } from '@sveltejs/kit';
+import { error } from "@sveltejs/kit";
+import { API_BASE_URL } from "$lib/api.js";
 
 export async function load({ url }) {
-    const page = parseInt(url.searchParams.get('page') || '0');
+    const page = parseInt(url.searchParams.get("page") || "0");
     const pageSize = 30;
     const offset = page * pageSize;
 
-    let apiUrl = new URL("http://127.0.0.1:8000/pokemon");
-    apiUrl.searchParams.set('limit', pageSize.toString());
-    apiUrl.searchParams.set('offset', offset.toString());
-    
-    const partial_name = url.searchParams.get('nombre_parcial');
-    const type = url.searchParams.get('tipo');
-    if (partial_name && partial_name != null) {
-        apiUrl.searchParams.set('nombre_parcial', partial_name);
+    const apiUrl = new URL(`${API_BASE_URL}/pokemon`);
+    apiUrl.searchParams.set("limit", pageSize.toString());
+    apiUrl.searchParams.set("offset", offset.toString());
+
+    const partialName = url.searchParams.get("partial_name");
+    const typeId = url.searchParams.get("type_id");
+    if (partialName && partialName !== null) {
+        apiUrl.searchParams.set("partial_name", partialName);
     }
-    if (type) {
-        apiUrl.searchParams.set('tipo', type);
-    }   
+    if (typeId) {
+        apiUrl.searchParams.set("type_id", typeId);
+    }
     const response = await fetch(apiUrl);
 
     if (!response.ok) {
         throw error(response.status);
     }
- 
-    const pokemons = await response.json();
-    
-    const hasMore = pokemons.length === pageSize;
- 
+
+    const pokemon = await response.json();
+    const hasMore = pokemon.length === pageSize;
+
     return {
-        pokemons: pokemons,
+        pokemon,
         currentPage: page,
-        pageSize: pageSize,
-        hasMore: hasMore,
+        pageSize,
+        hasMore,
     };
 }

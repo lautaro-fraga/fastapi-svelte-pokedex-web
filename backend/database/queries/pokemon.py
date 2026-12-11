@@ -7,35 +7,35 @@ from sqlmodel import Session, select
 
 from constants import (
     ABILITIES,
-    ATAQUE,
-    ATAQUE_SP,
-    DEFENSA,
-    DEFENS_SP,
+    ATTACK,
+    DEFENSE,
     EGG_MOVES,
     EVOLUTIONS,
-    GEN,
+    GENERATIONS,
     HEIGHT,
     HP,
     ID,
     IMAGE,
-    INVOLUTIONS,
     LEVEL_MOVES,
     MACHINE_MOVES,
-    MOVE_METHOD_TO_KEY,
+    MOVE_METHOD_ID_TO_KEY,
     NAME,
+    PRE_EVOLUTIONS,
+    SPECIAL_ATTACK,
+    SPECIAL_DEFENSE,
+    SPEED,
     STATS,
-    TYPE,
-    VELOCIDAD,
-    WEAKNESS,
+    TYPES,
+    WEAKNESSES,
     WEIGHT,
 )
 from models import (
     Ability,
     Generation,
     Method,
+    Move,
     MoveGeneration,
     MoveType,
-    Movement,
     Pokemon,
     PokemonAbility,
     PokemonGeneration,
@@ -55,31 +55,31 @@ from schemas.pokemon import (
 
 
 class PokemonQueries:
-    def add_pokemon_records_to_dict(self, records, pokemons: Dict[int, any]) -> Dict:
+    def add_pokemon_records_to_dict(self, records, pokemon_map: Dict[int, any]) -> Dict:
         for row in records:
-            p_id, nombre, imagen, *rest = row
-            pokemons[p_id] = {
-                ID: p_id,
-                NAME: nombre,
-                IMAGE: imagen,
-                GEN: [],
-                TYPE: [],
+            pokemon_id, name, image, *rest = row
+            pokemon_map[pokemon_id] = {
+                ID: pokemon_id,
+                NAME: name,
+                IMAGE: image,
+                GENERATIONS: [],
+                TYPES: [],
             }
             if len(row) == 11:
-                altura, peso, ataque, defensa, sp_at, sp_df, hp, vel = rest
-                pokemons[p_id].update(
+                height, weight, attack, defense, sp_atk, sp_def, hp, speed = rest
+                pokemon_map[pokemon_id].update(
                     {
-                        HEIGHT: altura,
-                        WEIGHT: peso,
+                        HEIGHT: height,
+                        WEIGHT: weight,
                         EVOLUTIONS: [],
-                        INVOLUTIONS: [],
+                        PRE_EVOLUTIONS: [],
                         STATS: {
-                            ATAQUE: ataque,
-                            DEFENSA: defensa,
-                            ATAQUE_SP: sp_at,
-                            DEFENS_SP: sp_df,
+                            ATTACK: attack,
+                            DEFENSE: defense,
+                            SPECIAL_ATTACK: sp_atk,
+                            SPECIAL_DEFENSE: sp_def,
                             HP: hp,
-                            VELOCIDAD: vel,
+                            SPEED: speed,
                         },
                         ABILITIES: [],
                         EGG_MOVES: [],
@@ -89,300 +89,313 @@ class PokemonQueries:
                 )
 
     def add_pokemon_type_record_to_dict(
-        self, session: Session, pokemons: Dict, id: Tuple[int]
+        self, session: Session, pokemon_map: Dict, pokemon_ids: Tuple[int, ...]
     ):
         weakness = aliased(Type)
         type_query = (
             select(
                 PokemonType.pokemon_id,
                 Type.id,
-                Type.nombre,
+                Type.name,
                 TypeWeakness.weakness_id,
-                weakness.nombre,
+                weakness.name,
             )
             .select_from(Type)
             .join(TypeWeakness, Type.id == TypeWeakness.type_id)
             .join(weakness, TypeWeakness.weakness_id == weakness.id)
             .join(PokemonType, Type.id == PokemonType.type_id)
-            .where(PokemonType.pokemon_id.in_(id))
+            .where(PokemonType.pokemon_id.in_(pokemon_ids))
         )
 
-        types = session.exec(type_query).all()
-        for type in types:
-            p_id, t_id, t_nombre, w_id, w_nombre = type
-            debilidad = {ID: w_id, NAME: w_nombre}
-            tipo = {ID: t_id, NAME: t_nombre, WEAKNESS: [debilidad]}
+        rows = session.exec(type_query).all()
+        for row in rows:
+            pokemon_id, type_id, type_name, weakness_id, weakness_name = row
+            weakness_entry = {ID: weakness_id, NAME: weakness_name}
 
-            seen_weakness = False
-            for i in pokemons[p_id][TYPE]:
-                if t_id == i[ID]:
-                    i[WEAKNESS].append(debilidad)
-                    seen_weakness = True
+            seen_type = False
+            for existing_type in pokemon_map[pokemon_id][TYPES]:
+                if type_id == existing_type[ID]:
+                    existing_type[WEAKNESSES].append(weakness_entry)
+                    seen_type = True
                     break
-            if not seen_weakness:
-                tipo = {ID: t_id, NAME: t_nombre, WEAKNESS: [debilidad]}
-                pokemons[p_id][TYPE].append(tipo)
-        return pokemons
+            if not seen_type:
+                pokemon_map[pokemon_id][TYPES].append(
+                    {ID: type_id, NAME: type_name, WEAKNESSES: [weakness_entry]}
+                )
+        return pokemon_map
 
     def add_pokemon_generation_record_to_dict(
-        self, session: Session, pokemons: Dict, id: Tuple[int]
+        self, session: Session, pokemon_map: Dict, pokemon_ids: Tuple[int, ...]
     ):
         gen_query = (
-            select(PokemonGeneration.pokemon_id, Generation.id, Generation.nombre)
+            select(PokemonGeneration.pokemon_id, Generation.id, Generation.name)
             .select_from(Generation)
             .join(PokemonGeneration, Generation.id == PokemonGeneration.generation_id)
-            .where(PokemonGeneration.pokemon_id.in_(id))
+            .where(PokemonGeneration.pokemon_id.in_(pokemon_ids))
         )
 
         generations = session.exec(gen_query).all()
-        for gen in generations:
-            p_id, gen_id, gen_name = gen
-            generation = {ID: gen_id, NAME: gen_name}
-            pokemons[p_id][GEN].append(generation)
+        for pokemon_id, gen_id, gen_name in generations:
+            pokemon_map[pokemon_id][GENERATIONS].append({ID: gen_id, NAME: gen_name})
 
     def add_pokemon_abilities_record_to_dict(
-        self, session: Session, pokemons: Dict, id: Tuple[int]
+        self, session: Session, pokemon_map: Dict, pokemon_ids: Tuple[int, ...]
     ):
-        abil_query = (
-            select(PokemonAbility.pokemon_id, Ability.id, Ability.nombre)
+        ability_query = (
+            select(PokemonAbility.pokemon_id, Ability.id, Ability.name)
             .select_from(Ability)
             .join(PokemonAbility, Ability.id == PokemonAbility.ability_id)
-            .where(PokemonAbility.pokemon_id.in_(id))
+            .where(PokemonAbility.pokemon_id.in_(pokemon_ids))
         )
-        abilities = session.exec(abil_query).all()
+        abilities = session.exec(ability_query).all()
 
-        for abil in abilities:
-            p_id, ab_id, ab_name = abil
-            ability = {ID: ab_id, NAME: ab_name}
-            pokemons[p_id][ABILITIES].append(ability)
+        for pokemon_id, ability_id, ability_name in abilities:
+            pokemon_map[pokemon_id][ABILITIES].append(
+                {ID: ability_id, NAME: ability_name}
+            )
 
-    def add_pokemon_movements_record_to_dict(
-        self, session: Session, pokemons: Dict, id: Tuple[int]
+    def add_pokemon_moves_record_to_dict(
+        self, session: Session, pokemon_map: Dict, pokemon_ids: Tuple[int, ...]
     ):
         move_query = (
             select(
                 PokemonMoveMethod.pokemon_id,
-                Movement.id,
-                Movement.nombre,
-                Method.nombre,
+                Move.id,
+                Move.name,
+                Method.id,
                 Generation.id,
-                Generation.nombre,
+                Generation.name,
                 Type.id,
-                Type.nombre,
-                Movement.categoria,
-                Movement.potencia,
-                Movement.precision,
-                Movement.puntos_de_poder,
-                Movement.efecto,
+                Type.name,
+                Move.category,
+                Move.power,
+                Move.accuracy,
+                Move.power_points,
+                Move.effect,
             )
-            .select_from(Movement)
-            .join(
-                PokemonMoveMethod,
-                PokemonMoveMethod.movement_id == Movement.id,
-            )
+            .select_from(Move)
+            .join(PokemonMoveMethod, PokemonMoveMethod.move_id == Move.id)
             .join(Method, PokemonMoveMethod.method_id == Method.id)
-            .join(MoveGeneration, MoveGeneration.movement_id == Movement.id)
+            .join(MoveGeneration, MoveGeneration.move_id == Move.id)
             .join(Generation, MoveGeneration.generation_id == Generation.id)
-            .join(MoveType, MoveType.movement_id == Movement.id)
+            .join(MoveType, MoveType.move_id == Move.id)
             .join(Type, Type.id == MoveType.type_id)
-            .where(PokemonMoveMethod.pokemon_id.in_(id))
-            .order_by(Movement.nombre)
+            .where(PokemonMoveMethod.pokemon_id.in_(pokemon_ids))
+            .order_by(Move.name)
         )
 
-        movements = session.exec(move_query).all()
+        rows = session.exec(move_query).all()
 
-        for move in movements:
-            if not len(move) == 13:
+        for row in rows:
+            if len(row) != 13:
                 continue
             (
-                p_id,
+                pokemon_id,
                 move_id,
                 move_name,
-                meth_name,
+                method_id,
                 gen_id,
                 gen_name,
                 type_id,
-                type_nombre,
+                type_name,
                 category,
-                potencia,
-                precision,
+                power,
+                accuracy,
                 power_points,
-                efecto,
-            ) = move
+                effect,
+            ) = row
 
-            method = MOVE_METHOD_TO_KEY.get(meth_name)
-            generation = NamedEntity(**{ID: gen_id, NAME: gen_name})
-            tipo = NamedEntity(**{ID: type_id, NAME: type_nombre})
+            method_key = MOVE_METHOD_ID_TO_KEY.get(method_id)
+            if method_key is None:
+                continue
+            generation = NamedEntity(id=gen_id, name=gen_name)
+            move_type = NamedEntity(id=type_id, name=type_name)
 
-            movimiento = MoveResponse(
+            move = MoveResponse(
                 id=move_id,
-                nombre=move_name,
-                generaciones=generation,
-                tipos=tipo,
-                categoria=category,
-                potencia=potencia,
-                precision=precision,
-                puntos_de_poder=power_points,
-                efecto=efecto,
+                name=move_name,
+                generation=generation,
+                type=move_type,
+                category=category,
+                power=power,
+                accuracy=accuracy,
+                power_points=power_points,
+                effect=effect,
             )
 
-            pokemons[p_id][method].append(movimiento)
+            pokemon_map[pokemon_id][method_key].append(move)
 
     def add_full_evolution_chain_record_to_dict(
-        self, session: Session, pokemons: Dict, id: Tuple[int]
+        self, session: Session, pokemon_map: Dict, pokemon_ids: Tuple[int, ...]
     ):
-        if isinstance(id, int):
-            id = tuple([id, 0])
-        placeholders = ", ".join(f":id_{i}" for i in range(len(id)))
-        params = {f"id_{i}": id_ for i, id_ in enumerate(id)}
+        if isinstance(pokemon_ids, int):
+            pokemon_ids = (pokemon_ids, 0)
+        placeholders = ", ".join(f":id_{i}" for i in range(len(pokemon_ids)))
+        params = {f"id_{i}": pid for i, pid in enumerate(pokemon_ids)}
 
-        antecesor_query = text(
+        ancestor_query = text(
             f"""
-        WITH RECURSIVE ancestors(pokemon_id, original_id) AS (SELECT pokemon_id, evolution_id AS original_id 
-        FROM pokemon_evolution WHERE evolution_id IN ({placeholders})
-        UNION ALL SELECT e.pokemon_id, a.original_id FROM pokemon_evolution e JOIN ancestors a ON e.evolution_id = a.pokemon_id)
-        SELECT a.original_id, p.id, p.nombre, p.imagen FROM pokemon p JOIN ancestors a ON p.id = a.pokemon_id;
+        WITH RECURSIVE ancestors(pokemon_id, original_id) AS (
+            SELECT pokemon_id, evolution_id AS original_id
+            FROM pokemon_evolution
+            WHERE evolution_id IN ({placeholders})
+            UNION ALL
+            SELECT e.pokemon_id, a.original_id
+            FROM pokemon_evolution e
+            JOIN ancestors a ON e.evolution_id = a.pokemon_id
+        )
+        SELECT a.original_id, p.id, p.name, p.image
+        FROM pokemon p
+        JOIN ancestors a ON p.id = a.pokemon_id;
         """
         )
-        descendant_query2 = text(
+        descendant_query = text(
             f"""
-        WITH RECURSIVE 
-        descendants(original_id, evolution_id) AS (SELECT pokemon_id AS original_id, evolution_id FROM pokemon_evolution WHERE pokemon_id IN 
-        ({placeholders})
-        UNION ALL SELECT d.original_id, e.evolution_id
-        FROM pokemon_evolution e    JOIN descendants d ON e.pokemon_id = d.evolution_id) 
-        SELECT d.original_id, p.id, p.nombre, p.imagen FROM pokemon p JOIN descendants d ON p.id = d.evolution_id;
+        WITH RECURSIVE descendants(original_id, evolution_id) AS (
+            SELECT pokemon_id AS original_id, evolution_id
+            FROM pokemon_evolution
+            WHERE pokemon_id IN ({placeholders})
+            UNION ALL
+            SELECT d.original_id, e.evolution_id
+            FROM pokemon_evolution e
+            JOIN descendants d ON e.pokemon_id = d.evolution_id
+        )
+        SELECT d.original_id, p.id, p.name, p.image
+        FROM pokemon p
+        JOIN descendants d ON p.id = d.evolution_id;
         """
         )
-        descendants = session.exec(descendant_query2, params=params).all()
-        antecesors = session.exec(antecesor_query, params=params).all()
-        for evol in antecesors:
-            if not len(evol) == 4:
+        descendants = session.exec(descendant_query, params=params).all()
+        ancestors = session.exec(ancestor_query, params=params).all()
+        for row in ancestors:
+            if len(row) != 4:
                 continue
-            p_id, evol_id, evol_nombre, evol_imagen = evol
-            evolution = PokemonEvolution(
-                id=evol_id, nombre=evol_nombre, imagen=evol_imagen
+            pokemon_id, evol_id, evol_name, evol_image = row
+            pokemon_map[pokemon_id][PRE_EVOLUTIONS].append(
+                PokemonEvolution(id=evol_id, name=evol_name, image=evol_image)
             )
-            pokemons[p_id][INVOLUTIONS].append(evolution)
-        for evol in descendants:
-            if not len(evol) == 4:
+        for row in descendants:
+            if len(row) != 4:
                 continue
-            p_id, evol_id, evol_nombre, evol_imagen = evol
-            evolution = PokemonEvolution(
-                id=evol_id, nombre=evol_nombre, imagen=evol_imagen
+            pokemon_id, evol_id, evol_name, evol_image = row
+            pokemon_map[pokemon_id][EVOLUTIONS].append(
+                PokemonEvolution(id=evol_id, name=evol_name, image=evol_image)
             )
-            pokemons[p_id][EVOLUTIONS].append(evolution)
 
     def build_simple_pokemon(
-        self, session: Session, offset: int, limit: int, id: Optional[Tuple[int]] = None
+        self,
+        session: Session,
+        offset: int,
+        limit: int,
+        pokemon_ids: Optional[Tuple[int, ...]] = None,
     ) -> List[PokemonSummary]:
         constraints = []
-        if id is None:
+        if pokemon_ids is None:
             constraints.append(True)
         else:
-            if isinstance(id, int):
-                id = tuple([id])
-            constraints.append(Pokemon.id.in_(id))
-        pokemons: dict[int, any] = {}
+            if isinstance(pokemon_ids, int):
+                pokemon_ids = (pokemon_ids,)
+            constraints.append(Pokemon.id.in_(pokemon_ids))
+        pokemon_map: dict[int, any] = {}
 
-        pok_query = (
-            select(Pokemon.id, Pokemon.nombre, Pokemon.imagen)
+        query = (
+            select(Pokemon.id, Pokemon.name, Pokemon.image)
             .select_from(Pokemon)
             .where(*constraints)
             .limit(limit)
             .offset(offset)
         )
 
-        rows = session.exec(pok_query).all()
-        self.add_pokemon_records_to_dict(rows, pokemons)
-        retrieved_ids = tuple(pokemons.keys())
+        rows = session.exec(query).all()
+        self.add_pokemon_records_to_dict(rows, pokemon_map)
+        retrieved_ids = tuple(pokemon_map.keys())
 
-        self.add_pokemon_type_record_to_dict(session, pokemons, retrieved_ids)
-        self.add_pokemon_generation_record_to_dict(session, pokemons, retrieved_ids)
+        self.add_pokemon_type_record_to_dict(session, pokemon_map, retrieved_ids)
+        self.add_pokemon_generation_record_to_dict(session, pokemon_map, retrieved_ids)
 
-        return [PokemonSummary(**pok) for pok in (pokemons.values())]
+        return [PokemonSummary(**entry) for entry in pokemon_map.values()]
 
     def build_pokemon(
         self,
         session: Session,
         offset: int,
         limit: int,
-        id: Tuple[int],
-        pokemon_with_stats: bool = False,
+        pokemon_ids: Tuple[int, ...],
+        with_stats_only: bool = False,
     ) -> List[PokemonDetail]:
-        pokemons: dict[int, any] = {}
-        if isinstance(id, int):
-            id = tuple([id])
+        pokemon_map: dict[int, any] = {}
+        if isinstance(pokemon_ids, int):
+            pokemon_ids = (pokemon_ids,)
 
-        pok_query = (
+        query = (
             select(
                 Pokemon.id,
-                Pokemon.nombre,
-                Pokemon.imagen,
-                Pokemon.altura,
-                Pokemon.peso,
-                Pokemon.Ataque,
-                Pokemon.Defensa,
-                Pokemon.Ataque_Especial,
-                Pokemon.Defensa_Especial,
-                Pokemon.HP,
-                Pokemon.Velocidad,
+                Pokemon.name,
+                Pokemon.image,
+                Pokemon.height,
+                Pokemon.weight,
+                Pokemon.attack,
+                Pokemon.defense,
+                Pokemon.special_attack,
+                Pokemon.special_defense,
+                Pokemon.hp,
+                Pokemon.speed,
             )
             .select_from(Pokemon)
-            .where(Pokemon.id.in_(id))
+            .where(Pokemon.id.in_(pokemon_ids))
             .order_by(Pokemon.id)
             .limit(limit)
             .offset(offset)
         )
-        rows = session.exec(pok_query).all()
-        self.add_pokemon_records_to_dict(rows, pokemons)
-        retrieved_ids = tuple(pokemons.keys())
+        rows = session.exec(query).all()
+        self.add_pokemon_records_to_dict(rows, pokemon_map)
+        retrieved_ids = tuple(pokemon_map.keys())
 
-        if len(retrieved_ids) == 0:
+        if not retrieved_ids:
             return []
-        self.add_pokemon_type_record_to_dict(session, pokemons, retrieved_ids)
-        self.add_pokemon_generation_record_to_dict(session, pokemons, retrieved_ids)
-        if pokemon_with_stats:
-            return [PokemonWithStats(**pok) for pok in (pokemons.values())]
-        self.add_pokemon_abilities_record_to_dict(session, pokemons, retrieved_ids)
-        self.add_pokemon_movements_record_to_dict(session, pokemons, retrieved_ids)
-        self.add_full_evolution_chain_record_to_dict(session, pokemons, retrieved_ids)
-        return [PokemonDetail(**pok) for pok in (pokemons.values())]
+        self.add_pokemon_type_record_to_dict(session, pokemon_map, retrieved_ids)
+        self.add_pokemon_generation_record_to_dict(session, pokemon_map, retrieved_ids)
+        if with_stats_only:
+            return [PokemonWithStats(**entry) for entry in pokemon_map.values()]
+        self.add_pokemon_abilities_record_to_dict(session, pokemon_map, retrieved_ids)
+        self.add_pokemon_moves_record_to_dict(session, pokemon_map, retrieved_ids)
+        self.add_full_evolution_chain_record_to_dict(
+            session, pokemon_map, retrieved_ids
+        )
+        return [PokemonDetail(**entry) for entry in pokemon_map.values()]
 
-    def list_pokemons(
+    def list_pokemon(
         self, session: Session, offset: int, limit: int
     ) -> List[PokemonSummary]:
-        pokemons = self.build_simple_pokemon(session, offset, limit, id=None)
-        return pokemons
+        return self.build_simple_pokemon(session, offset, limit, pokemon_ids=None)
 
-    def search_pok(self, session: Session, id: int) -> List[PokemonDetail]:
+    def get_pokemon(self, session: Session, pokemon_id: int) -> List[PokemonDetail]:
         try:
-            int(id)
+            int(pokemon_id)
         except ValueError:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="The ID must be an integer",
             )
-        pokemon = self.build_pokemon(session, offset=0, limit=2, id=tuple([id]))
-        return pokemon
+        return self.build_pokemon(session, offset=0, limit=2, pokemon_ids=(pokemon_id,))
 
-    def flexible_search_pok(
+    def search_pokemon(
         self,
         session: Session,
         offset: int,
         limit: int,
-        partial: Optional[str],
-        type: Optional[int],
+        partial_name: Optional[str],
+        type_id: Optional[int],
     ) -> List[PokemonSummary]:
         results: List[int] = []
         constraints = []
-        if partial is not None:
-            if not partial.isalpha():
+        if partial_name is not None:
+            if not partial_name.isalpha():
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=f"Partial name -{partial}- is invalid (ONLY alphabetical characters)",
+                    detail=f"Partial name -{partial_name}- is invalid (ONLY alphabetical characters)",
                 )
-        pok_query = (
+        query = (
             select(Pokemon.id)
             .select_from(Pokemon)
             .order_by(Pokemon.id)
@@ -390,35 +403,33 @@ class PokemonQueries:
             .offset(offset)
         )
 
-        if type is not None:
-            pok_query = pok_query.join(
-                PokemonType, PokemonType.pokemon_id == Pokemon.id
-            )
-            constraints.append(PokemonType.type_id == type)
-        if partial is not None:
-            constraints.append(Pokemon.nombre.like(f"%{partial}%"))
+        if type_id is not None:
+            query = query.join(PokemonType, PokemonType.pokemon_id == Pokemon.id)
+            constraints.append(PokemonType.type_id == type_id)
+        if partial_name is not None:
+            constraints.append(Pokemon.name.like(f"%{partial_name}%"))
 
         if constraints:
-            pok_query = pok_query.where(*constraints)
-        rows = session.exec(pok_query)
-        for row in rows:
-            id: int = row
-            results.append(id)
+            query = query.where(*constraints)
+        rows = session.exec(query)
+        for row_id in rows:
+            results.append(row_id)
         if not results:
             return []
-        ids = tuple(results)
-        return self.build_simple_pokemon(session, offset=0, limit=limit, id=ids)
+        return self.build_simple_pokemon(
+            session, offset=0, limit=limit, pokemon_ids=tuple(results)
+        )
 
-    def crear_pokemon_con_stats(
-        self, session: Session, id: int
+    def get_pokemon_with_stats(
+        self, session: Session, pokemon_id: int
     ) -> PokemonWithStats:
         pokemon = self.build_pokemon(
-            session, 0, 1, id=tuple([id]), pokemon_with_stats=True
+            session, 0, 1, pokemon_ids=(pokemon_id,), with_stats_only=True
         )
         return pokemon[0]
 
-    def buscar_pokemon(self, session: Session, id_pokemon: int) -> Pokemon:
-        pokemon = session.exec(select(Pokemon).where(Pokemon.id == id_pokemon)).first()
+    def get_pokemon_or_404(self, session: Session, pokemon_id: int) -> Pokemon:
+        pokemon = session.exec(select(Pokemon).where(Pokemon.id == pokemon_id)).first()
 
         if not pokemon:
             raise HTTPException(

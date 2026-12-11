@@ -1,0 +1,695 @@
+{
+  "id": 230,
+  "name": "Dulce Aroma",
+  "generation": {
+    "id": 2,
+    "name": "Generación II"
+  },
+  "type": {
+    "id": 1,
+    "name": "Normal"
+  },
+  "category": "estado",
+  "power": 0,
+  "accuracy": 100,
+  "power_points": 20,
+  "effect": "Lowers the target's evasion by one stage.",
+  "level_pokemon": [
+    {
+      "id": 1,
+      "name": "bulbasaur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+      "height": 0.7,
+      "weight": 6.9
+    },
+    {
+      "id": 2,
+      "name": "ivysaur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png",
+      "height": 1.0,
+      "weight": 13.0
+    },
+    {
+      "id": 3,
+      "name": "venusaur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png",
+      "height": 2.0,
+      "weight": 100.0
+    },
+    {
+      "id": 43,
+      "name": "oddish",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/43.png",
+      "height": 0.5,
+      "weight": 5.4
+    },
+    {
+      "id": 44,
+      "name": "gloom",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/44.png",
+      "height": 0.8,
+      "weight": 8.6
+    },
+    {
+      "id": 45,
+      "name": "vileplume",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/45.png",
+      "height": 1.2,
+      "weight": 18.6
+    },
+    {
+      "id": 69,
+      "name": "bellsprout",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/69.png",
+      "height": 0.7,
+      "weight": 4.0
+    },
+    {
+      "id": 70,
+      "name": "weepinbell",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/70.png",
+      "height": 1.0,
+      "weight": 6.4
+    },
+    {
+      "id": 71,
+      "name": "victreebel",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/71.png",
+      "height": 1.7,
+      "weight": 15.5
+    },
+    {
+      "id": 152,
+      "name": "chikorita",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/152.png",
+      "height": 0.9,
+      "weight": 6.4
+    },
+    {
+      "id": 153,
+      "name": "bayleef",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/153.png",
+      "height": 1.2,
+      "weight": 15.8
+    },
+    {
+      "id": 154,
+      "name": "meganium",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/154.png",
+      "height": 1.8,
+      "weight": 100.5
+    },
+    {
+      "id": 182,
+      "name": "bellossom",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/182.png",
+      "height": 0.4,
+      "weight": 5.8
+    },
+    {
+      "id": 216,
+      "name": "teddiursa",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/216.png",
+      "height": 0.6,
+      "weight": 8.8
+    },
+    {
+      "id": 217,
+      "name": "ursaring",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/217.png",
+      "height": 1.8,
+      "weight": 125.8
+    },
+    {
+      "id": 283,
+      "name": "surskit",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/283.png",
+      "height": 0.5,
+      "weight": 1.7
+    },
+    {
+      "id": 284,
+      "name": "masquerain",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/284.png",
+      "height": 0.8,
+      "weight": 3.6
+    },
+    {
+      "id": 303,
+      "name": "mawile",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/303.png",
+      "height": 0.6,
+      "weight": 11.5
+    },
+    {
+      "id": 314,
+      "name": "illumise",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/314.png",
+      "height": 0.6,
+      "weight": 17.7
+    },
+    {
+      "id": 315,
+      "name": "roselia",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/315.png",
+      "height": 0.3,
+      "weight": 2.0
+    },
+    {
+      "id": 357,
+      "name": "tropius",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/357.png",
+      "height": 2.0,
+      "weight": 100.0
+    },
+    {
+      "id": 407,
+      "name": "roserade",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/407.png",
+      "height": 0.9,
+      "weight": 14.5
+    },
+    {
+      "id": 415,
+      "name": "combee",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/415.png",
+      "height": 0.3,
+      "weight": 5.5
+    },
+    {
+      "id": 416,
+      "name": "vespiquen",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/416.png",
+      "height": 1.2,
+      "weight": 38.5
+    },
+    {
+      "id": 455,
+      "name": "carnivine",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/455.png",
+      "height": 1.4,
+      "weight": 27.0
+    },
+    {
+      "id": 492,
+      "name": "shaymin-land",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/492.png",
+      "height": 0.2,
+      "weight": 2.1
+    },
+    {
+      "id": 556,
+      "name": "maractus",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/556.png",
+      "height": 1.0,
+      "weight": 28.0
+    },
+    {
+      "id": 590,
+      "name": "foongus",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/590.png",
+      "height": 0.2,
+      "weight": 1.0
+    },
+    {
+      "id": 591,
+      "name": "amoonguss",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/591.png",
+      "height": 0.6,
+      "weight": 10.5
+    },
+    {
+      "id": 682,
+      "name": "spritzee",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/682.png",
+      "height": 0.2,
+      "weight": 0.5
+    },
+    {
+      "id": 683,
+      "name": "aromatisse",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/683.png",
+      "height": 0.8,
+      "weight": 15.5
+    },
+    {
+      "id": 684,
+      "name": "swirlix",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/684.png",
+      "height": 0.4,
+      "weight": 3.5
+    },
+    {
+      "id": 685,
+      "name": "slurpuff",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/685.png",
+      "height": 0.8,
+      "weight": 5.0
+    },
+    {
+      "id": 742,
+      "name": "cutiefly",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/742.png",
+      "height": 0.1,
+      "weight": 0.2
+    },
+    {
+      "id": 743,
+      "name": "ribombee",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/743.png",
+      "height": 0.2,
+      "weight": 0.5
+    },
+    {
+      "id": 753,
+      "name": "fomantis",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/753.png",
+      "height": 0.3,
+      "weight": 1.5
+    },
+    {
+      "id": 754,
+      "name": "lurantis",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/754.png",
+      "height": 0.9,
+      "weight": 18.5
+    },
+    {
+      "id": 757,
+      "name": "salandit",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/757.png",
+      "height": 0.6,
+      "weight": 4.8
+    },
+    {
+      "id": 758,
+      "name": "salazzle",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/758.png",
+      "height": 1.2,
+      "weight": 22.2
+    },
+    {
+      "id": 761,
+      "name": "bounsweet",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/761.png",
+      "height": 0.3,
+      "weight": 3.2
+    },
+    {
+      "id": 762,
+      "name": "steenee",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/762.png",
+      "height": 0.7,
+      "weight": 8.2
+    },
+    {
+      "id": 763,
+      "name": "tsareena",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/763.png",
+      "height": 1.2,
+      "weight": 21.4
+    },
+    {
+      "id": 764,
+      "name": "comfey",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/764.png",
+      "height": 0.1,
+      "weight": 0.3
+    },
+    {
+      "id": 786,
+      "name": "tapu-lele",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/786.png",
+      "height": 1.2,
+      "weight": 18.6
+    },
+    {
+      "id": 829,
+      "name": "gossifleur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/829.png",
+      "height": 0.4,
+      "weight": 2.2
+    },
+    {
+      "id": 830,
+      "name": "eldegoss",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/830.png",
+      "height": 0.5,
+      "weight": 2.5
+    },
+    {
+      "id": 842,
+      "name": "appletun",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/842.png",
+      "height": 0.4,
+      "weight": 13.0
+    },
+    {
+      "id": 868,
+      "name": "milcery",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/868.png",
+      "height": 0.2,
+      "weight": 0.3
+    },
+    {
+      "id": 869,
+      "name": "alcremie",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/869.png",
+      "height": 0.3,
+      "weight": 0.5
+    },
+    {
+      "id": 10006,
+      "name": "shaymin-sky",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10006.png",
+      "height": 0.4,
+      "weight": 5.2
+    },
+    {
+      "id": 10033,
+      "name": "venusaur-mega",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10033.png",
+      "height": 2.4,
+      "weight": 155.5
+    },
+    {
+      "id": 10052,
+      "name": "mawile-mega",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10052.png",
+      "height": 1.0,
+      "weight": 23.5
+    },
+    {
+      "id": 10128,
+      "name": "lurantis-totem",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10128.png",
+      "height": 1.5,
+      "weight": 58.0
+    },
+    {
+      "id": 10129,
+      "name": "salazzle-totem",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10129.png",
+      "height": 2.1,
+      "weight": 81.0
+    },
+    {
+      "id": 10150,
+      "name": "ribombee-totem",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10150.png",
+      "height": 0.4,
+      "weight": 2.0
+    }
+  ],
+  "machine_pokemon": [
+    {
+      "id": 1,
+      "name": "bulbasaur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+      "height": 0.7,
+      "weight": 6.9
+    },
+    {
+      "id": 2,
+      "name": "ivysaur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png",
+      "height": 1.0,
+      "weight": 13.0
+    },
+    {
+      "id": 3,
+      "name": "venusaur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png",
+      "height": 2.0,
+      "weight": 100.0
+    },
+    {
+      "id": 12,
+      "name": "butterfree",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/12.png",
+      "height": 1.1,
+      "weight": 32.0
+    },
+    {
+      "id": 15,
+      "name": "beedrill",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/15.png",
+      "height": 1.0,
+      "weight": 29.5
+    },
+    {
+      "id": 43,
+      "name": "oddish",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/43.png",
+      "height": 0.5,
+      "weight": 5.4
+    },
+    {
+      "id": 44,
+      "name": "gloom",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/44.png",
+      "height": 0.8,
+      "weight": 8.6
+    },
+    {
+      "id": 45,
+      "name": "vileplume",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/45.png",
+      "height": 1.2,
+      "weight": 18.6
+    },
+    {
+      "id": 46,
+      "name": "paras",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/46.png",
+      "height": 0.3,
+      "weight": 5.4
+    },
+    {
+      "id": 47,
+      "name": "parasect",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/47.png",
+      "height": 1.0,
+      "weight": 29.5
+    },
+    {
+      "id": 48,
+      "name": "venonat",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/48.png",
+      "height": 1.0,
+      "weight": 30.0
+    },
+    {
+      "id": 49,
+      "name": "venomoth",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/49.png",
+      "height": 1.5,
+      "weight": 12.5
+    },
+    {
+      "id": 69,
+      "name": "bellsprout",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/69.png",
+      "height": 0.7,
+      "weight": 4.0
+    },
+    {
+      "id": 70,
+      "name": "weepinbell",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/70.png",
+      "height": 1.0,
+      "weight": 6.4
+    },
+    {
+      "id": 71,
+      "name": "victreebel",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/71.png",
+      "height": 1.7,
+      "weight": 15.5
+    },
+    {
+      "id": 114,
+      "name": "tangela",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/114.png",
+      "height": 1.0,
+      "weight": 35.0
+    },
+    {
+      "id": 124,
+      "name": "jynx",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/124.png",
+      "height": 1.4,
+      "weight": 40.6
+    },
+    {
+      "id": 151,
+      "name": "mew",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/151.png",
+      "height": 0.4,
+      "weight": 4.0
+    },
+    {
+      "id": 152,
+      "name": "chikorita",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/152.png",
+      "height": 0.9,
+      "weight": 6.4
+    },
+    {
+      "id": 153,
+      "name": "bayleef",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/153.png",
+      "height": 1.2,
+      "weight": 15.8
+    },
+    {
+      "id": 154,
+      "name": "meganium",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/154.png",
+      "height": 1.8,
+      "weight": 100.5
+    },
+    {
+      "id": 165,
+      "name": "ledyba",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/165.png",
+      "height": 1.0,
+      "weight": 10.8
+    },
+    {
+      "id": 166,
+      "name": "ledian",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/166.png",
+      "height": 1.4,
+      "weight": 35.6
+    },
+    {
+      "id": 182,
+      "name": "bellossom",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/182.png",
+      "height": 0.4,
+      "weight": 5.8
+    },
+    {
+      "id": 187,
+      "name": "hoppip",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/187.png",
+      "height": 0.4,
+      "weight": 0.5
+    },
+    {
+      "id": 188,
+      "name": "skiploom",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/188.png",
+      "height": 0.6,
+      "weight": 1.0
+    },
+    {
+      "id": 189,
+      "name": "jumpluff",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/189.png",
+      "height": 0.8,
+      "weight": 3.0
+    },
+    {
+      "id": 191,
+      "name": "sunkern",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/191.png",
+      "height": 0.3,
+      "weight": 1.8
+    },
+    {
+      "id": 192,
+      "name": "sunflora",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/192.png",
+      "height": 0.8,
+      "weight": 8.5
+    },
+    {
+      "id": 204,
+      "name": "pineco",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/204.png",
+      "height": 0.6,
+      "weight": 7.2
+    },
+    {
+      "id": 205,
+      "name": "forretress",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/205.png",
+      "height": 1.2,
+      "weight": 125.8
+    },
+    {
+      "id": 238,
+      "name": "smoochum",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/238.png",
+      "height": 0.4,
+      "weight": 6.0
+    },
+    {
+      "id": 241,
+      "name": "miltank",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/241.png",
+      "height": 1.2,
+      "weight": 75.5
+    },
+    {
+      "id": 251,
+      "name": "celebi",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/251.png",
+      "height": 0.6,
+      "weight": 5.0
+    }
+  ],
+  "egg_pokemon": [
+    {
+      "id": 46,
+      "name": "paras",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/46.png",
+      "height": 0.3,
+      "weight": 5.4
+    },
+    {
+      "id": 191,
+      "name": "sunkern",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/191.png",
+      "height": 0.3,
+      "weight": 1.8
+    },
+    {
+      "id": 213,
+      "name": "shuckle",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/213.png",
+      "height": 0.6,
+      "weight": 20.5
+    },
+    {
+      "id": 270,
+      "name": "lotad",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/270.png",
+      "height": 0.5,
+      "weight": 2.6
+    },
+    {
+      "id": 420,
+      "name": "cherubi",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/420.png",
+      "height": 0.4,
+      "weight": 3.3
+    },
+    {
+      "id": 495,
+      "name": "snivy",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/495.png",
+      "height": 0.6,
+      "weight": 8.1
+    },
+    {
+      "id": 548,
+      "name": "petilil",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/548.png",
+      "height": 0.5,
+      "weight": 6.6
+    }
+  ]
+}

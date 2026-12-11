@@ -8,12 +8,13 @@ from sqlmodel import Session, select
 from constants import (
     ABILITIES,
     ACCURACY,
-    CLASS,
+    CATEGORY,
     EFFECT,
     EGG_ID,
     EGG_MOVES,
     EVOLUTIONS,
-    GEN,
+    GENERATION,
+    GENERATIONS,
     HEIGHT,
     ID,
     IMAGE,
@@ -26,7 +27,8 @@ from constants import (
     POWER_POINTS,
     STATS,
     TYPE,
-    WEAKNESS,
+    TYPES,
+    WEAKNESSES,
     WEIGHT,
 )
 from database.seed.csv_loader import (
@@ -34,16 +36,16 @@ from database.seed.csv_loader import (
     create_generation_dictionary,
     create_move_methods_dictionary,
     create_pokemon_type_dictionary,
-    extract_add_abilties,
+    extract_add_abilities,
     extract_type_weakness,
 )
 from models import (
     Ability,
     Generation,
     Method,
+    Move,
     MoveGeneration,
     MoveType,
-    Movement,
     Pokemon,
     PokemonAbility,
     PokemonEvolution,
@@ -57,264 +59,219 @@ from models import (
 logger = logging.getLogger(__name__)
 
 
-class SeedDB:
+class Seeder:
     def __init__(
         self,
         engine: Engine = None,
         pokedex: Optional[Dict] = None,
-        dic_movimientos: Optional[Dict] = None,
+        moves_by_id: Optional[Dict] = None,
     ):
         if engine is None:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail="Database not initialized correctly. Check SEED procedure.",
+                detail="Database not initialized correctly. Check seed procedure.",
             )
-        self.pokemons: dict = pokedex
-        self.movimientos: dict = dic_movimientos
+        self.pokemon_by_id: Optional[dict] = pokedex
+        self.moves_by_id: Optional[dict] = moves_by_id
         self.engine: Engine = engine
 
-    def is_db_pokemon_seeded(self, session: Session) -> bool:
-        result = session.exec(select(Pokemon).limit(1)).first()
-        return result is None
+    def is_pokemon_empty(self, session: Session) -> bool:
+        return session.exec(select(Pokemon).limit(1)).first() is None
 
-    def is_db_movement_seeded(self, session: Session) -> bool:
-        result = session.exec(select(Movement).limit(1)).first()
-        return result is None
+    def is_move_empty(self, session: Session) -> bool:
+        return session.exec(select(Move).limit(1)).first() is None
 
-    def is_db_generation_seeded(self, session: Session) -> bool:
-        result = session.exec(select(Generation).limit(1)).first()
-        return result is None
+    def is_generation_empty(self, session: Session) -> bool:
+        return session.exec(select(Generation).limit(1)).first() is None
 
-    def is_db_ability_seeded(self, session: Session) -> bool:
-        result = session.exec(select(Ability).limit(1)).first()
-        return result is None
+    def is_ability_empty(self, session: Session) -> bool:
+        return session.exec(select(Ability).limit(1)).first() is None
 
-    def is_db_type_seeded(self, session: Session) -> bool:
-        result = session.exec(select(Type).limit(1)).first()
-        result2 = session.exec(select(TypeWeakness).limit(1)).first()
-        return result is None or result2 is None
+    def is_type_empty(self, session: Session) -> bool:
+        has_type = session.exec(select(Type).limit(1)).first()
+        has_weakness = session.exec(select(TypeWeakness).limit(1)).first()
+        return has_type is None or has_weakness is None
 
-    def is_db_method_seeded(self, session: Session) -> bool:
-        result = session.exec(select(Method).limit(1)).first()
-        return result is None
+    def is_method_empty(self, session: Session) -> bool:
+        return session.exec(select(Method).limit(1)).first() is None
 
-    def is_db_seeded(self):
+    def seed_if_needed(self) -> None:
         need_to_commit = False
         with Session(self.engine).no_autoflush as session:
-            pok_s = self.is_db_pokemon_seeded(session)
-            mov_s = self.is_db_movement_seeded(session)
-            gen_s = self.is_db_generation_seeded(session)
-            abi_s = self.is_db_ability_seeded(session)
-            type_s = self.is_db_type_seeded(session)
-            meth_s = self.is_db_method_seeded(session)
-            if any([pok_s, mov_s, gen_s, abi_s, type_s, meth_s]):
-                pokedex, movimientos, *rest = construct_database()
-                self.movimientos = movimientos
-                self.pokemons = pokedex
+            pok_empty = self.is_pokemon_empty(session)
+            move_empty = self.is_move_empty(session)
+            gen_empty = self.is_generation_empty(session)
+            ability_empty = self.is_ability_empty(session)
+            type_empty = self.is_type_empty(session)
+            method_empty = self.is_method_empty(session)
+
+            if any(
+                [
+                    pok_empty,
+                    move_empty,
+                    gen_empty,
+                    ability_empty,
+                    type_empty,
+                    method_empty,
+                ]
+            ):
+                pokedex, moves_by_id, *_ = construct_database()
+                self.moves_by_id = moves_by_id
+                self.pokemon_by_id = pokedex
                 need_to_commit = True
-            if pok_s:
-                logger.warning(
-                    "Pokemon-related-relations are empty, proceeding with seed"
-                )
+
+            if pok_empty:
+                logger.warning("Pokemon tables are empty; seeding from CSV data.")
                 self.seed_pokemon(session)
 
-            if mov_s:
-                logger.warning(
-                    "Movement-related-relations are empty, proceeding with seed"
-                )
-                self.seed_movement(session)
+            if move_empty:
+                logger.warning("Move tables are empty; seeding from CSV data.")
+                self.seed_moves(session)
 
-            if gen_s:
-                logger.warning(
-                    "Generation-related-relations are empty, proceeding with seed"
-                )
-                self.seed_generation(session)
+            if gen_empty:
+                logger.warning("Generation table is empty; seeding from CSV data.")
+                self.seed_generations(session)
 
-            if abi_s:
-                logger.warning(
-                    "Ability-related-relations are empty, proceeding with seed"
-                )
-                self.seed_ability(session)
+            if ability_empty:
+                logger.warning("Ability table is empty; seeding from CSV data.")
+                self.seed_abilities(session)
 
-            if type_s:
-                logger.warning("Type-related-relations are empty, proceeding with seed")
+            if type_empty:
+                logger.warning("Type tables are empty; seeding from CSV data.")
                 self.seed_types(session)
 
-            if meth_s:
-                logger.warning(
-                    "Method-related-relations are empty, proceeding with seed"
-                )
+            if method_empty:
+                logger.warning("Method table is empty; seeding from CSV data.")
                 self.seed_methods(session)
+
             if need_to_commit:
                 session.commit()
 
-    def seed_pokemon(self, session: Session):
-        """Agrega los datos del diccionario general a las relaciones: pokemon,
-        pokemon-ability, pokemon-evolution, pokemon-generation, pokemon-tipo,
-        y pokemon-movimiento-método"""
-        for p in self.pokemons.values():
-            (
-                p_id,
-                p_nombre,
-                p_imagen,
-                p_altura,
-                p_peso,
-                p_tipos,
-                p_gen,
-                p_stats,
-                p_hab,
-                p_evol,
-            ) = (
-                p[ID],
-                p[NAME],
-                p[IMAGE],
-                p[HEIGHT],
-                p[WEIGHT],
-                p[TYPE],
-                p.get(GEN),
-                p[STATS],
-                p[ABILITIES],
-                p.get(EVOLUTIONS),
-            )
+    is_db_seeded = seed_if_needed
+
+    def seed_pokemon(self, session: Session) -> None:
+        """Seed pokemon and their evolution, type, move, ability, and generation links."""
+        for entry in self.pokemon_by_id.values():
+            pokemon_id = entry[ID]
             pokemon = Pokemon(
-                id=p_id,
-                nombre=p_nombre,
-                imagen=p_imagen,
-                altura=p_altura,
-                peso=p_peso,
-                **p_stats,
+                id=pokemon_id,
+                name=entry[NAME],
+                image=entry[IMAGE],
+                height=entry[HEIGHT],
+                weight=entry[WEIGHT],
+                **entry[STATS],
             )
             session.add(pokemon)
 
-            if p_evol is not None:
-                for evol in p_evol:
-                    evolution = PokemonEvolution(
-                        pokemon_id=p_id, evolution_id=evol[ID]
+            evolutions = entry.get(EVOLUTIONS)
+            if evolutions is not None:
+                for evol in evolutions:
+                    session.add(
+                        PokemonEvolution(pokemon_id=pokemon_id, evolution_id=evol[ID])
                     )
-                    session.add(evolution)
 
-            for tipo in p_tipos:
-                tipo_pokemon = PokemonType(pokemon_id=p_id, type_id=tipo[ID])
-                session.add(tipo_pokemon)
+            for type_entry in entry[TYPES]:
+                session.add(
+                    PokemonType(pokemon_id=pokemon_id, type_id=type_entry[ID])
+                )
 
-            for method, method_id in [
+            for method_key, method_id in [
                 (LEVEL_MOVES, LEVEL_ID),
                 (EGG_MOVES, EGG_ID),
                 (MACHINE_MOVES, MACHINE_ID),
             ]:
-                if method in p:
-                    for move_id in p[method]:
-                        instance = PokemonMoveMethod(
-                            pokemon_id=p_id, movement_id=move_id, method_id=method_id
+                if method_key in entry:
+                    for move_id in entry[method_key]:
+                        session.add(
+                            PokemonMoveMethod(
+                                pokemon_id=pokemon_id,
+                                move_id=move_id,
+                                method_id=method_id,
+                            )
                         )
-                        session.add(instance)
 
-            for habilidad in p_hab:
-                tipo_pokemon = PokemonAbility(
-                    pokemon_id=p_id, ability_id=habilidad[ID]
-                )
-                session.add(tipo_pokemon)
-
-            if p_gen is not None:
-                for gen in p_gen:
-                    tipo_pokemon = PokemonGeneration(
-                        pokemon_id=p_id, generation_id=gen[ID]
+            for ability_entry in entry[ABILITIES]:
+                session.add(
+                    PokemonAbility(
+                        pokemon_id=pokemon_id, ability_id=ability_entry[ID]
                     )
-                    session.add(tipo_pokemon)
+                )
 
-    def seed_movement(self, session: Session):
-        """Agrega los datos del diccionario general a las relaciones: movimiento,
-        movimiento-tipo, movimiento-generacion"""
-        for mov in self.movimientos.values():
-            (
-                mov_id,
-                mov_name,
-                mov_gen,
-                mov_type,
-                mov_class,
-                mov_effect,
-                mov_prec,
-                mov_power_points,
-                mov_power,
-            ) = (
-                mov[ID],
-                mov[NAME],
-                mov[GEN],
-                mov[TYPE],
-                mov[CLASS],
-                mov[EFFECT],
-                mov[ACCURACY],
-                mov[POWER_POINTS],
-                mov[POWER],
-            )
-            existing = session.exec(
-                select(Movement).where(Movement.id == mov_id)
-            ).first()
+            generations = entry.get(GENERATIONS)
+            if generations is not None:
+                for gen in generations:
+                    session.add(
+                        PokemonGeneration(
+                            pokemon_id=pokemon_id, generation_id=gen[ID]
+                        )
+                    )
+
+    def seed_moves(self, session: Session) -> None:
+        """Seed moves and their type and generation links."""
+        for move_entry in self.moves_by_id.values():
+            move_id = move_entry[ID]
+            existing = session.exec(select(Move).where(Move.id == move_id)).first()
             if existing:
                 continue
 
-            move_for_db = Movement(
-                id=mov_id,
-                nombre=mov_name,
-                categoria=mov_class,
-                potencia=mov_power,
-                precision=mov_prec,
-                puntos_de_poder=mov_power_points,
-                efecto=mov_effect,
+            session.add(
+                Move(
+                    id=move_id,
+                    name=move_entry[NAME],
+                    category=move_entry[CATEGORY],
+                    power=move_entry[POWER],
+                    accuracy=move_entry[ACCURACY],
+                    power_points=move_entry[POWER_POINTS],
+                    effect=move_entry[EFFECT],
+                )
             )
-            session.add(move_for_db)
 
-            mov_type_id = mov_type[ID]
-            movID_typeID = MoveType(movement_id=mov_id, type_id=mov_type_id)
-            session.add(movID_typeID)
-
-            mov_gen_id = mov_gen[ID]
-            movID_genID = MoveGeneration(
-                movement_id=mov_id, generation_id=mov_gen_id
+            session.add(MoveType(move_id=move_id, type_id=move_entry[TYPE][ID]))
+            session.add(
+                MoveGeneration(
+                    move_id=move_id, generation_id=move_entry[GENERATION][ID]
+                )
             )
-            session.add(movID_genID)
 
-    def seed_generation(self, session: Session):
-        """Agrega los datos del diccionario general a las relaciones: generation"""
-        gen_dict = create_generation_dictionary()
-        for el in gen_dict.values():
-            id, nombre = el[ID], el[NAME]
-            session.add(Generation(id=id, nombre=nombre))
+    def seed_generations(self, session: Session) -> None:
+        """Seed the generation table."""
+        for entry in create_generation_dictionary().values():
+            session.add(Generation(id=entry[ID], name=entry[NAME]))
 
-    def seed_ability(self, session: Session):
-        """Agrega los datos del diccionario general a las relaciones: ability"""
-        none, abils = extract_add_abilties()
-        for ab in abils.values():
-            ab_id = ab[ID]
-            ab_name = ab[NAME]
+    def seed_abilities(self, session: Session) -> None:
+        """Seed the ability table."""
+        _, abilities = extract_add_abilities()
+        for ability_entry in abilities.values():
+            ability_id = ability_entry[ID]
+            ability_name = ability_entry[NAME]
             existing = session.exec(
-                select(Ability).where(Ability.id == ab_id, Ability.nombre == ab_name)
+                select(Ability).where(
+                    Ability.id == ability_id, Ability.name == ability_name
+                )
             ).first()
             if existing:
                 continue
+            session.add(Ability(**ability_entry))
 
-            session.add(Ability(**ab))
-
-    def seed_types(self, session: Session):
-        """Agrega los datos del diccionario general a las relaciones: type, type_weakness"""
+    def seed_types(self, session: Session) -> None:
+        """Seed the type and type_weakness tables."""
         type_dict = create_pokemon_type_dictionary()
         weakness_dict = extract_type_weakness(type_dict)
 
-        for el in type_dict.values():
-            id, nombre = el[ID], el[NAME]
-            session.add(Type(id=id, nombre=nombre))
+        for entry in type_dict.values():
+            session.add(Type(id=entry[ID], name=entry[NAME]))
 
-        for dict in weakness_dict.values():
-            tipo_id = dict[ID]
-            if WEAKNESS not in dict:
+        for entry in weakness_dict.values():
+            type_id = entry[ID]
+            if WEAKNESSES not in entry:
                 continue
-            debilidades = dict[WEAKNESS]
-            for debilidad in debilidades:
-                deb_id = debilidad[ID]
-                session.add(TypeWeakness(type_id=tipo_id, weakness_id=deb_id))
+            for weakness in entry[WEAKNESSES]:
+                session.add(TypeWeakness(type_id=type_id, weakness_id=weakness[ID]))
 
-    def seed_methods(self, session: Session):
-        """Agrega los datos del diccionario general a las relaciones: methods"""
-        for id1, method in create_move_methods_dictionary().items():
-            method_for_db = Method(id=id1, nombre=method)
-            session.add(method_for_db)
+    def seed_methods(self, session: Session) -> None:
+        """Seed the move learn method table."""
+        for method_id, method_name in create_move_methods_dictionary().items():
+            session.add(Method(id=method_id, name=method_name))
+
+
+SeedDB = Seeder

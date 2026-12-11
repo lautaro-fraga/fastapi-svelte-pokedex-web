@@ -5,12 +5,12 @@ from fastapi import FastAPI
 from core.config import settings
 from core.dependencies import init_data_access_layer
 from database.engine import get_engine, init_db
-from database.seed.seeder import SeedDB
+from database.seed.seeder import Seeder
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db(reset=settings.reset_db)
-    SeedDB(engine=get_engine()).is_db_seeded()
+    Seeder(engine=get_engine()).seed_if_needed()
     init_data_access_layer()
     yield

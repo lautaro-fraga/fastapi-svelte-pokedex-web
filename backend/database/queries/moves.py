@@ -4,11 +4,11 @@ from sqlmodel import Session, select
 
 from constants import (
     ACCURACY,
-    CLASS,
+    CATEGORY,
     EFFECT,
-    GEN,
+    GENERATION,
     ID,
-    MOVE_METHOD_TO_POKEMON_KEY,
+    MOVE_METHOD_ID_TO_POKEMON_KEY,
     NAME,
     POWER,
     POWER_POINTS,
@@ -17,9 +17,9 @@ from constants import (
 from models import (
     Generation,
     Method,
+    Move,
     MoveGeneration,
     MoveType,
-    Movement,
     Pokemon,
     PokemonMoveMethod,
     Type,
@@ -33,30 +33,30 @@ class MoveQueries:
     def _move_select(self, *extra_columns):
         return (
             select(
-                Movement.id,
-                Movement.nombre,
+                Move.id,
+                Move.name,
                 Generation.id,
-                Generation.nombre,
+                Generation.name,
                 Type.id,
-                Type.nombre,
-                Movement.categoria,
-                Movement.potencia,
-                Movement.precision,
-                Movement.puntos_de_poder,
-                Movement.efecto,
+                Type.name,
+                Move.category,
+                Move.power,
+                Move.accuracy,
+                Move.power_points,
+                Move.effect,
                 *extra_columns,
             )
-            .select_from(Movement)
-            .join(MoveGeneration, MoveGeneration.movement_id == Movement.id)
+            .select_from(Move)
+            .join(MoveGeneration, MoveGeneration.move_id == Move.id)
             .join(Generation, MoveGeneration.generation_id == Generation.id)
-            .join(MoveType, MoveType.movement_id == Movement.id)
+            .join(MoveType, MoveType.move_id == Move.id)
             .join(Type, Type.id == MoveType.type_id)
         )
 
-    def build_movement(
+    def build_moves(
         self, records, extended: bool = False
     ) -> List[Union[MoveResponse, MoveDetail]]:
-        movimientos = {}
+        moves = {}
         for record in records:
             (
                 move_id,
@@ -64,101 +64,106 @@ class MoveQueries:
                 gen_id,
                 gen_name,
                 type_id,
-                type_nombre,
+                type_name,
                 category,
-                potencia,
-                precision,
+                power,
+                accuracy,
                 power_points,
-                efecto,
+                effect,
                 *rest,
             ) = record
-            generation = NamedEntity(**{ID: gen_id, NAME: gen_name})
-            tipo = NamedEntity(**{ID: type_id, NAME: type_nombre})
+            generation = NamedEntity(id=gen_id, name=gen_name)
+            move_type = NamedEntity(id=type_id, name=type_name)
 
-            if move_id not in movimientos:
-                movimientos[move_id] = {
+            if move_id not in moves:
+                moves[move_id] = {
                     ID: move_id,
                     NAME: move_name,
-                    GEN: generation,
-                    TYPE: tipo,
-                    CLASS: category,
-                    POWER: potencia,
-                    ACCURACY: precision,
+                    GENERATION: generation,
+                    TYPE: move_type,
+                    CATEGORY: category,
+                    POWER: power,
+                    ACCURACY: accuracy,
                     POWER_POINTS: power_points,
-                    EFFECT: efecto,
+                    EFFECT: effect,
                 }
 
             if extended and len(record) == 17:
-                meth_nombre, p_id, p_name, p_img, p_alt, p_peso = rest
+                method_id, pokemon_id, pokemon_name, image, height, weight = rest
                 pokemon = PokemonForMove(
-                    id=p_id, nombre=p_name, imagen=p_img, altura=p_alt, peso=p_peso
+                    id=pokemon_id,
+                    name=pokemon_name,
+                    image=image,
+                    height=height,
+                    weight=weight,
                 )
 
-                method = MOVE_METHOD_TO_POKEMON_KEY.get(meth_nombre)
-                if method not in movimientos[move_id]:
-                    movimientos[move_id][method] = []
-                movimientos[move_id][method].append(pokemon)
+                method_key = MOVE_METHOD_ID_TO_POKEMON_KEY.get(method_id)
+                if method_key is None:
+                    continue
+                if method_key not in moves[move_id]:
+                    moves[move_id][method_key] = []
+                moves[move_id][method_key].append(pokemon)
 
         if extended:
-            return [MoveDetail(**mov) for mov in movimientos.values()]
-        return [MoveResponse(**mov) for mov in movimientos.values()]
+            return [MoveDetail(**move) for move in moves.values()]
+        return [MoveResponse(**move) for move in moves.values()]
 
-    def get_simple_movement(
+    def query_moves(
         self,
         session: Session,
         offset: int,
         limit: int,
-        partial: Optional[str] = None,
-        tipo: Optional[int] = None,
-        id: Optional[Tuple[int]] = None,
+        partial_name: Optional[str] = None,
+        type_id: Optional[int] = None,
+        move_ids: Optional[Tuple[int, ...]] = None,
     ) -> List[MoveResponse]:
-        if isinstance(id, int):
-            id = tuple([id])
+        if isinstance(move_ids, int):
+            move_ids = (move_ids,)
         constraints = []
-        if tipo is not None:
-            constraints.append(MoveType.type_id == tipo)
-        if partial is not None:
-            constraints.append(Movement.nombre.like(f"%{partial}%"))
-        if id is not None:
-            constraints.append(Movement.id.in_(tuple(id)))
-        move_query = (
+        if type_id is not None:
+            constraints.append(MoveType.type_id == type_id)
+        if partial_name is not None:
+            constraints.append(Move.name.like(f"%{partial_name}%"))
+        if move_ids is not None:
+            constraints.append(Move.id.in_(tuple(move_ids)))
+        query = (
             self._move_select()
             .where(*constraints)
-            .order_by(Movement.id)
+            .order_by(Move.id)
             .limit(limit)
             .offset(offset)
         )
-        rows = session.exec(move_query)
-        return self.build_movement(rows)
+        rows = session.exec(query)
+        return self.build_moves(rows)
 
-    def get_extended_movement(
-        self, session: Session, id: Union[int, List]
+    def get_move_detail(
+        self, session: Session, move_id: Union[int, List[int]]
     ) -> List[MoveDetail]:
-        if isinstance(id, int):
-            id = [id]
+        if isinstance(move_id, int):
+            move_ids = (move_id,)
+        else:
+            move_ids = tuple(move_id)
 
-        move_query = (
+        query = (
             self._move_select(
-                Method.nombre,
+                Method.id,
                 Pokemon.id,
-                Pokemon.nombre,
-                Pokemon.imagen,
-                Pokemon.altura,
-                Pokemon.peso,
+                Pokemon.name,
+                Pokemon.image,
+                Pokemon.height,
+                Pokemon.weight,
             )
-            .join(
-                PokemonMoveMethod,
-                PokemonMoveMethod.movement_id == Movement.id,
-            )
+            .join(PokemonMoveMethod, PokemonMoveMethod.move_id == Move.id)
             .join(Method, PokemonMoveMethod.method_id == Method.id)
             .join(Pokemon, PokemonMoveMethod.pokemon_id == Pokemon.id)
             .order_by(Pokemon.id)
-            .where(PokemonMoveMethod.movement_id.in_(tuple(id)))
+            .where(PokemonMoveMethod.move_id.in_(move_ids))
         )
-        rows = session.exec(move_query)
-        return self.build_movement(rows, True)
+        rows = session.exec(query)
+        return self.build_moves(rows, extended=True)
 
-    def list_movements(
+    def list_moves(
         self, session: Session, offset: int, limit: int
     ) -> List[MoveResponse]:
-        return self.get_simple_movement(session, limit=limit, offset=offset)
+        return self.query_moves(session, limit=limit, offset=offset)

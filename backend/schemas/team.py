@@ -7,24 +7,24 @@ from schemas.member import MemberResponse, MemberWithStats
 
 
 class TeamBase(NamedEntity):
-    generacion: NamedEntity
+    generation: NamedEntity
 
 
 class TeamResponse(TeamBase):
-    integrantes: list[MemberResponse] | None = []
+    members: list[MemberResponse] | None = []
 
 
 class TeamDetail(TeamBase):
-    integrantes: list[MemberWithStats]
+    members: list[MemberWithStats]
 
 
 class TeamSummary(TeamBase):
-    cant_integrantes: int
+    member_count: int
 
 
 class TeamWrite(BaseModel):
-    nombre: str
-    id_generacion: int
+    name: str
+    generation_id: int
 
 
 class TeamCreate(TeamWrite):
@@ -37,6 +37,6 @@ class TeamUpdate(TeamWrite):
 
 class TeamFilters(BaseModel):
     id: Optional[str] = None
-    nombre: Optional[str] = None
+    name: Optional[str] = None
     limit: int = Field(100, gt=0, le=100)
     offset: int = Field(0, ge=0)

@@ -5,7 +5,7 @@ from sqlmodel import Session, delete, func, select
 
 from models import (
     Member,
-    MemberMovement,
+    MemberMove,
     MoveGeneration,
     PokemonGeneration,
     Team,
@@ -21,118 +21,113 @@ from schemas.team import (
 
 
 class TeamQueries:
-    def list_equipos(self, session: Session, filters) -> list[TeamSummary]:
+    def list_teams(self, session: Session, filters: TeamFilters) -> list[TeamSummary]:
         query = self._build_list_query(filters)
-        list_equipos = []
+        result = []
 
         members = session.exec(select(Member))
-        team_count = {}
+        team_count: dict[int, int] = {}
         for member in members:
-            id = member.team_id
-            if id not in team_count:
-                team_count[id] = 1
-                continue
-            team_count[id] += 1
+            team_count[member.team_id] = team_count.get(member.team_id, 0) + 1
 
-        equipos = session.exec(query)
-        if not equipos:
-            raise HTTPException(status_code=404, detail="Equipo no encontrado")
-        for equipo in equipos:
-            cant_integrantes = team_count[equipo.id] if equipo.id in team_count else 0
-            list_equipos.append(
+        teams = session.exec(query)
+        if not teams:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, detail="Team not found"
+            )
+        for team in teams:
+            member_count = team_count.get(team.id, 0)
+            result.append(
                 TeamSummary(
-                    id=equipo.id,
-                    nombre=equipo.nombre,
-                    generacion=self.find_gen(session, equipo.generation_id),
-                    cant_integrantes=cant_integrantes,
+                    id=team.id,
+                    name=team.name,
+                    generation=self.get_generation(session, team.generation_id),
+                    member_count=member_count,
                 )
             )
-        return list_equipos
+        return result
 
-    def existe_nombre_equipo(self, session: Session, nombre: str):
-        for equipo in session.exec(select(Team)):
-            if nombre == equipo.nombre:
+    def ensure_team_name_available(self, session: Session, name: str) -> None:
+        for team in session.exec(select(Team)):
+            if name == team.name:
                 raise HTTPException(
                     status.HTTP_400_BAD_REQUEST,
-                    detail="Ya existe un equipo con ese nombre",
+                    detail="A team with that name already exists",
                 )
 
-    def add_equipo(
-        self, session: Session, equipo_a_crear: TeamWrite
-    ) -> TeamDetail:
-        self.existe_nombre_equipo(session, equipo_a_crear.nombre)
+    def create_team(self, session: Session, team_data: TeamWrite) -> TeamDetail:
+        self.ensure_team_name_available(session, team_data.name)
 
-        gen_verificada = self.find_gen(session, equipo_a_crear.id_generacion)
+        verified_gen = self.get_generation(session, team_data.generation_id)
 
-        equipo = Team(nombre=equipo_a_crear.nombre, generation_id=gen_verificada.id)
-        session.add(equipo)
+        team = Team(name=team_data.name, generation_id=verified_gen.id)
+        session.add(team)
         session.commit()
-        session.refresh(equipo)
+        session.refresh(team)
         return TeamDetail(
-            id=session.exec(
-                select(Team.id).where(Team.nombre == equipo_a_crear.nombre)
-            ).first(),
-            nombre=equipo_a_crear.nombre,
-            generacion=self.find_gen(session, equipo_a_crear.id_generacion),
-            integrantes=[],
+            id=session.exec(select(Team.id).where(Team.name == team_data.name)).first(),
+            name=team_data.name,
+            generation=self.get_generation(session, team_data.generation_id),
+            members=[],
         )
 
-    def look_team_by_id(self, session: Session, id: int) -> Team:
-        equipo = session.exec(select(Team).where(Team.id == id)).first()
-        if equipo is None:
+    def get_team_or_404(self, session: Session, team_id: int) -> Team:
+        team = session.exec(select(Team).where(Team.id == team_id)).first()
+        if team is None:
             raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND, detail="Equipo not found"
+                status_code=status.HTTP_404_NOT_FOUND, detail="Team not found"
             )
-        return equipo
+        return team
 
-    def show_equipo(self, session: Session, id: int) -> TeamDetail:
-        equipo = self.look_team_by_id(session, id)
-        integrantes_con_stats = self.crear_integrantes_con_stats(session, id)
-        equipo_con_stats = TeamDetail(
-            id=equipo.id,
-            nombre=equipo.nombre,
-            generacion=self.find_gen(session, equipo.generation_id),
-            integrantes=integrantes_con_stats,
+    def get_team_detail(self, session: Session, team_id: int) -> TeamDetail:
+        team = self.get_team_or_404(session, team_id)
+        members_with_stats = self.build_members_with_stats(session, team_id)
+        return TeamDetail(
+            id=team.id,
+            name=team.name,
+            generation=self.get_generation(session, team.generation_id),
+            members=members_with_stats,
         )
-        return equipo_con_stats
 
-    def delete_equipo(self, session: Session, id) -> TeamDetail:
-        equipo_show = self.show_equipo(session, id=id)
+    def delete_team(self, session: Session, team_id: int) -> TeamDetail:
+        team_detail = self.get_team_detail(session, team_id=team_id)
 
-        for member_movement in session.exec(
-            select(MemberMovement)
-            .join(Member, MemberMovement.member_id == Member.global_id)
-            .where(Member.team_id == id)
+        for member_move in session.exec(
+            select(MemberMove)
+            .join(Member, MemberMove.member_id == Member.global_id)
+            .where(Member.team_id == team_id)
         ):
-            session.delete(member_movement)
+            session.delete(member_move)
 
-        session.exec(delete(Member).where(Member.team_id == id))
-        session.exec(delete(Team).where(Team.id == equipo_show.id))
+        session.exec(delete(Member).where(Member.team_id == team_id))
+        session.exec(delete(Team).where(Team.id == team_detail.id))
 
         session.commit()
-        return equipo_show
+        return team_detail
 
-    def update_equipo(self, session: Session, id, nuevo_equipo: TeamWrite) -> TeamResponse:
-        gen_verificada = self.find_gen(session, nuevo_equipo.id_generacion)
-        equipo = self.look_team_by_id(session, id)
+    def update_team(
+        self, session: Session, team_id: int, team_data: TeamWrite
+    ) -> TeamResponse:
+        verified_gen = self.get_generation(session, team_data.generation_id)
+        team = self.get_team_or_404(session, team_id)
 
         try:
-            integrantes = self.buscar_integrante(session, id_equipo=equipo.id)
+            members = self.list_members(session, team_id=team.id)
         except HTTPException:
-            integrantes = []
+            members = []
 
-        ids_pokemons_integrantes = []
-        integrantes_para_devolver: List[MemberResponse] = []
+        member_pokemon_ids = []
+        member_responses: List[MemberResponse] = []
 
-        for integrante in integrantes:
-            ids_pokemons_integrantes.append(integrante.pokemon_id)
-            integrantes_para_devolver.append(
-                self.devolver_integrante(
-                    session, equipo.id, id_integrante=integrante.id_within_team
+        for member in members:
+            member_pokemon_ids.append(member.pokemon_id)
+            member_responses.append(
+                self.build_member_response(
+                    session, team.id, member_id=member.id_within_team
                 )
             )
 
-        pokemon_id_min_gen = (
+        pokemon_min_gens = (
             session.exec(
                 select(
                     PokemonGeneration.pokemon_id,
@@ -140,67 +135,66 @@ class TeamQueries:
                 )
                 .group_by(PokemonGeneration.pokemon_id)
                 .order_by(PokemonGeneration.generation_id)
-                .where(PokemonGeneration.pokemon_id.in_(ids_pokemons_integrantes))
+                .where(PokemonGeneration.pokemon_id.in_(member_pokemon_ids))
             ).all()
-            if integrantes
+            if members
             else []
         )
 
-        for pok_id, min_gen in pokemon_id_min_gen:
-            if min_gen > gen_verificada.id:
+        for _, min_gen in pokemon_min_gens:
+            if min_gen > verified_gen.id:
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
-                    detail="Los integrantes no son válidos para la generación ingresada",
+                    detail="Team members are not valid for the selected generation",
                 )
 
-        for equipo in session.exec(select(Team)):
-            if nuevo_equipo.nombre == equipo.nombre and id != equipo.id:
+        for existing_team in session.exec(select(Team)):
+            if team_data.name == existing_team.name and team_id != existing_team.id:
                 raise HTTPException(
                     status.HTTP_400_BAD_REQUEST,
-                    detail="Ya existe un equipo con ese nombre",
+                    detail="A team with that name already exists",
                 )
 
-        equipo.nombre = nuevo_equipo.nombre
-        equipo.generation_id = gen_verificada.id
-        for integrante in integrantes_para_devolver:
-            for movimiento in integrante.movimientos:
+        team.name = team_data.name
+        team.generation_id = verified_gen.id
+        for member_resp in member_responses:
+            for move in member_resp.moves:
                 min_gen = session.exec(
                     select(MoveGeneration.generation_id).where(
-                        MoveGeneration.movement_id == movimiento.id
+                        MoveGeneration.move_id == move.id
                     )
                 ).first()
-                if min_gen > equipo.generation_id:
+                if min_gen > team.generation_id:
                     raise HTTPException(
                         status_code=status.HTTP_400_BAD_REQUEST,
-                        detail="Los movimientos de los integrantes no son válidos para la generación ingresada",
+                        detail="Member moves are not valid for the selected generation",
                     )
 
-        session.add(equipo)
+        session.add(team)
         session.commit()
-        session.refresh(equipo)
+        session.refresh(team)
 
         return TeamResponse(
-            id=equipo.id,
-            nombre=equipo.nombre,
-            generacion=gen_verificada,
-            integrantes=integrantes_para_devolver,
+            id=team.id,
+            name=team.name,
+            generation=verified_gen,
+            members=member_responses,
         )
 
     def _build_list_query(self, filters: TeamFilters):
-        constraint = []
+        constraints = []
         if filters:
             for key, val in filters.model_dump(
                 exclude=["limit", "offset"], exclude_none=True
             ).items():
-                if key in ["nombre"]:
-                    constraint.append(Team.nombre.like(f"%{val}%"))
+                if key in ["name"]:
+                    constraints.append(Team.name.like(f"%{val}%"))
                 else:
-                    constraint.append(getattr(Team, key) == val)
-        query = (
+                    constraints.append(getattr(Team, key) == val)
+        return (
             select(Team)
-            .where(*constraint)
+            .where(*constraints)
             .limit(filters.limit)
             .offset(filters.offset)
             .order_by(Team.id)
         )
-        return query
