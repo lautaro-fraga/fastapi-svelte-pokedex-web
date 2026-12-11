@@ -10,7 +10,7 @@ from models.general import basico
 from models.integrantes import Integrante
 from models.pokemones import Simple_Pokemon
 from models.movimientos import Movimiento
-from data_processing import construct_database
+from database.seed.csv_loader import construct_database
 
 pokedex, movimientos = construct_database()
 a = pokedex

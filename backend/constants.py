@@ -35,3 +35,14 @@ ATAQUE_SP = "ataque_especial"
 DEFENS_SP = "defensa_especial"
 HP = "HP"
 VELOCIDAD = "velocidad"
+
+MOVE_METHOD_TO_KEY = {
+    "Huevo": EGG_MOVES,
+    "Nivel": LEVEL_MOVES,
+    "Máquina": MACHINE_MOVES,
+}
+MOVE_METHOD_TO_POKEMON_KEY = {
+    "Huevo": EGG_POKEMONS,
+    "Nivel": LEVEL_POKEMONS,
+    "Máquina": MACHINE_POKEMONS,
+}

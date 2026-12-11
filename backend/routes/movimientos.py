@@ -2,7 +2,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Query, HTTPException, status
 from typing import List, Optional
 import models.movimientos as class_mov
-from dependencies.dependencies import DatabaseDep, SessionDep
+from core.dependencies import DatabaseDep, SessionDep
 
 router_mov = APIRouter()
 

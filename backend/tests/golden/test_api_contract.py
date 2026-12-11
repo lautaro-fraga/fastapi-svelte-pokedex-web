@@ -10,9 +10,9 @@ from sqlmodel import Session, SQLModel, create_engine, pool
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from database.database import Database
-from database.seed import SeedDB
-from dependencies.dependencies import get_DAL, get_session
+from database import Database
+from database.seed.seeder import SeedDB
+from core.dependencies import get_DAL, get_session
 from main import app
 
 SNAPSHOTS_DIR = Path(__file__).resolve().parent / "snapshots"

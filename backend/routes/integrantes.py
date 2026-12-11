@@ -1,5 +1,5 @@
 from fastapi import APIRouter, status
-from dependencies.dependencies import DatabaseDep, SessionDep
+from core.dependencies import DatabaseDep, SessionDep
 from models.integrantes import (
     Integrante,
     IntegranteUpsert,

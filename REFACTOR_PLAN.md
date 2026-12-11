@@ -140,7 +140,7 @@ flowchart TD
   db --> q6["queries/members.py"]
 ```
 
-- [ ] **2.1 Configuration module** — *Programmer*
+- [x] **2.1 Configuration module** — *Programmer*
   - [NEW] `backend/core/__init__.py`, [NEW] `backend/core/config.py`
   ```python
   @dataclass(frozen=True)
@@ -152,17 +152,17 @@ flowchart TD
   settings = Settings()
   ```
   - Standard library only, so no new dependency.
-- [ ] **2.2 Engine and session** — *Programmer*
+- [x] **2.2 Engine and session** — *Programmer*
   - [NEW] `backend/database/engine.py`: `create_db_engine()`, `init_db(reset: bool)`, `get_engine()`, `get_session()` (moved from `dependencies.py`, now using `settings`)
-- [ ] **2.3 Seeding package** — *Programmer*
+- [x] **2.3 Seeding package** — *Programmer*
   - [NEW] `backend/database/seed/__init__.py`
   - [MOVE] `backend/database/seed.py` → `backend/database/seed/seeder.py`
   - [MOVE] `backend/data_processing.py` → `backend/database/seed/csv_loader.py`
   - Fix the CSV path to resolve relative to `BACKEND_DIR / "data"`
-- [ ] **2.4 Lifespan and middleware** — *Programmer*
+- [x] **2.4 Lifespan and middleware** — *Programmer*
   - [NEW] `backend/core/lifespan.py`: an `@asynccontextmanager` that runs `init_db(settings.reset_db)`, the seeder, then `init_data_access_layer()`
   - [NEW] `backend/core/middleware.py`: `register_middleware(app)` sets up CORS from `settings.cors_origins`
-- [ ] **2.5 App factory** — *Programmer*
+- [x] **2.5 App factory** — *Programmer*
   - [MODIFY] `backend/main.py`:
   ```python
   def create_app() -> FastAPI:
@@ -174,10 +174,10 @@ flowchart TD
   app = create_app()
   ```
   - Remove the `main()` call at import time and the `sys.path` hack
-- [ ] **2.6 Dependency injection module** — *Programmer*
+- [x] **2.6 Dependency injection module** — *Programmer*
   - [NEW] `backend/core/dependencies.py`: `SessionDep`, `DatabaseDep`, `get_DAL`, `init_data_access_layer`; re-exports `get_session`
   - [DELETE] `backend/dependencies/` (`__init__.py`, `dependencies.py`)
-- [ ] **2.7 Split `Database` by domain into mixins** — *Programmer*
+- [x] **2.7 Split `Database` by domain into mixins** — *Programmer*
   - [NEW] `backend/database/queries/__init__.py` and the six modules below
   - [NEW] `backend/database/repository.py`: `class Database(PokemonQueries, MoveQueries, GenerationQueries, TypeQueries, TeamQueries, MemberQueries)`
   - [MODIFY] `backend/database/__init__.py`: `from database.repository import Database`
@@ -194,11 +194,11 @@ flowchart TD
   | `queries/teams.py` → `TeamQueries` | `list_equipos`, `existe_nombre_equipo`, `add_equipo`, `look_team_by_id`, `show_equipo`, `delete_equipo`, `update_equipo`, `_build_list_query` |
   | `queries/members.py` → `MemberQueries` | `crear_integrantes_con_stats`, `agregar_integrante`, `obtener_id_integrante`, `buscar_integrante`, `buscar_movimientos_de_integrante`, `verificar_movimientos_validos_para_id`, `agregar_movimiento_a_integrante`, `verificar_movimientos_validos_para_equipo`, `editar_integrante_equipo`, `eliminar_integrante_equipo`, `devolver_integrante` |
   - `obtener_gen_min_pokemon` is unused and gets deleted.
-- [ ] **2.8 Router aggregation** — *Programmer*
+- [x] **2.8 Router aggregation** — *Programmer*
   - [NEW] `backend/routes/__init__.py` (empty), [NEW] `backend/routes/api_router.py` (contents of `joining_routes.py`)
   - [DELETE] `backend/routes/joining_routes.py`
   - [MODIFY] all `routes/*.py`: `from core.dependencies import DatabaseDep, SessionDep`
-- [ ] **2.9 Update import paths in existing tests (imports only)** — *Programmer*
+- [x] **2.9 Update import paths in existing tests (imports only)** — *Programmer*
   - [MODIFY] `backend/tests/{conftest,mock_utils,test_equipos,test_dbequipos,test_integrantes,test_db_integrantes}.py`, `tests/integration_e2e/test_mov_pok_gen.py`
   - `dependencies.dependencies` → `core.dependencies`; `database.database` → `database`; `database.seed` → `database.seed.seeder`
 - [ ] **2.10 Sync tests and validate** — *Tester*

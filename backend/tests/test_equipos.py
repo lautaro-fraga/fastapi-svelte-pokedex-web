@@ -11,7 +11,7 @@ from unittest.mock import ANY, MagicMock
 
 from fastapi.testclient import TestClient
 
-from dependencies.dependencies import get_DAL, get_session
+from core.dependencies import get_DAL, get_session
 from main import app
 from models.general import basico
 from models.pokemones import Simple_Pokemon, PokemonConStats, Statistics

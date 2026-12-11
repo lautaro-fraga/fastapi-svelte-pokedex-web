@@ -1,63 +1,57 @@
-import sys
-import os
-from sqlmodel import Session, select
-from sqlalchemy import Engine
-from typing import Dict, Optional
-from data_processing import construct_database
 import logging
+from typing import Dict, Optional
+
 from fastapi import HTTPException, status
+from sqlalchemy import Engine
+from sqlmodel import Session, select
 
-SCRIPT_PATH = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(SCRIPT_PATH, ".."))
-sys.path.insert(0, ROOT)
-
-from data_processing import (
-    create_generation_dictionary,
-    create_pokemon_type_dictionary,
-    extract_type_weakness,
-    create_move_methods_dictionary,
-    extract_add_abilties,
-)
-
-from models.sqlmodel import (
-    Pokemon,
-    Pokemon_Evolution,
-    Type_Pokemon,
-    Movements_Method_Pokemon,
-    Ability_Pokemon,
-    Generation_Pokemon,
-    Movement,
-    Movements_Generation,
-    Movements_Types,
-    Generation,
-    Ability,
-    Type,
-    Type_Weakness,
-    Method,
-)
 from constants import (
-    ID,
-    NAME,
-    IMAGE,
-    TYPE,
-    WEAKNESS,
+    ABILITIES,
+    ACCURACY,
+    CLASS,
+    EFFECT,
+    EGG_ID,
+    EGG_MOVES,
+    EVOLUTIONS,
     GEN,
     HEIGHT,
-    WEIGHT,
-    ABILITIES,
-    STATS,
-    EFFECT,
-    EGG_MOVES,
-    MACHINE_MOVES,
-    LEVEL_MOVES,
-    POWER,
-    ACCURACY,
-    POWER_POINTS,
-    CLASS,
-    EVOLUTIONS,
+    ID,
+    IMAGE,
     LEVEL_ID,
+    LEVEL_MOVES,
     MACHINE_ID,
-    EGG_ID,
+    MACHINE_MOVES,
+    NAME,
+    POWER,
+    POWER_POINTS,
+    STATS,
+    TYPE,
+    WEAKNESS,
+    WEIGHT,
+)
+from database.seed.csv_loader import (
+    construct_database,
+    create_generation_dictionary,
+    create_move_methods_dictionary,
+    create_pokemon_type_dictionary,
+    extract_add_abilties,
+    extract_type_weakness,
+)
+from models.sqlmodel import (
+    Ability,
+    Ability_Pokemon,
+    Generation,
+    Generation_Pokemon,
+    Method,
+    Movement,
+    Movements_Generation,
+    Movements_Method_Pokemon,
+    Movements_Types,
+    Pokemon,
+    Pokemon_Evolution,
+    Type,
+    Type_Pokemon,
+    Type_Weakness,
 )
 
 logger = logging.getLogger(__name__)
@@ -188,7 +182,7 @@ class SeedDB:
                 imagen=p_imagen,
                 altura=p_altura,
                 peso=p_peso,
-                **p_stats
+                **p_stats,
             )
             session.add(pokemon)
 

@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from dependencies.dependencies import DatabaseDep, SessionDep
+from core.dependencies import DatabaseDep, SessionDep
 
 
 router_tipos = APIRouter()

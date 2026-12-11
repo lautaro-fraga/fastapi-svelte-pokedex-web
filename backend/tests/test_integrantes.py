@@ -11,7 +11,7 @@ from unittest.mock import MagicMock
 
 from fastapi.testclient import TestClient
 import pytest
-from dependencies.dependencies import get_DAL
+from core.dependencies import get_DAL
 from main import app
 from models.movimientos import Movimiento
 from models.integrantes import (
@@ -20,7 +20,7 @@ from models.integrantes import (
     MovimientoInput,
     IntegranteUpdateInput,
 )
-from database.database import Database
+from database import Database
 from tests.mock_utils import mock_session
 from fastapi import HTTPException, status
 from models.pokemones import Simple_Pokemon

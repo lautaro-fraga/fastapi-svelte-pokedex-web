@@ -2,7 +2,7 @@ from typing import Annotated
 from fastapi import APIRouter, Query, status
 
 from models.equipos import Equipo, EquipoShow, EquipoConStats, EquipoUpsert, Error
-from dependencies.dependencies import DatabaseDep, SessionDep
+from core.dependencies import DatabaseDep, SessionDep
 from models.sqlmodel import FiltrosEquipo
 
 router_equipo = APIRouter()

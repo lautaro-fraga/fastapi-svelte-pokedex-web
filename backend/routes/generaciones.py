@@ -2,7 +2,7 @@ from __future__ import annotations
 from fastapi import APIRouter
 import models.general as models
 from typing import List
-from dependencies.dependencies import DatabaseDep, SessionDep
+from core.dependencies import DatabaseDep, SessionDep
 
 router_generación = APIRouter()
 

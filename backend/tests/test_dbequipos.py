@@ -7,7 +7,7 @@ models_dir = os.path.abspath(os.path.join(SCRIPT_PATH, ".."))
 sys.path.insert(1, models_dir)
 
 from fastapi import HTTPException
-from database.database import Database
+from database import Database
 import pytest
 from models.equipos import EquipoConStats, EquipoShow, EquipoUpsert
 from models.general import basico

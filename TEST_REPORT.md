@@ -43,3 +43,19 @@ These 6 failures are pre-existing in the untouched codebase and do not count aga
 - **V-BE** (`cd backend && pipenv run pytest -q --tb=short`): **54 passed, 6 failed**, 5 warnings (12.47s) — exact same 6 pre-existing baseline failures
 - **Golden Contract** (`cd backend && pipenv run pytest tests/golden -q`): **8 passed**, 5 warnings (5.46s)
 - **V-BOOT** (`uvicorn main:app --port 8000` + `curl -sf http://localhost:8000/pokemon/1`): **PASSED** (`V-BOOT OK`)
+
+---
+
+## Phase 2 — Backend modularization
+
+**Attempt:** 1/3  
+**Status:** PASSED (0 new failures; matches baseline)
+
+### Commands & Results
+
+- **V-BE** (`cd backend && pipenv run pytest -q --tb=short`): **54 passed, 6 failed**, 5 warnings (11.75s) — exact same 6 pre-existing baseline failures
+- **Golden Contract** (`cd backend && pipenv run pytest tests/golden -q`): **8 passed**, 5 warnings (5.89s)
+- **V-FE** (`cd frontend && npm run check && npm run build`): **PASSED** (`svelte-check`: 0 errors, 0 warnings; `vite build` succeeded)
+- **V-BOOT & CORS** (`uvicorn main:app --port 8000` + `curl -sf http://localhost:8000/pokemon/1` + `OPTIONS /pokemon` preflight): **PASSED** (`V-BOOT OK`, `access-control-allow-origin: http://x`)
+- **No import side effects** (`python -c "import main"`): **PASSED** (`database.db` mtime unchanged)
+- **`sys.path` check** (`grep -rn "sys.path" backend --include="*.py" --exclude-dir=tests`): **PASSED** (0 matches)

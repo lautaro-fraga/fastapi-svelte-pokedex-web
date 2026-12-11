@@ -1,28 +1,29 @@
 import csv
-from typing import Dict, Any, List, Tuple
-import os
 import sys
+from typing import Any, Dict, List, Tuple
+
 from constants import (
-    LOCAL_LANGUAGE_ID,
-    NAME,
-    IMAGE,
-    TYPE,
-    WEAKNESS,
-    GEN,
-    HEIGHT,
-    WEIGHT,
     ABILITIES,
-    STATS,
+    ACCURACY,
+    CLASS,
     EFFECT,
     EGG_MOVES,
-    MACHINE_MOVES,
-    LEVEL_MOVES,
-    POWER,
-    ACCURACY,
-    POWER_POINTS,
-    CLASS,
     EVOLUTIONS,
+    GEN,
+    HEIGHT,
+    IMAGE,
+    LEVEL_MOVES,
+    LOCAL_LANGUAGE_ID,
+    MACHINE_MOVES,
+    NAME,
+    POWER,
+    POWER_POINTS,
+    STATS,
+    TYPE,
+    WEAKNESS,
+    WEIGHT,
 )
+from core.config import BACKEND_DIR
 
 GENERATION_NAMES = "generation_names.csv"
 POKEMON_GENERATIONS = "pokemon_generations.csv"
@@ -48,14 +49,14 @@ MOVE_EFFECT_PROSE = "move_effect_prose.csv"
 MOVE_NAMES = "move_names.csv"
 MOVES = "moves.csv"
 
-SCRIPT_PATH = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = BACKEND_DIR / "data"
 
 
 def create_dictionary_move_class_name() -> Dict[int, str]:
     """Crea y devuelve un diccionario de movimientos de la forma {ID_clase: nombre_clase}
     Ejemplo: {2: "físico"}"""
     movement_id_classname = {}
-    path_class = os.path.join(SCRIPT_PATH, "data", MOVE_DAMAGE_CLASS_PROSE)
+    path_class = DATA_DIR / MOVE_DAMAGE_CLASS_PROSE
     # move_damage_class_id,local_language_id,name,description
     with open(path_class, encoding="utf-8") as csv_file:
         read_file = csv.reader(csv_file)
@@ -72,7 +73,7 @@ def create_dictionary_move_class_effect() -> Dict[int, str]:
     """Crea y devuelve un diccionario para los movimientos de la forma {clave: valor},
     {movimiento_efecto_id: nombre_efecto}.
     Ejemplo: {39: "Causes a one-hit KO.}"""
-    path_class_effect = os.path.join(SCRIPT_PATH, "data", MOVE_EFFECT_PROSE)
+    path_class_effect = DATA_DIR / MOVE_EFFECT_PROSE
     # move_effect_id,local_language_id,short_effect,effect
     movement_effect = {}
     with open(path_class_effect, encoding="utf-8") as class_effect:
@@ -90,7 +91,7 @@ def create_dictionary_move_names() -> Dict[int, str]:
     """Crea y devuelve un diccionario para los movimientos de la forma {clave: valor},
     {movimiento_id: movimiento_nombre}.
     Ejemplo: {1: "Destructor"}"""
-    path_move_names = os.path.join(SCRIPT_PATH, "data", MOVE_NAMES)
+    path_move_names = DATA_DIR / MOVE_NAMES
     # move_id,local_language_id,name
     movement_names = {}
     with open(path_move_names, encoding="utf-8") as move_names:
@@ -122,7 +123,7 @@ def create_movement_dictionary(
     }
     """
     movement_dictionary = {}
-    path_moves = os.path.join(SCRIPT_PATH, "data", MOVES)
+    path_moves = DATA_DIR / MOVES
     # id,identifier,generation_id,type_id,power,pp,accuracy,priority,target_id,damage_class_id,effect_id,effect_chance,contest_type_id,contest_effect_id,super_contest_effect_id
     with open(path_moves, encoding="utf-8") as csv_file:
         read_moves = csv.reader(csv_file)
@@ -160,7 +161,6 @@ def create_movement_dictionary(
                     NAME: name_dict.get(movement_id, "NO DISPONIBLE"),
                     GEN: generations_dict.get(generation_id, "NO DISPONIBLE"),
                     TYPE: new_type,
-                    # type_dict.get(type_id, "NO DISPONIBLE"),
                     CLASS: classname_dict.get(damage_class_id, "NO DISPONIBLE"),
                     EFFECT: effect_dict.get(effect_id, "NO DISPONIBLE"),
                     ACCURACY: accurary,
@@ -175,7 +175,7 @@ def create_move_methods_dictionary() -> Dict[int, str]:
     """Crea y devuelve un diccionario que contiene los ID de los move_methods
     y sus respectivos nombres o clasificaciones
     {1: "nivel"}"""
-    path_pok_move_methods = os.path.join(SCRIPT_PATH, "data", POKEMON_MOVE_METHODS)
+    path_pok_move_methods = DATA_DIR / POKEMON_MOVE_METHODS
     # pokemon_move_method_id,local_language_id,name,description
     move_methods_dictionary = {}
     with open(path_pok_move_methods, encoding="utf-8") as csv_file:
@@ -200,7 +200,7 @@ def add_moves_to_pokedex(
     Para ello crea un nuevo diccionario para cada posible método (e.g: movimientos_
     nivel) cuyas claves serán set de todos los IDs de los movimientos.
     """
-    path_pok_moves = os.path.join(SCRIPT_PATH, "data", POKEMON_MOVES)
+    path_pok_moves = DATA_DIR / POKEMON_MOVES
     # pokemon_id,version_group_id,move_id,pokemon_move_method_id,level,order
 
     move_method_to_key = {
@@ -240,7 +240,7 @@ def extract_add_evolutions(
     """Recibe y devuelve el diccionario "pokedex" con las evoluciones de cada ID
     del pokedex dentro de un diccionario de "id", imagen y nombre del pokemon-evo
     lución."""
-    path_pok_evolutions = os.path.join(SCRIPT_PATH, "data", POKEMON_EVOLUTIONS)
+    path_pok_evolutions = DATA_DIR / POKEMON_EVOLUTIONS
     # id,evolution_id /// 1 evolution per id
     with open(path_pok_evolutions, encoding="utf-8") as csv_file:
         read_pok_evolutions = csv.reader(csv_file)
@@ -267,7 +267,7 @@ def extract_add_abilties(
     pokemon, junto con el diccionario de habilidades {id: id, nombre: nombre}
     Accede a dos archivos como constantes de donde se extrae el nombre de la habilidad
     en base a su ID y el propio ID del pokemon a quien le corresponse esa habilidad."""
-    path_abilities_name = os.path.join(SCRIPT_PATH, "data", ABILITY_NAMES)
+    path_abilities_name = DATA_DIR / ABILITY_NAMES
     # ability_id,local_language_id,name
     temp_dict = {}  # id: (id, name)
     with open(path_abilities_name, encoding="utf-8") as csv_file:
@@ -279,7 +279,7 @@ def extract_add_abilties(
                 abil_id = int(row[0])
                 abil_name = row[2]
                 temp_dict[abil_id] = {"id": abil_id, NAME: abil_name}
-    path_pok_abilities = os.path.join(SCRIPT_PATH, "data", POKEMON_ABILITIES)
+    path_pok_abilities = DATA_DIR / POKEMON_ABILITIES
     if pokemon_by_id is not None:
         # pokemon_id,ability_id,is_hidden,slot
         with open(path_pok_abilities, encoding="utf-8") as csv_file:
@@ -310,7 +310,7 @@ def extract_add_stats(
     "ataque": 10
     "defensa": 10...}"""
 
-    path_stat_names = os.path.join(SCRIPT_PATH, "data", STAT_NAMES)
+    path_stat_names = DATA_DIR / STAT_NAMES
     # stat_id,local_language_id,name
     dict_idstat_name = {}  # {id_stat: "nombre"}
     with open(path_stat_names, encoding="utf-8") as csv_file:
@@ -321,7 +321,7 @@ def extract_add_stats(
                 stat_name = row[2]
                 dict_idstat_name[stat_id] = stat_name
 
-    path_pok_stats = os.path.join(SCRIPT_PATH, "data", POKEMON_STATS)
+    path_pok_stats = DATA_DIR / POKEMON_STATS
     # pokemon_id,stat_id,base_stat,effort
     with open(path_pok_stats, encoding="utf-8") as csv_file:
         read_pokstats = csv.reader(csv_file)
@@ -343,7 +343,7 @@ def create_generation_dictionary() -> Dict[int, Dict[str, Any]]:
     generaciones: {clave: valor}, {id_generación: {id: id_generación, nombre: nombre_generación}}.
     Ejemplo: {1: ("id": 1, "nombre": "Generación I")}
     """
-    path_generation_names = os.path.join(SCRIPT_PATH, "data", GENERATION_NAMES)
+    path_generation_names = DATA_DIR / GENERATION_NAMES
     # generation_id,local_language_id,name
 
     dict_generaciones = {}  # {id_generación: (id, nombre)}
@@ -375,7 +375,7 @@ def add_generations_to_pokedex(
     "generación": {"id": 1, "nombre": "Generación I")...}
     }
     }"""
-    path_pok_generations = os.path.join(SCRIPT_PATH, "data", POKEMON_GENERATIONS)
+    path_pok_generations = DATA_DIR / POKEMON_GENERATIONS
     # pokemon_id,generation_id
     with open(path_pok_generations, encoding="utf-8") as csv_file:
         read_file1 = csv.reader(csv_file)
@@ -397,7 +397,7 @@ def add_generations_to_pokedex(
 def extract_basic_pokemon_info() -> Dict[int, Dict[str, Any]]:
     """Crea y devuelve un diccionario con los datos más básicos de los pokemons. La clave
     es el ID, mientras que los valores: nombre, imagen, altura, y peso."""
-    file_path = os.path.join(SCRIPT_PATH, "data", POKEMON)
+    file_path = DATA_DIR / POKEMON
     # id,identifier,species_id,height,weight,base_experience,order,is_default
     pokemon_by_id = {}
     with open(file_path, encoding="utf-8") as csv_file:
@@ -423,7 +423,7 @@ def extract_basic_pokemon_info() -> Dict[int, Dict[str, Any]]:
 def create_pokemon_type_dictionary() -> Dict[int, Dict[str, Any]]:
     """Crea y devuelve un diccionario cuya clave es el número de tipo, y su valor, una
     tupla del Número y su Nombre. Ejemplo: {1: [1, "normal"]}"""
-    name_path = os.path.join(SCRIPT_PATH, "data", TYPE_NAMES)
+    name_path = DATA_DIR / TYPE_NAMES
     # type_id,local_language_id,name
     name_type = {}  # type_id: (type_id, name) /// después garbage collctor
     with open(name_path, encoding="utf-8") as csv_file:
@@ -444,7 +444,7 @@ def extract_type_weakness(
     """Recibe el diccionario tipo_id: [id, nombre], le agrega tuplas de las debilidades
     de ese tipo de pokemon, de la forma (id, nombre) y
     devuelve ese mismo diccionario modificado"""
-    path_type_efficacy = os.path.join(SCRIPT_PATH, "data", TYPE_EFFICACY)
+    path_type_efficacy = DATA_DIR / TYPE_EFFICACY
     # damage_type_id,target_type_id,damage_factor
     with open(path_type_efficacy, encoding="utf-8") as type_eff:
         weaknesses_type_name = {}  # type_id: [(weakness_id, name), (w_id, name)...]
@@ -474,7 +474,7 @@ def add_pokemon_type_to_pokedex(
 ) -> Tuple[Dict[int, Dict[str, Any]], Dict[int, List[int]]]:
     """Recibe el diccionario pokedex general al que le agrega a cada ID de pokemon, su
     tipo y debilidad. Devuelve ésta última versión del diccionario"""
-    type_path = os.path.join(SCRIPT_PATH, "data", POKEMON_TYPES)
+    type_path = DATA_DIR / POKEMON_TYPES
     # pokemon_id,type_id,slot
     with open(type_path, encoding="utf-8") as csv_file:
         read_file1 = csv.reader(csv_file)

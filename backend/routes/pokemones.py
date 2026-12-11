@@ -2,7 +2,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Query, HTTPException, status
 import models.pokemones as models
 from typing import List, Optional, Union
-from dependencies.dependencies import DatabaseDep, SessionDep
+from core.dependencies import DatabaseDep, SessionDep
 
 router_pok = APIRouter()
 

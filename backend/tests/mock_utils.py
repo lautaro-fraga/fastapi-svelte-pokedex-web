@@ -1,6 +1,6 @@
 from unittest.mock import MagicMock
 from sqlmodel import Session
-from dependencies.dependencies import get_session
+from core.dependencies import get_session
 from main import app
 
 mock_session = MagicMock(Session)

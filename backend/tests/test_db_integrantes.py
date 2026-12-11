@@ -12,7 +12,7 @@ from models.integrantes import (
     MovimientoInput,
     IntegranteUpdateInput,
 )
-from database.database import Database
+from database import Database
 from sqlmodel import Session
 from fastapi import HTTPException
 

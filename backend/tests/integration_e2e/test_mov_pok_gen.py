@@ -8,9 +8,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SQLITE_FILE_PATH = os.path.join(ROOT, "database.db")
 sys.path.insert(0, ROOT)
 
-from dependencies.dependencies import get_DAL, get_session
-from database.database import Database
-from database.seed import SeedDB
+from core.dependencies import get_DAL, get_session
+from database import Database
+from database.seed.seeder import SeedDB
 from main import app
 from models.sqlmodel import (
     Pokemon,

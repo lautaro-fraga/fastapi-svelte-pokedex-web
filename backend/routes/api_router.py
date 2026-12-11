@@ -1,5 +1,6 @@
 from fastapi import APIRouter
-from routes import generaciones, movimientos, pokemones, equipos, integrantes, tipos
+
+from routes import equipos, generaciones, integrantes, movimientos, pokemones, tipos
 
 api_router = APIRouter()
 api_router.include_router(generaciones.router_generación, tags=["Generaciones"])
