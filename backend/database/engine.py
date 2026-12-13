@@ -29,9 +29,7 @@ def init_db(reset: bool = False) -> Engine:
     _engine = create_db_engine()
     if reset:
         SQLModel.metadata.drop_all(_engine)
-        SQLModel.metadata.create_all(_engine)
-    elif not settings.sqlite_file_path.exists():
-        SQLModel.metadata.create_all(_engine)
+    SQLModel.metadata.create_all(_engine)
     return _engine
 
 

@@ -189,6 +189,29 @@ def test_update_member(mock_db):
     )
 
 
+def test_update_member_nickname_only_returns_200(mock_db):
+    generation = NamedEntity(id=1, name="Generacion I")
+    pokemon = PokemonSummary(
+        id=1,
+        name="bulbasaur",
+        image="url",
+        types=[NamedEntity(id=12, name="Planta")],
+        generations=[generation],
+    )
+    mock_db.update_member.return_value = MemberResponse(
+        id=1,
+        nickname="OnlyNick",
+        pokemon=pokemon,
+        moves=[],
+    )
+    response = client.put("/teams/1/members/1/", json={"nickname": "OnlyNick"})
+    assert response.status_code == 200
+    assert response.json()["nickname"] == "OnlyNick"
+    mock_db.update_member.assert_called_once_with(
+        mock_session, 1, 1, MemberUpdate(nickname="OnlyNick", moves=None)
+    )
+
+
 def test_update_member_extra_move(mock_db):
     mock_db.update_member.side_effect = HTTPException(
         status_code=status.HTTP_400_BAD_REQUEST,

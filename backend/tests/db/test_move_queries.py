@@ -40,6 +40,19 @@ def test_get_move_detail_groups_pokemon_by_method(
     assert len(light_screen[0].egg_pokemon) > 0
 
 
+def test_get_move_detail_without_learners_returns_empty_lists(
+    seeded_session: Session, db: Database
+):
+    # B06: Forcejeo (165) has no PokemonMoveMethod rows
+    details = db.get_move_detail(seeded_session, 165)
+    assert len(details) == 1
+    move = details[0]
+    assert move.id == 165
+    assert move.level_pokemon == []
+    assert move.machine_pokemon == []
+    assert move.egg_pokemon == []
+
+
 def test_move_type_foreign_key_targets_type_id():
     fks = {fk.target_fullname for fk in MoveType.__table__.foreign_keys}
     assert "type.id" in fks

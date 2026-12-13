@@ -1,7 +1,7 @@
 from typing import List, Tuple
 
 from fastapi import HTTPException, status
-from sqlmodel import Session, delete, select
+from sqlmodel import Session, delete, func, select
 
 from models import (
     Member,
@@ -58,17 +58,7 @@ class MemberQueries:
         if not team:
             raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Team not found")
 
-        pokemon_and_min_gen = session.exec(
-            select(Pokemon, PokemonGeneration.generation_id)
-            .join(PokemonGeneration, Pokemon.id == PokemonGeneration.pokemon_id)
-            .where(Pokemon.id == member_data.pokemon_id)
-        ).first()
-
-        if not pokemon_and_min_gen:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND, detail="Pokemon not found"
-            )
-        pokemon, min_generation_id = pokemon_and_min_gen
+        pokemon = self.get_pokemon_or_404(session, member_data.pokemon_id)
 
         existing_members = session.exec(
             select(Member).where(Member.team_id == team.id)
@@ -78,6 +68,18 @@ class MemberQueries:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Team already has 6 members",
+            )
+
+        min_generation_id = session.exec(
+            select(func.min(PokemonGeneration.generation_id)).where(
+                PokemonGeneration.pokemon_id == pokemon.id
+            )
+        ).one()
+
+        if min_generation_id is None:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Pokemon is not available in any generation",
             )
 
         if min_generation_id > team.generation_id:
@@ -231,9 +233,6 @@ class MemberQueries:
     ) -> MemberResponse:
         member = self.get_member(session, team_id, member_id)
 
-        if member_data.nickname is not None:
-            member.nickname = member_data.nickname
-
         if member_data.moves is not None:
             if len(member_data.moves) > 4:
                 raise HTTPException(
@@ -241,23 +240,29 @@ class MemberQueries:
                     detail="A member cannot have more than 4 moves",
                 )
 
-        if len(member_data.moves) != len(set(member_data.moves)):
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="A member cannot have the same move twice",
+            if len(member_data.moves) != len(set(member_data.moves)):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="A member cannot have the same move twice",
+                )
+
+            pokemon = self.build_simple_pokemon(session, 0, 1, member.pokemon_id)[0]
+
+            valid_ids = []
+            if member_data.moves != []:
+                valid_ids = self.validate_moves_for_pokemon(
+                    session, pokemon.id, member_data.moves
+                )
+                self.validate_moves_for_team_generation(session, team_id, valid_ids)
+
+            session.exec(
+                delete(MemberMove).where(MemberMove.member_id == member.global_id)
             )
+            for move_id in valid_ids:
+                session.add(MemberMove(member_id=member.global_id, move_id=move_id))
 
-        pokemon = self.build_simple_pokemon(session, 0, 1, member.pokemon_id)[0]
-
-        valid_ids = []
-        if member_data.moves != []:
-            valid_ids = self.validate_moves_for_pokemon(
-                session, pokemon.id, member_data.moves
-            )
-
-        session.exec(delete(MemberMove).where(MemberMove.member_id == member.global_id))
-        for move_id in valid_ids:
-            session.add(MemberMove(member_id=member.global_id, move_id=move_id))
+        if member_data.nickname is not None:
+            member.nickname = member_data.nickname
 
         session.commit()
         session.refresh(member)

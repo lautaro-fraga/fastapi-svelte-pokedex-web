@@ -161,7 +161,13 @@ class MoveQueries:
             .where(PokemonMoveMethod.move_id.in_(move_ids))
         )
         rows = session.exec(query)
-        return self.build_moves(rows, extended=True)
+        details = self.build_moves(rows, extended=True)
+        if not details:
+            simple_moves = self.query_moves(
+                session, 0, len(move_ids), move_ids=move_ids
+            )
+            return [MoveDetail(**move.model_dump()) for move in simple_moves]
+        return details
 
     def list_moves(
         self, session: Session, offset: int, limit: int

@@ -1,3 +1,5 @@
+from typing import Optional
+
 from pydantic import BaseModel
 
 from schemas.move import MoveResponse
@@ -24,8 +26,8 @@ class MemberCreate(BaseModel):
 
 
 class MemberUpdate(BaseModel):
-    nickname: str
-    moves: list[int]
+    nickname: Optional[str] = None
+    moves: Optional[list[int]] = None
 
 
 class MemberMoveCreate(BaseModel):

@@ -25,8 +25,8 @@ def list_moves(
     session: SessionDep,
     partial_name: Optional[str] = None,
     type_id: Optional[int] = None,
-    offset: int = Query(default=0),
-    limit: int = Query(default=25, le=50),
+    offset: int = Query(0, ge=0),
+    limit: int = Query(25, ge=1, le=50),
 ) -> List[MoveResponse]:
     """List moves with optional filtering by partial name and/or type ID."""
     if partial_name is None and type_id is None:

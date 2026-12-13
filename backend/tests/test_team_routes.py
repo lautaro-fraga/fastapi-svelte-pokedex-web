@@ -61,6 +61,11 @@ def test_list_teams(mock_db):
     mock_db.list_teams.assert_called_once_with(mock_session, ANY)
 
 
+def test_list_teams_non_int_id_returns_422(mock_db):
+    response = client.get("/teams/?id=abc")
+    assert response.status_code == 422
+
+
 def test_get_team(mock_db):
     team_id = 1
     mock_db.get_team_detail.return_value = TeamResponse(

@@ -108,8 +108,8 @@ class TeamQueries:
     def update_team(
         self, session: Session, team_id: int, team_data: TeamWrite
     ) -> TeamResponse:
-        verified_gen = self.get_generation(session, team_data.generation_id)
         team = self.get_team_or_404(session, team_id)
+        verified_gen = self.get_generation(session, team_data.generation_id)
 
         try:
             members = self.list_members(session, team_id=team.id)

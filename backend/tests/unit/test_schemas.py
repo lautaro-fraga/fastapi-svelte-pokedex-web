@@ -23,6 +23,9 @@ def test_team_create_and_update_validation():
     with pytest.raises(ValidationError):
         TeamUpdate(name="BadGen", generation_id="not-an-int")  # type: ignore[arg-type]
 
+    with pytest.raises(ValidationError):
+        TeamCreate(name="   ", generation_id=1)
+
 
 def test_member_update_moves_list_int():
     payload = MemberUpdate(nickname="Bulby", moves=[1, 22])

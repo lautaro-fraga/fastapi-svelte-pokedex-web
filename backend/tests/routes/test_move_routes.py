@@ -57,6 +57,9 @@ def test_list_moves_forwards_pagination_and_filters(mock_db):
 
 def test_list_moves_validation_errors(mock_db):
     assert client.get("/moves?limit=51").status_code == 422
+    assert client.get("/moves?limit=0").status_code == 422
+    assert client.get("/moves?limit=-1").status_code == 422
+    assert client.get("/moves?offset=-1").status_code == 422
     resp_bad_name = client.get("/moves?partial_name=move123")
     assert resp_bad_name.status_code == 400
 
@@ -78,6 +81,23 @@ def test_get_move_detail_found_404_and_422(mock_db):
     resp = client.get("/moves/230")
     assert resp.status_code == 200
     assert resp.json()["id"] == 230
+
+    mock_db.get_move_detail.return_value = [
+        MoveDetail(
+            id=165,
+            name="Forcejeo",
+            generation=NamedEntity(id=1, name="Generación I"),
+            type=NamedEntity(id=1, name="Normal"),
+            category="físico",
+            power=50,
+            accuracy=100,
+            power_points=1,
+            effect="Inflicts regular damage.",
+        )
+    ]
+    resp_no_learners = client.get("/moves/165")
+    assert resp_no_learners.status_code == 200
+    assert resp_no_learners.json()["level_pokemon"] == []
 
     mock_db.get_move_detail.return_value = []
     assert client.get("/moves/9999").status_code == 404

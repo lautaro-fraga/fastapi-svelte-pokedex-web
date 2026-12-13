@@ -94,3 +94,25 @@ def test_lifespan_calls_init_seeder_and_dal_in_order(monkeypatch):
         ("seed_if_needed", "fake-engine"),
         ("init_data_access_layer",),
     ]
+
+
+def test_init_db_on_empty_existing_file_creates_tables(monkeypatch, tmp_path):
+    from sqlalchemy import inspect
+
+    import database.engine as engine_mod
+    from core.config import Settings
+
+    empty_db = tmp_path / "empty.db"
+    empty_db.touch()
+
+    monkeypatch.setattr(
+        engine_mod, "settings", Settings(sqlite_file_path=empty_db, reset_db=False)
+    )
+    monkeypatch.setattr(engine_mod, "_engine", None)
+
+    engine_mod.init_db(reset=False)
+    tables = set(inspect(engine_mod.get_engine()).get_table_names())
+    assert {"pokemon", "move", "team", "member"}.issubset(tables)
+
+    engine_mod._engine.dispose()
+    engine_mod._engine = None

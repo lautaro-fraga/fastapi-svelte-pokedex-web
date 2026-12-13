@@ -325,12 +325,85 @@ class TestDBMember:
         assert cleared.nickname == "V2"
         assert cleared.moves == []
 
-    @pytest.mark.xfail(
-        reason="F9: MemberUpdate with moves=None bypasses Pydantic if constructed and crashes on len(None)",
-        strict=True,
-    )
-    def test_update_member_moves_none_crashes(self, session: Session, db: Database):
+    def test_update_member_moves_none_keeps_moves(self, session: Session, db: Database):
         team = db.create_team(session, TeamWrite(name="None Moves", generation_id=1))
         member = db.add_member(session, team.id, MemberCreate(pokemon_id=3, nickname="V"))
-        payload = MemberUpdate.model_construct(nickname="V", moves=None)
-        db.update_member(session, team.id, member.id, payload)
+        db.add_move_to_member(session, team.id, member.id, MemberMoveCreate(move_id=230))
+
+        payload = MemberUpdate(nickname="V-Updated", moves=None)
+        updated = db.update_member(session, team.id, member.id, payload)
+        assert updated.nickname == "V-Updated"
+        assert [m.id for m in updated.moves] == [230]
+
+    def test_update_member_later_generation_move_raises_400_and_does_not_persist(
+        self, session: Session, db: Database
+    ):
+        session.add(Generation(id=2, name="Generación II"))
+        session.add(
+            Move(
+                id=168,
+                name="Mismo Destino",
+                category="estado",
+                power=0,
+                accuracy=0,
+                power_points=5,
+                effect="Test",
+            )
+        )
+        session.add(MoveGeneration(move_id=168, generation_id=2))
+        session.add(MoveType(move_id=168, type_id=12))
+        session.add(PokemonMoveMethod(move_id=168, method_id=1, pokemon_id=3))
+        session.commit()
+
+        team = db.create_team(session, TeamWrite(name="Gen1 Move Check", generation_id=1))
+        member = db.add_member(session, team.id, MemberCreate(pokemon_id=3, nickname="V"))
+        db.add_move_to_member(session, team.id, member.id, MemberMoveCreate(move_id=230))
+
+        with pytest.raises(HTTPException) as exc_info:
+            db.update_member(
+                session,
+                team.id,
+                member.id,
+                MemberUpdate(nickname="Changed", moves=[168]),
+            )
+        assert exc_info.value.status_code == 400
+        assert exc_info.value.detail == "Move does not belong to the team's generation"
+
+        detail = db.get_team_detail(session, team.id)
+        assert detail.members[0].nickname == "V"
+        assert [m.id for m in detail.members[0].moves] == [230]
+
+    def test_add_member_no_generation_and_not_found(
+        self, session: Session, db: Database
+    ):
+        session.add(
+            Pokemon(
+                id=10060,
+                name="abomasnow-mega",
+                image="url-10060",
+                height=2.7,
+                weight=185.0,
+                attack=132,
+                defense=105,
+                special_attack=132,
+                special_defense=105,
+                speed=30,
+                hp=90,
+            )
+        )
+        session.commit()
+
+        team = db.create_team(session, TeamWrite(name="Mega Check", generation_id=1))
+        with pytest.raises(HTTPException) as exc_no_gen:
+            db.add_member(
+                session, team.id, MemberCreate(pokemon_id=10060, nickname="Mega")
+            )
+        assert exc_no_gen.value.status_code == 400
+        assert exc_no_gen.value.detail == "Pokemon is not available in any generation"
+
+        with pytest.raises(HTTPException) as exc_not_found:
+            db.add_member(
+                session, team.id, MemberCreate(pokemon_id=999999, nickname="Ghost")
+            )
+        assert exc_not_found.value.status_code == 404
+        assert exc_not_found.value.detail == "Pokemon not found"

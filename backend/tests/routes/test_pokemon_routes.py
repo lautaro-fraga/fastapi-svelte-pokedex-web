@@ -51,8 +51,10 @@ def test_list_pokemon_search_forwards_params(mock_db):
 
 
 def test_list_pokemon_limit_over_50_returns_422(mock_db):
-    resp = client.get("/pokemon?limit=51")
-    assert resp.status_code == 422
+    assert client.get("/pokemon?limit=51").status_code == 422
+    assert client.get("/pokemon?limit=0").status_code == 422
+    assert client.get("/pokemon?limit=-1").status_code == 422
+    assert client.get("/pokemon?offset=-1").status_code == 422
 
 
 def test_get_pokemon_by_id_and_invalid_id(mock_db):
