@@ -1,4 +1,4 @@
-import { error } from "@sveltejs/kit";
+import { error, fail } from "@sveltejs/kit";
 import { API_BASE_URL } from "$lib/api.js";
 
 export async function load() {
@@ -32,7 +32,12 @@ export const actions = {
             body: JSON.stringify(payload),
         });
         if (!response.ok) {
-            error(response.status, `Response status: ${response.status}`);
+            const body = await response.json().catch(() => ({}));
+            return fail(response.status, {
+                success: false,
+                error: true,
+                detail: body.detail ?? "Could not create team",
+            });
         }
         const responseBody = await response.json();
         const teamId = responseBody.id;
@@ -50,19 +55,14 @@ export const actions = {
                     body: JSON.stringify({ nickname, pokemon_id: Number(pokemonId) }),
                 }
             );
-            if (memberResponse.status === 400) {
-                return {
-                    success: false,
-                    error: true,
-                    detail: "Invalid member generation",
-                };
-            }
             if (!memberResponse.ok) {
-                return {
+                const body = await memberResponse.json().catch(() => ({}));
+                await fetch(`${API_BASE_URL}/teams/${teamId}`, { method: "DELETE" });
+                return fail(memberResponse.status, {
                     success: false,
                     error: true,
-                    detail: "Invalid team members",
-                };
+                    detail: body.detail ?? "Could not add member",
+                });
             }
         }
         return { success: true, error: false, detail: "" };

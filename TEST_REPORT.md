@@ -163,3 +163,19 @@ All 3 items above (and the 6 baseline failures) were resolved in Phases 6 & 7.
 - **Coverage Report** (`--include="core/*,database/*,routes/*,schemas/*,models/*"`): **97% TOTAL** (1205 stmts, 41 missed)
 - **Golden Contract** (`cd backend && pipenv run pytest tests/golden -q`): **8 passed** (5.27s)
 - **V-FE** (`cd frontend && npm run check && npm run build`): **PASSED** (`svelte-check`: 0 errors, 0 warnings; `vite build` OK)
+
+---
+
+## Phase 8 — Frontend: team error handling and final validation
+
+**Attempt:** 1/3  
+**Status:** PASSED (**0 failed, 0 xfailed**)
+
+### Commands & Results
+- **V-BE** (`cd backend && pipenv run pytest -q --tb=short`): **110 passed, 0 failed, 0 xfailed** (25.03s)
+- **Golden Contract** (`cd backend && pipenv run pytest tests/golden -q`): **8 passed** (5.46s)
+- **V-FE** (`cd frontend && npm run check && npm run build`): **PASSED** (`svelte-check`: 0 errors, 0 warnings; `vite build` succeeded)
+- **V-BOOT live checks** (`uvicorn main:app --port 8000`):
+  - `GET /pokemon/999999` → `404`
+  - `GET /moves/165` → `200`
+  - `GET /pokemon?partial_name=ho-oh` → `200`

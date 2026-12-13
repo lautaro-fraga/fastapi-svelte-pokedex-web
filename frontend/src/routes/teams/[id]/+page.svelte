@@ -41,7 +41,7 @@
                     <input type="text" name="nickname" required />
                     <button class="button-normal" type="submit">Change nickname</button>
                     {#if form?.nicknameError && form?.memberId == member.id}
-                        <div>Could not change nickname</div>
+                        <div class="form-error">{form.nicknameError}</div>
                     {/if}
                 </form>
                 <br />
@@ -99,6 +99,9 @@
                                 </form>
                             </div>
                         {/each}
+                    {/if}
+                    {#if form?.nicknameError && form?.memberId == member.id}
+                        <div class="form-error">{form.nicknameError}</div>
                     {/if}
                 </div>
                 <div class="container_addmove">

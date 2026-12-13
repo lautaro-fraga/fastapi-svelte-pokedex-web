@@ -171,19 +171,19 @@
 
 ### Tareas
 
-- [ ] **8.1 — F04: alta de equipo atómica y errores propagados**
+- [x] **8.1 — F04: alta de equipo atómica y errores propagados**
   - **Agente:** Programador
   - **Archivos:** `frontend/src/routes/teams/+page.server.js`
   - **Cambio:** (a) Si falla `POST /teams/`: `const body = await response.json(); return fail(response.status, { success: false, error: true, detail: body.detail ?? "Could not create team" })`. (b) En el bucle de miembros, ante el primer fallo: `await fetch(\`${API_BASE_URL}/teams/${teamId}\`, { method: "DELETE" })` y después `return fail(memberResponse.status, { success: false, error: true, detail: body.detail })`. (c) Eliminar los textos fijos "Invalid member generation" e "Invalid team members".
   - **Validación:** `cd frontend && npm run check && npm run build`. Prueba manual con el backend levantado: crear un equipo de Gen I con un Pokémon de Gen II → el popup muestra `Pokemon is not valid for this generation` y `GET /teams/` no lista el equipo.
 
-- [ ] **8.2 — F05: mostrar el detalle del error al editar un miembro**
+- [x] **8.2 — F05: mostrar el detalle del error al editar un miembro**
   - **Agente:** Programador
   - **Archivos:** `frontend/src/routes/teams/[id]/+page.svelte`
   - **Cambio:** en L43-45, renderizar `{form.nicknameError}` en lugar del texto fijo. Mostrar el mismo bloque también junto a la lista de movimientos (formularios "X" de L85-99), que usan el mismo action `update`.
   - **Validación:** `cd frontend && npm run check && npm run build`
 
-- [ ] **8.3 — Validación final y registro**
+- [x] **8.3 — Validación final y registro**
   - **Agente:** Tester
   - **Archivos:** `TEST_REPORT.md`
   - **Cambio:** ejecutar la batería completa y registrar la Fase 8. Incluir V-BOOT (`uvicorn main:app --port 8000`): `curl -s -o /dev/null -w "%{http_code}" localhost:8000/pokemon/999999` → `404`; `curl -sf localhost:8000/moves/165` → `200`; `curl -sf "localhost:8000/pokemon?partial_name=ho-oh"` → `200`.
