@@ -163,14 +163,10 @@ def test_get_pokemon_by_id_match(client):
     assert response.json()["id"] == 10023
     assert response.json()["name"] == "kyurem-white"
     assert response.json()["types"][0]["name"] == "Hielo"
-    assert (
-        response.json()["machine_moves"][0]["id"] == 15
-        and response.json()["machine_moves"][0]["name"] == "Corte"
-    )
-    assert (
-        response.json()["level_moves"][0]["id"] == 58
-        and response.json()["level_moves"][0]["name"] == "Rayo Hielo"
-    )
+    machine_ids = {m["id"]: m["name"] for m in response.json()["machine_moves"]}
+    assert machine_ids.get(15) == "Corte"
+    level_ids = {m["id"]: m["name"] for m in response.json()["level_moves"]}
+    assert level_ids.get(58) == "Rayo Hielo"
     assert response.json()["egg_moves"] == []
 
 

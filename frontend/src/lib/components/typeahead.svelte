@@ -1,5 +1,4 @@
 <script>
-    import { error } from '@sveltejs/kit';
     import { onDestroy, createEventDispatcher } from 'svelte';
 
     const dispatch = createEventDispatcher();
@@ -29,17 +28,24 @@
     }
 
     async function fetchResults() {
-        let url = new URL(endpoint)
-        let params = { partial_name: query }
+        let url = new URL(endpoint);
+        let params = { partial_name: query };
         url.search = new URLSearchParams(params).toString();
 
-        const response = await fetch(url);
-        if (!response.ok) {
-            error(response.status);
-        }
+        try {
+            const response = await fetch(url);
+            if (!response.ok) {
+                results = [];
+                showDropdown = false;
+                return;
+            }
 
-        results = await response.json()
-        showDropdown = results.length > 0;
+            results = await response.json();
+            showDropdown = results.length > 0;
+        } catch {
+            results = [];
+            showDropdown = false;
+        }
     }
 
     function selectResult(result) {

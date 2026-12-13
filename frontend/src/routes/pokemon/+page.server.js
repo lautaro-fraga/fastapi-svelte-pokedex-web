@@ -20,6 +20,27 @@ export async function load({ url }) {
     }
     const response = await fetch(apiUrl);
 
+    if (response.status === 404) {
+        return {
+            pokemon: [],
+            currentPage: page,
+            pageSize,
+            hasMore: false,
+            searchError: null,
+        };
+    }
+
+    if (response.status === 400) {
+        const body = await response.json().catch(() => ({}));
+        return {
+            pokemon: [],
+            currentPage: page,
+            pageSize,
+            hasMore: false,
+            searchError: body.detail || "Invalid search query",
+        };
+    }
+
     if (!response.ok) {
         throw error(response.status);
     }
@@ -32,5 +53,6 @@ export async function load({ url }) {
         currentPage: page,
         pageSize,
         hasMore,
+        searchError: null,
     };
 }

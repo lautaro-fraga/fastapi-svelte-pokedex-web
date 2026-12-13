@@ -43,11 +43,24 @@ def test_list_pokemon_forwards_pagination(mock_db):
 def test_list_pokemon_search_forwards_params(mock_db):
     mock_db.search_pokemon.return_value = []
     resp = client.get("/pokemon?partial_name=bulba&type_id=12&offset=0&limit=20")
-    assert resp.status_code == 200
-    assert resp.json() == []
+    assert resp.status_code == 404
+    assert resp.json()["detail"] == "Pokemon not found"
     mock_db.search_pokemon.assert_called_once_with(
         mock_session, offset=0, limit=20, partial_name="bulba", type_id=12
     )
+
+    mock_db.search_pokemon.return_value = [
+        PokemonSummary(
+            id=1,
+            name="bulbasaur",
+            image="url",
+            types=[NamedEntity(id=12, name="Planta")],
+            generations=[NamedEntity(id=1, name="Generación I")],
+        )
+    ]
+    resp_ok = client.get("/pokemon?partial_name=bulba&type_id=12&offset=0&limit=20")
+    assert resp_ok.status_code == 200
+    assert resp_ok.json()[0]["name"] == "bulbasaur"
 
 
 def test_list_pokemon_limit_over_50_returns_422(mock_db):
@@ -84,8 +97,8 @@ def test_get_pokemon_by_id_and_invalid_id(mock_db):
 
     mock_db.get_pokemon.return_value = []
     resp_empty = client.get("/pokemon/999999")
-    assert resp_empty.status_code == 200
-    assert resp_empty.json() == []
+    assert resp_empty.status_code == 404
+    assert resp_empty.json()["detail"] == "Pokemon not found"
 
     resp_bad = client.get("/pokemon/not-an-int")
     assert resp_bad.status_code == 422

@@ -66,7 +66,9 @@
     </div>
 </form>
 
-{#if data.pokemon.length === 0}
+{#if data.searchError}
+    <NotFound message={data.searchError} />
+{:else if data.pokemon.length === 0}
     <NotFound message="No Pokemon found" />
 {:else}
     <ul class="pokemon-list">

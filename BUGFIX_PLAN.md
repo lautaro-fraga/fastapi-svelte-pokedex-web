@@ -126,31 +126,31 @@
 
 ### Tareas
 
-- [ ] **7.1 — B02 + B03: `404` en la capa de rutas de Pokémon**
+- [x] **7.1 — B02 + B03: `404` en la capa de rutas de Pokémon**
   - **Agente:** Programador
   - **Archivos:** `backend/routes/pokemon.py`
   - **Cambio:** `get_pokemon` → si `db.get_pokemon(...)` devuelve vacío, `raise HTTPException(404, "Pokemon not found")`. Tipo de retorno `-> PokemonDetail` y `responses={404: {"model": ErrorResponse}}`. `list_pokemon` → en la rama de búsqueda, si el resultado es vacío, `404 "Pokemon not found"`. La rama sin filtros no cambia. **No modificar** `database/queries/pokemon.py` para esto.
   - **Validación:** `pipenv run pytest tests/integration/test_pokemon_move_generation.py tests/golden -q`
 
-- [ ] **7.2 — B07: relajar la validación de `partial_name`**
+- [x] **7.2 — B07: relajar la validación de `partial_name`**
   - **Agente:** Programador
   - **Archivos:** `backend/database/queries/pokemon.py` (L392-397), `backend/routes/moves.py` (L34-38)
   - **Cambio:** reemplazar `isalpha()` por la regla de D3 (por ejemplo, `re.fullmatch(r"[^\W_]+(?:[ '.\-]+[^\W_]+)*", value.strip())`, aplicado al valor sin espacios en los extremos). Conservar el `400` y los mensajes actuales para los valores inválidos.
   - **Validación:** `pipenv run pytest tests/db/test_pokemon_queries.py tests/routes -q`. Comprobar a mano que `GET /pokemon?partial_name=porygon2` y `GET /pokemon?partial_name=ho-oh` devuelven `200`, que `GET /moves?partial_name=Puño%20Fuego` devuelve `200` y que `GET /pokemon?partial_name=bulba%25` devuelve `400`.
 
-- [ ] **7.3 — F01: detalle de Pokémon ante `404` y `422`**
+- [x] **7.3 — F01: detalle de Pokémon ante `404` y `422`**
   - **Agente:** Programador
   - **Archivos:** `frontend/src/routes/pokemon/[id]/+page.server.js`, `frontend/src/routes/pokemon/[id]/+page.svelte`
   - **Cambio:** en `load`, si `response.status === 404` o `422`, devolver `{ pokemon: null, errorType: response.status }`. Si hay otro error que no sea OK, `error(response.status)`. En la vista: `{#if errorType === 404}` → `NotFound "Pokemon not found"`, `{:else if errorType === 422}` → "Invalid ID syntax". Eliminar la dependencia de `pokemon.length`.
   - **Validación:** `cd frontend && npm run check && npm run build`
 
-- [ ] **7.4 — F02 + F03: listado de Pokémon y typeahead tolerantes a `404` y `400`**
+- [x] **7.4 — F02 + F03: listado de Pokémon y typeahead tolerantes a `404` y `400`**
   - **Agente:** Programador
   - **Archivos:** `frontend/src/routes/pokemon/+page.server.js`, `frontend/src/routes/pokemon/+page.svelte`, `frontend/src/lib/components/typeahead.svelte`
   - **Cambio:** en el listado, `404` → `pokemon: []` y `hasMore: false`; `400` → lo mismo más `searchError: body.detail`, que se muestra en la vista; otros errores → `error(status)`. En el typeahead, quitar `import { error }`; si `!response.ok`, `results = []` y `showDropdown = false`; envolver el `fetch` en `try/catch` con el mismo efecto.
   - **Validación:** `cd frontend && npm run check && npm run build`
 
-- [ ] **7.5 — Tests de la Fase 7**
+- [x] **7.5 — Tests de la Fase 7**
   - **Agente:** Tester
   - **Archivos:** `backend/tests/routes/test_pokemon_routes.py`, `backend/tests/db/test_pokemon_queries.py`, `backend/tests/integration/test_pokemon_move_generation.py`, `backend/tests/routes/test_move_routes.py`, `TEST_REPORT.md`
   - **Cambios:**

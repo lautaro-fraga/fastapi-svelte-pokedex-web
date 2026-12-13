@@ -1,3 +1,4 @@
+import re
 from typing import List, Optional
 
 from fastapi import APIRouter, HTTPException, Query, status
@@ -31,11 +32,14 @@ def list_moves(
     """List moves with optional filtering by partial name and/or type ID."""
     if partial_name is None and type_id is None:
         return db.list_moves(session, offset, limit)
-    if partial_name is not None and not partial_name.isalpha():
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="partial_name must contain only letters",
-        )
+    if partial_name is not None:
+        cleaned_name = partial_name.strip()
+        if not re.fullmatch(r"[^\W_]+(?:[ '.\-]+[^\W_]+)*", cleaned_name):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="partial_name must contain only letters",
+            )
+        partial_name = cleaned_name
 
     return db.query_moves(
         session,

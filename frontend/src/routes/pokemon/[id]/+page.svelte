@@ -9,7 +9,7 @@
     const { pokemon, errorType } = data;
 </script>
 
-{#if pokemon.length === 0}
+{#if errorType === 404}
     <NotFound message="Pokemon not found" />
 {:else if errorType === 422}
     <NotFound message="Invalid ID syntax" />

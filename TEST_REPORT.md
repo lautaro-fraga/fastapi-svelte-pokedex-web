@@ -133,10 +133,8 @@ These 6 failures are pre-existing in the untouched codebase and do not count aga
   - `routes/`: **100%**
   - `schemas/`: **100%**
 
-### Known Production Bugs Left for Programmer (F9)
-1. `MemberQueries.update_member` crashes with `TypeError: object of type 'NoneType' has no len()` if `MemberUpdate` is constructed with `moves=None` (documented via `@pytest.mark.xfail` in `test_member_queries.py`).
-2. `GET /pokemon/{id}` and `GET /pokemon` search endpoints return `200 []` instead of `404` when no Pokémon match (5 pre-existing baseline failures in `test_pokemon_move_generation.py`).
-3. `TeamQueries.update_team` validates `get_generation` before `get_team_or_404`, returning `404: Generation not found` instead of `404: Team not found` when both are missing (`test_update_non_existent` in `test_team_queries.py`).
+### Known Production Bugs Left for Programmer (F9) — *Resolved in Phases 6 & 7*
+All 3 items above (and the 6 baseline failures) were resolved in Phases 6 & 7.
 
 ---
 
@@ -152,3 +150,16 @@ These 6 failures are pre-existing in the untouched codebase and do not count aga
 - **V-FE** (`cd frontend && npm run check && npm run build`): **PASSED** (`svelte-check`: 0 errors, 0 warnings; `vite build` OK)
 
 *(Attempt 1/3 caught and resolved B01 nickname persistence on `update_member` failure.)*
+
+---
+
+## Phase 7 — API <-> Frontend Contract: Pokemon 404, search and SvelteKit handling
+
+**Attempt:** 1/3  
+**Status:** PASSED (**0 failed, 0 xfailed**)
+
+### Commands & Results
+- **V-BE + Coverage** (`cd backend && pipenv run coverage run -m pytest -q --tb=short`): **110 passed, 0 failed, 0 xfailed** (47.48s) — all 6 baseline failures resolved
+- **Coverage Report** (`--include="core/*,database/*,routes/*,schemas/*,models/*"`): **97% TOTAL** (1205 stmts, 41 missed)
+- **Golden Contract** (`cd backend && pipenv run pytest tests/golden -q`): **8 passed** (5.27s)
+- **V-FE** (`cd frontend && npm run check && npm run build`): **PASSED** (`svelte-check`: 0 errors, 0 warnings; `vite build` OK)

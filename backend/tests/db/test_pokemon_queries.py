@@ -60,9 +60,19 @@ def test_search_pokemon_filters_and_validation(seeded_session: Session, db: Data
     )
     assert none_found == []
 
+    porygon2 = db.search_pokemon(
+        seeded_session, offset=0, limit=10, partial_name="porygon2", type_id=None
+    )
+    assert [p.name for p in porygon2] == ["porygon2"]
+
+    ho_oh = db.search_pokemon(
+        seeded_session, offset=0, limit=10, partial_name="ho-oh", type_id=None
+    )
+    assert [p.name for p in ho_oh] == ["ho-oh"]
+
     with pytest.raises(HTTPException) as exc_info:
         db.search_pokemon(
-            seeded_session, offset=0, limit=10, partial_name="bulba123", type_id=None
+            seeded_session, offset=0, limit=10, partial_name="bulba%", type_id=None
         )
     assert exc_info.value.status_code == 400
 

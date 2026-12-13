@@ -1,14 +1,18 @@
-from typing import List, Optional, Union
+from typing import List, Optional
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query, status
 
 from core.dependencies import DatabaseDep, SessionDep
+from schemas.common import ErrorResponse
 from schemas.pokemon import PokemonDetail, PokemonSummary
 
 router = APIRouter()
 
 
-@router.get("/pokemon")
+@router.get(
+    "/pokemon",
+    responses={status.HTTP_404_NOT_FOUND: {"model": ErrorResponse}},
+)
 def list_pokemon(
     db: DatabaseDep,
     session: SessionDep,
@@ -20,21 +24,31 @@ def list_pokemon(
     """List Pokemon optionally filtered by partial name and/or type ID."""
     if partial_name is None and type_id is None:
         return db.list_pokemon(session, offset=offset, limit=limit)
-    return db.search_pokemon(
+    results = db.search_pokemon(
         session,
         offset=offset,
         limit=limit,
         partial_name=partial_name,
         type_id=type_id,
     )
+    if not results:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Pokemon not found"
+        )
+    return results
 
 
-@router.get("/pokemon/{id}")
+@router.get(
+    "/pokemon/{id}",
+    responses={status.HTTP_404_NOT_FOUND: {"model": ErrorResponse}},
+)
 def get_pokemon(
     db: DatabaseDep, session: SessionDep, id: int
-) -> Union[PokemonDetail, List]:
-    """Return full details for the Pokemon with the given ID, or [] if not found."""
+) -> PokemonDetail:
+    """Return full details for the Pokemon with the given ID, or 404 if not found."""
     pokemon = db.get_pokemon(session, id)
-    if pokemon == []:
-        return []
+    if not pokemon:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Pokemon not found"
+        )
     return pokemon[0]

@@ -60,8 +60,10 @@ def test_list_moves_validation_errors(mock_db):
     assert client.get("/moves?limit=0").status_code == 422
     assert client.get("/moves?limit=-1").status_code == 422
     assert client.get("/moves?offset=-1").status_code == 422
-    resp_bad_name = client.get("/moves?partial_name=move123")
-    assert resp_bad_name.status_code == 400
+
+    mock_db.query_moves.return_value = []
+    assert client.get("/moves?partial_name=Pu%C3%B1o%20Fuego").status_code == 200
+    assert client.get("/moves?partial_name=a_b").status_code == 400
 
 
 def test_get_move_detail_found_404_and_422(mock_db):

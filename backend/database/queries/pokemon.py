@@ -1,3 +1,4 @@
+import re
 from typing import Dict, List, Optional, Tuple
 
 from fastapi import HTTPException, status
@@ -390,7 +391,8 @@ class PokemonQueries:
         results: List[int] = []
         constraints = []
         if partial_name is not None:
-            if not partial_name.isalpha():
+            cleaned_name = partial_name.strip()
+            if not re.fullmatch(r"[^\W_]+(?:[ '.\-]+[^\W_]+)*", cleaned_name):
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
                     detail=f"Partial name -{partial_name}- is invalid (ONLY alphabetical characters)",
@@ -407,7 +409,7 @@ class PokemonQueries:
             query = query.join(PokemonType, PokemonType.pokemon_id == Pokemon.id)
             constraints.append(PokemonType.type_id == type_id)
         if partial_name is not None:
-            constraints.append(Pokemon.name.like(f"%{partial_name}%"))
+            constraints.append(Pokemon.name.like(f"%{cleaned_name}%"))
 
         if constraints:
             query = query.where(*constraints)
