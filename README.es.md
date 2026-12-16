@@ -19,7 +19,7 @@ Una Pokédex full-stack construida con **FastAPI** y **SvelteKit**. Permite expl
 
 ## Contexto
 
-Este proyecto surgió como un trabajo práctico universitario de la **FIUBA** (Facultad de Ingeniería, Universidad de Buenos Aires) para **[Nombre de la materia / cátedra]**.
+Este proyecto surgió como un trabajo práctico universitario de la **FIUBA** (Facultad de Ingeniería, Universidad de Buenos Aires) para la materia **Introducción al Desarrollo de Software**.
 
 En este repositorio reestructuré la entrega original para acercarla a un estándar de producción:
 
@@ -30,13 +30,31 @@ En este repositorio reestructuré la entrega original para acercarla a un están
 - **Implementación de una suite de pruebas automatizadas** con `pytest`, que abarca pruebas unitarias, de capa de datos, de rutas, de integración y de contrato (*golden tests*), con una cobertura superior al 80% (97% sobre `core/`, `database/`, `routes/`, `schemas/` y `models/` en el último reporte).
 - **Corrección de bugs funcionales** detectados en el proceso: creación atómica de equipos, respuestas 404 consistentes para Pokémon inexistentes, validación de los parámetros de búsqueda y cumplimiento de las reglas de equipos (generación, límite de integrantes y de movimientos).
 
+## Metodología de desarrollo (Flujo Multi-Agente con Antigravity)
+
+Para ejecutar la refactorización integral y la estabilización del proyecto sin romper contratos existentes, diseñé un flujo de trabajo estructurado en **Antigravity IDE** basado en tres agentes especializados con responsabilidades aisladas y reglas de gobernanza estrictas:
+
+- **Arquitecto / Planificador:** Analizó el repositorio completo de forma previa a la escritura de código para generar planes de ejecución atómicos por fases (`REFACTOR_PLAN.md` para las fases estructurales 0–5 y `BUGFIX_PLAN.md` tras una auditoría posterior para las fases 6–8).
+- **Programador:** Encargado exclusivamente del código fuente de producción (`backend/` y `frontend/src/`), con prohibición explícita de crear o alterar pruebas para evitar sesgos de validación.
+- **Tester / QA:** Responsable único de la suite de pruebas (`tests/`), la sincronización de aserciones y el registro de métricas en `TEST_REPORT.md`, sin permisos de edición sobre el código de producción.
+
+#### Mecanismos de control y calidad
+
+- **Propiedad estricta de archivos (*Ownership*):** Reglas globales en `.agent/rules/` delimitaron qué directorios podía modificar cada rol en cada turno.
+- **Protección de contrato (*Golden Tests*):** Antes de modificar la arquitectura, se capturaron *snapshots* JSON de los endpoints principales (Fase 0). Esto garantizó que la modularización del backend (Fase 2) y la unificación de modelos (Fase 3) conservaran intactas las respuestas antes de ejecutar la migración de contratos al inglés (Fase 4).
+- **Circuit Breaker anti-bucles:** Se estableció un límite máximo de **3 intentos de corrección** por fase entre el Tester y el Programador (`Attempt: X/3`), escalando el control ante cualquier bloqueo persistente.
+- **Integración incremental por fases:** Ninguna fase avanzaba ni generaba un commit en Git hasta superar en verde las pruebas de backend (`pytest`), el chequeo estático de tipos en frontend (`svelte-check`) y el build de producción (`vite build`), cerrando el proceso con **110 tests aprobados** y un **97% de cobertura** en el backend.
+
 ## Capturas de pantalla
 
-> Guardá las imágenes en la carpeta `screenshots/` en la raíz del repositorio.
+### Inicio
+![Página de inicio con navegación a Pokémon, movimientos, tipos, generaciones y equipos](screenshots/home.png)
 
-| Inicio | Detalle de Pokémon | Armado de equipos |
-| --- | --- | --- |
-| ![Página de inicio con navegación a Pokémon, movimientos, tipos, generaciones y equipos](screenshots/home.png) | ![Página de detalle de un Pokémon con estadísticas, tipos, cadena evolutiva y movimientos](screenshots/pokemon-detail.png) | ![Página de armado de equipos con sus integrantes y movimientos](screenshots/teams.png) |
+### Detalle de Pokémon
+![Página de detalle de un Pokémon con estadísticas, tipos, cadena evolutiva y movimientos](screenshots/pokemon-detail.png)
+
+### Armado de equipos
+![Página de armado de equipos con sus integrantes y movimientos](screenshots/teams.png)
 
 ## Instrucciones de ejecución
 
@@ -111,7 +129,7 @@ Todos los comandos del backend deben ejecutarse desde el directorio `backend/`.
 
 ### Frontend
 
-1. Instalar las dependencias (usar `npm ci` para una instalación limpia a partir de `package-lock.json`):
+1. Instalar las dependencias:
 
    ```bash
    cd frontend
@@ -126,13 +144,6 @@ Todos los comandos del backend deben ejecutarse desde el directorio `backend/`.
 
    - Aplicación: http://localhost:5173
 
-> [!NOTE]
-> El frontend espera el backend en `http://localhost:8000` (configurado en `frontend/src/lib/api.js`), por lo que conviene levantar primero el backend.
-
-Otros scripts disponibles: `npm run build` (build de producción), `npm run preview` (previsualizar el build) y `npm run check` (chequeo de tipos con `svelte-check`).
-
 ## Agradecimientos
 
-- **[Nombre del profesor]** — [Nombre de la materia / cátedra], FIUBA.
-- **[Nombres de los ayudantes]** — por su guía y sus devoluciones.
-- **[Nombres de los compañeros]** — coautores del trabajo práctico original.
+Agradezco a los profesores Federico Esteban, Daniela Riego y Juan Ignacio Kristal y a mis compañeros del trabajo práctico original Adar Menin Ruiz y Uri Buchmann.
