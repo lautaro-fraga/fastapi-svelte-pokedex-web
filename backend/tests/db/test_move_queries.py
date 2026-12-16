@@ -18,7 +18,7 @@ def test_query_moves_pagination_and_filters(seeded_session: Session, db: Databas
     assert len(by_type) == 5
     assert all(m.type.id == 12 for m in by_type)
 
-    by_name = db.query_moves(seeded_session, offset=0, limit=10, partial_name="Dulce")
+    by_name = db.query_moves(seeded_session, offset=0, limit=10, partial_name="Sweet")
     assert any(m.id == 230 for m in by_name)
 
     by_ids = db.query_moves(seeded_session, offset=0, limit=10, move_ids=(1, 22))
@@ -31,7 +31,7 @@ def test_get_move_detail_groups_pokemon_by_method(
     details = db.get_move_detail(seeded_session, 230)
     assert len(details) == 1
     move = details[0]
-    assert move.name == "Dulce Aroma"
+    assert move.name == "Sweet Scent"
     assert len(move.machine_pokemon) > 0
     assert len(move.level_pokemon) > 0
 

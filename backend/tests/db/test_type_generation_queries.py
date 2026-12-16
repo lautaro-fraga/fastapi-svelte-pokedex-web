@@ -14,7 +14,7 @@ def test_list_types_includes_weaknesses(seeded_session: Session, db: Database):
     types = db.list_types(seeded_session)
     assert len(types) > 0
     grass = next(t for t in types if t.id == 12)
-    assert grass.name == "Planta"
+    assert grass.name == "Grass"
     assert len(grass.weaknesses) > 0
 
 

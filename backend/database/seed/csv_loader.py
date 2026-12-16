@@ -77,7 +77,7 @@ def create_dictionary_move_class_effect() -> Dict[int, str]:
         for row in csv.reader(class_effect):
             if not row[0].isdigit():
                 continue
-            if row[1] == "9":  # English prose (not available in Spanish)
+            if row[1] == LOCAL_LANGUAGE_ID:
                 effect_id, effect_text = int(row[0]), row[2]
                 move_effects[effect_id] = effect_text
     return move_effects

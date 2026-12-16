@@ -6,45 +6,45 @@
     "types": [
       {
         "id": 4,
-        "name": "Veneno"
+        "name": "Poison"
       },
       {
         "id": 12,
-        "name": "Planta"
+        "name": "Grass"
       }
     ],
     "generations": [
       {
         "id": 1,
-        "name": "Generación I"
+        "name": "Generation I"
       },
       {
         "id": 2,
-        "name": "Generación II"
+        "name": "Generation II"
       },
       {
         "id": 3,
-        "name": "Generación III"
+        "name": "Generation III"
       },
       {
         "id": 4,
-        "name": "Generación IV"
+        "name": "Generation IV"
       },
       {
         "id": 5,
-        "name": "Generación V"
+        "name": "Generation V"
       },
       {
         "id": 6,
-        "name": "Generación VI"
+        "name": "Generation VI"
       },
       {
         "id": 7,
-        "name": "Generación VII"
+        "name": "Generation VII"
       },
       {
         "id": 8,
-        "name": "Generación VIII"
+        "name": "Generation VIII"
       }
     ]
   }

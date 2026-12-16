@@ -1,16 +1,16 @@
 [
   {
     "id": 1,
-    "name": "Destructor",
+    "name": "Pound",
     "generation": {
       "id": 1,
-      "name": "Generación I"
+      "name": "Generation I"
     },
     "type": {
       "id": 1,
       "name": "Normal"
     },
-    "category": "físico",
+    "category": "physical",
     "power": 40,
     "accuracy": 100,
     "power_points": 35,
@@ -18,16 +18,16 @@
   },
   {
     "id": 2,
-    "name": "Golpe Kárate",
+    "name": "Karate Chop",
     "generation": {
       "id": 1,
-      "name": "Generación I"
+      "name": "Generation I"
     },
     "type": {
       "id": 2,
-      "name": "Lucha"
+      "name": "Fighting"
     },
-    "category": "físico",
+    "category": "physical",
     "power": 50,
     "accuracy": 100,
     "power_points": 25,
@@ -35,16 +35,16 @@
   },
   {
     "id": 3,
-    "name": "Doble Bofetón",
+    "name": "Double Slap",
     "generation": {
       "id": 1,
-      "name": "Generación I"
+      "name": "Generation I"
     },
     "type": {
       "id": 1,
       "name": "Normal"
     },
-    "category": "físico",
+    "category": "physical",
     "power": 15,
     "accuracy": 85,
     "power_points": 10,
@@ -52,16 +52,16 @@
   },
   {
     "id": 4,
-    "name": "Puño Cometa",
+    "name": "Comet Punch",
     "generation": {
       "id": 1,
-      "name": "Generación I"
+      "name": "Generation I"
     },
     "type": {
       "id": 1,
       "name": "Normal"
     },
-    "category": "físico",
+    "category": "physical",
     "power": 18,
     "accuracy": 85,
     "power_points": 15,
@@ -69,16 +69,16 @@
   },
   {
     "id": 5,
-    "name": "Megapuño",
+    "name": "Mega Punch",
     "generation": {
       "id": 1,
-      "name": "Generación I"
+      "name": "Generation I"
     },
     "type": {
       "id": 1,
       "name": "Normal"
     },
-    "category": "físico",
+    "category": "physical",
     "power": 80,
     "accuracy": 85,
     "power_points": 20,

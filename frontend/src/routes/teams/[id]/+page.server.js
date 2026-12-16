@@ -1,6 +1,25 @@
 import { error, fail } from "@sveltejs/kit";
 import { API_BASE_URL } from "$lib/api.js";
 
+async function getErrorMessage(response, fallback) {
+    const body = await response.json().catch(() => null);
+    const detail = body?.detail;
+
+    if (Array.isArray(detail)) {
+        const messages = detail
+            .map((item) =>
+                item?.type === "string_too_short" &&
+                item?.loc?.[item.loc.length - 1] === "name"
+                    ? "Team name cannot be empty"
+                    : item?.msg
+            )
+            .filter((message) => typeof message === "string" && message.length > 0);
+        return messages.join("; ") || fallback;
+    }
+
+    return typeof detail === "string" && detail.length > 0 ? detail : fallback;
+}
+
 export async function load({ params, fetch }) {
     const id = params.id;
 
@@ -40,9 +59,8 @@ export const actions = {
         });
 
         if (!response.ok) {
-            const body = await response.json();
             return fail(response.status, {
-                moveError: body.detail || "Could not add move",
+                moveError: await getErrorMessage(response, "Could not add move"),
                 memberId,
             });
         }
@@ -66,9 +84,8 @@ export const actions = {
         });
 
         if (!response.ok) {
-            const body = await response.json();
             return fail(response.status, {
-                nicknameError: body.detail || "Could not update member",
+                nicknameError: await getErrorMessage(response, "Could not update member"),
                 memberId,
             });
         }
@@ -92,12 +109,11 @@ export const actions = {
         });
 
         if (!response.ok) {
-            const body = await response.json();
-            return {
+            return fail(response.status, {
                 error: true,
-                editTeamError: body.detail || "Could not update team",
+                editTeamError: await getErrorMessage(response, "Could not update team"),
                 status: response.status,
-            };
+            });
         }
         return { success: true, editTeamSuccess: true };
     },
@@ -118,12 +134,11 @@ export const actions = {
         });
 
         if (!response.ok) {
-            const body = await response.json();
-            return {
+            return fail(response.status, {
                 error: true,
-                addMemberError: body.detail || "Could not add member",
+                addMemberError: await getErrorMessage(response, "Could not add member"),
                 status: response.status,
-            };
+            });
         }
         return { success: true, addMemberSuccess: true };
     },

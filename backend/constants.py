@@ -1,4 +1,4 @@
-LOCAL_LANGUAGE_ID = "7"
+LOCAL_LANGUAGE_ID = "9"
 
 ID = "id"
 NAME = "name"

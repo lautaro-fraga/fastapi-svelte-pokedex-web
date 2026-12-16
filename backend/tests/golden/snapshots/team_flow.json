@@ -4,13 +4,14 @@
     "name": "Golden Team",
     "generation": {
       "id": 1,
-      "name": "Generación I"
+      "name": "Generation I"
     },
     "members": []
   },
   "add_member": {
     "id": 1,
     "nickname": "Bulby",
+    "moves": [],
     "pokemon": {
       "id": 1,
       "name": "bulbasaur",
@@ -18,63 +19,62 @@
       "types": [
         {
           "id": 4,
-          "name": "Veneno"
+          "name": "Poison"
         },
         {
           "id": 12,
-          "name": "Planta"
+          "name": "Grass"
         }
       ],
       "generations": [
         {
           "id": 1,
-          "name": "Generación I"
+          "name": "Generation I"
         },
         {
           "id": 2,
-          "name": "Generación II"
+          "name": "Generation II"
         },
         {
           "id": 3,
-          "name": "Generación III"
+          "name": "Generation III"
         },
         {
           "id": 4,
-          "name": "Generación IV"
+          "name": "Generation IV"
         },
         {
           "id": 5,
-          "name": "Generación V"
+          "name": "Generation V"
         },
         {
           "id": 6,
-          "name": "Generación VI"
+          "name": "Generation VI"
         },
         {
           "id": 7,
-          "name": "Generación VII"
+          "name": "Generation VII"
         },
         {
           "id": 8,
-          "name": "Generación VIII"
+          "name": "Generation VIII"
         }
       ]
-    },
-    "moves": []
+    }
   },
   "add_move": [
     {
       "id": 22,
-      "name": "Látigo Cepa",
+      "name": "Vine Whip",
       "generation": {
         "id": 1,
-        "name": "Generación I"
+        "name": "Generation I"
       },
       "type": {
         "id": 12,
-        "name": "Planta"
+        "name": "Grass"
       },
-      "category": "físico",
+      "category": "physical",
       "power": 45,
       "accuracy": 100,
       "power_points": 25,
@@ -84,6 +84,25 @@
   "edit_member": {
     "id": 1,
     "nickname": "Bulby Pro",
+    "moves": [
+      {
+        "id": 22,
+        "name": "Vine Whip",
+        "generation": {
+          "id": 1,
+          "name": "Generation I"
+        },
+        "type": {
+          "id": 12,
+          "name": "Grass"
+        },
+        "category": "physical",
+        "power": 45,
+        "accuracy": 100,
+        "power_points": 25,
+        "effect": "Inflicts regular damage with no additional effect."
+      }
+    ],
     "pokemon": {
       "id": 1,
       "name": "bulbasaur",
@@ -91,79 +110,79 @@
       "types": [
         {
           "id": 4,
-          "name": "Veneno"
+          "name": "Poison"
         },
         {
           "id": 12,
-          "name": "Planta"
+          "name": "Grass"
         }
       ],
       "generations": [
         {
           "id": 1,
-          "name": "Generación I"
+          "name": "Generation I"
         },
         {
           "id": 2,
-          "name": "Generación II"
+          "name": "Generation II"
         },
         {
           "id": 3,
-          "name": "Generación III"
+          "name": "Generation III"
         },
         {
           "id": 4,
-          "name": "Generación IV"
+          "name": "Generation IV"
         },
         {
           "id": 5,
-          "name": "Generación V"
+          "name": "Generation V"
         },
         {
           "id": 6,
-          "name": "Generación VI"
+          "name": "Generation VI"
         },
         {
           "id": 7,
-          "name": "Generación VII"
+          "name": "Generation VII"
         },
         {
           "id": 8,
-          "name": "Generación VIII"
+          "name": "Generation VIII"
         }
       ]
-    },
-    "moves": [
-      {
-        "id": 22,
-        "name": "Látigo Cepa",
-        "generation": {
-          "id": 1,
-          "name": "Generación I"
-        },
-        "type": {
-          "id": 12,
-          "name": "Planta"
-        },
-        "category": "físico",
-        "power": 45,
-        "accuracy": 100,
-        "power_points": 25,
-        "effect": "Inflicts regular damage with no additional effect."
-      }
-    ]
+    }
   },
   "show": {
     "id": 1,
     "name": "Golden Team",
     "generation": {
       "id": 1,
-      "name": "Generación I"
+      "name": "Generation I"
     },
     "members": [
       {
         "id": 1,
         "nickname": "Bulby Pro",
+        "moves": [
+          {
+            "id": 22,
+            "name": "Vine Whip",
+            "generation": {
+              "id": 1,
+              "name": "Generation I"
+            },
+            "type": {
+              "id": 12,
+              "name": "Grass"
+            },
+            "category": "physical",
+            "power": 45,
+            "accuracy": 100,
+            "power_points": 25,
+            "effect": "Inflicts regular damage with no additional effect."
+          }
+        ],
         "pokemon": {
           "id": 1,
           "name": "bulbasaur",
@@ -171,45 +190,45 @@
           "types": [
             {
               "id": 4,
-              "name": "Veneno"
+              "name": "Poison"
             },
             {
               "id": 12,
-              "name": "Planta"
+              "name": "Grass"
             }
           ],
           "generations": [
             {
               "id": 1,
-              "name": "Generación I"
+              "name": "Generation I"
             },
             {
               "id": 2,
-              "name": "Generación II"
+              "name": "Generation II"
             },
             {
               "id": 3,
-              "name": "Generación III"
+              "name": "Generation III"
             },
             {
               "id": 4,
-              "name": "Generación IV"
+              "name": "Generation IV"
             },
             {
               "id": 5,
-              "name": "Generación V"
+              "name": "Generation V"
             },
             {
               "id": 6,
-              "name": "Generación VI"
+              "name": "Generation VI"
             },
             {
               "id": 7,
-              "name": "Generación VII"
+              "name": "Generation VII"
             },
             {
               "id": 8,
-              "name": "Generación VIII"
+              "name": "Generation VIII"
             }
           ],
           "stats": {
@@ -220,26 +239,7 @@
             "hp": 45,
             "speed": 45
           }
-        },
-        "moves": [
-          {
-            "id": 22,
-            "name": "Látigo Cepa",
-            "generation": {
-              "id": 1,
-              "name": "Generación I"
-            },
-            "type": {
-              "id": 12,
-              "name": "Planta"
-            },
-            "category": "físico",
-            "power": 45,
-            "accuracy": 100,
-            "power_points": 25,
-            "effect": "Inflicts regular damage with no additional effect."
-          }
-        ]
+        }
       }
     ]
   },
@@ -248,12 +248,31 @@
     "name": "Golden Team",
     "generation": {
       "id": 1,
-      "name": "Generación I"
+      "name": "Generation I"
     },
     "members": [
       {
         "id": 1,
         "nickname": "Bulby Pro",
+        "moves": [
+          {
+            "id": 22,
+            "name": "Vine Whip",
+            "generation": {
+              "id": 1,
+              "name": "Generation I"
+            },
+            "type": {
+              "id": 12,
+              "name": "Grass"
+            },
+            "category": "physical",
+            "power": 45,
+            "accuracy": 100,
+            "power_points": 25,
+            "effect": "Inflicts regular damage with no additional effect."
+          }
+        ],
         "pokemon": {
           "id": 1,
           "name": "bulbasaur",
@@ -261,45 +280,45 @@
           "types": [
             {
               "id": 4,
-              "name": "Veneno"
+              "name": "Poison"
             },
             {
               "id": 12,
-              "name": "Planta"
+              "name": "Grass"
             }
           ],
           "generations": [
             {
               "id": 1,
-              "name": "Generación I"
+              "name": "Generation I"
             },
             {
               "id": 2,
-              "name": "Generación II"
+              "name": "Generation II"
             },
             {
               "id": 3,
-              "name": "Generación III"
+              "name": "Generation III"
             },
             {
               "id": 4,
-              "name": "Generación IV"
+              "name": "Generation IV"
             },
             {
               "id": 5,
-              "name": "Generación V"
+              "name": "Generation V"
             },
             {
               "id": 6,
-              "name": "Generación VI"
+              "name": "Generation VI"
             },
             {
               "id": 7,
-              "name": "Generación VII"
+              "name": "Generation VII"
             },
             {
               "id": 8,
-              "name": "Generación VIII"
+              "name": "Generation VIII"
             }
           ],
           "stats": {
@@ -310,26 +329,7 @@
             "hp": 45,
             "speed": 45
           }
-        },
-        "moves": [
-          {
-            "id": 22,
-            "name": "Látigo Cepa",
-            "generation": {
-              "id": 1,
-              "name": "Generación I"
-            },
-            "type": {
-              "id": 12,
-              "name": "Planta"
-            },
-            "category": "físico",
-            "power": 45,
-            "accuracy": 100,
-            "power_points": 25,
-            "effect": "Inflicts regular damage with no additional effect."
-          }
-        ]
+        }
       }
     ]
   }

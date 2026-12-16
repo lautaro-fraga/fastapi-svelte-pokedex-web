@@ -13,9 +13,11 @@ def test_csv_loader_counts_and_methods():
     pokedex, moves = construct_database()
     assert len(pokedex) == 1092
     assert len(moves) > 0
+    assert moves[1]["name"] == "Pound"
 
     methods = create_move_methods_dictionary()
-    assert set(methods.keys()) == {1, 2, 3, 4}
+    assert set(methods.keys()) >= {1, 2, 3, 4}
+    assert methods[1] == "Level up"
 
 
 def test_seeder_is_idempotent():

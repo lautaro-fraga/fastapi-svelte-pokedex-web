@@ -1,15 +1,15 @@
 {
   "id": 230,
-  "name": "Dulce Aroma",
+  "name": "Sweet Scent",
   "generation": {
     "id": 2,
-    "name": "Generación II"
+    "name": "Generation II"
   },
   "type": {
     "id": 1,
     "name": "Normal"
   },
-  "category": "estado",
+  "category": "status",
   "power": 0,
   "accuracy": 100,
   "power_points": 20,

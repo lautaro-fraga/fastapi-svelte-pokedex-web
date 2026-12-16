@@ -52,12 +52,12 @@ def test_show_move_match(client):
     response = client.get("/moves/230")
     assert response.status_code == 200
     assert response.json()["machine_pokemon"][0]["name"] == "bulbasaur"
-    assert response.json()["name"] == "Dulce Aroma"
+    assert response.json()["name"] == "Sweet Scent"
 
     response = client.get("/moves/113")
     assert response.status_code == 200
     assert response.json()["egg_pokemon"][0]["name"] == "bulbasaur"
-    assert response.json()["name"] == "Pantalla de Luz"
+    assert response.json()["name"] == "Light Screen"
 
 
 def test_show_move_not_match(client):
@@ -75,14 +75,14 @@ def test_show_move_invalid_input(client):
 def test_list_moves(client):
     response = client.get("/moves?offset=0&limit=25")
     assert response.status_code == 200
-    assert response.json()[0]["name"] == "Destructor"
+    assert response.json()[0]["name"] == "Pound"
     assert (
         response.json()[0]["effect"]
         == "Inflicts regular damage with no additional effect."
     )
     response = client.get("/moves?offset=843&limit=25")
     assert response.status_code == 200
-    assert response.json()[0]["name"] == "Cielo Oscuro"
+    assert response.json()[0]["name"] == "Shadow Sky"
     assert (
         response.json()[0]["effect"]
         == "Changes the weather to Shadow Sky for five turns."
@@ -99,12 +99,12 @@ def test_list_pokemon(client):
     assert response.status_code == 200
     assert len(response.json()) == 25
     assert response.json()[0]["name"] == "bulbasaur"
-    assert response.json()[0]["types"][0]["name"] == "Veneno"
-    assert response.json()[0]["generations"][2]["name"] == "Generación III"
+    assert response.json()[0]["types"][0]["name"] == "Poison"
+    assert response.json()[0]["generations"][2]["name"] == "Generation III"
 
     assert response.json()[24]["name"] == "pikachu"
-    assert response.json()[24]["types"][0]["name"] == "Eléctrico"
-    assert response.json()[24]["generations"][2]["name"] == "Generación III"
+    assert response.json()[24]["types"][0]["name"] == "Electric"
+    assert response.json()[24]["generations"][2]["name"] == "Generation III"
 
 
 # ------------------------------   Flexible Search   ------------------------------ #
@@ -113,9 +113,9 @@ def test_search_pokemon_by_partial_name_match(client):
     assert response.status_code == 200
     assert len(response.json()) == 1
     assert response.json()[0]["name"] == "bulbasaur"
-    assert response.json()[0]["types"][0]["name"] == "Veneno"
+    assert response.json()[0]["types"][0]["name"] == "Poison"
     assert response.json()[0]["types"][0]["id"] == 4
-    assert response.json()[0]["generations"][2]["name"] == "Generación III"
+    assert response.json()[0]["generations"][2]["name"] == "Generation III"
 
 
 def test_search_pokemon_by_partial_name_not_match(client):
@@ -129,7 +129,7 @@ def test_search_pokemon_by_type_match(client):
     response = client.get("/pokemon?type_id=4&offset=0&limit=25")
     assert response.status_code == 200
     assert response.json()[0]["name"] == "bulbasaur"
-    assert response.json()[0]["types"][0]["name"] == "Veneno"
+    assert response.json()[0]["types"][0]["name"] == "Poison"
     assert response.json()[0]["types"][0]["id"] == 4
 
 
@@ -162,11 +162,11 @@ def test_get_pokemon_by_id_match(client):
     assert response.status_code == 200
     assert response.json()["id"] == 10023
     assert response.json()["name"] == "kyurem-white"
-    assert response.json()["types"][0]["name"] == "Hielo"
+    assert response.json()["types"][0]["name"] == "Ice"
     machine_ids = {m["id"]: m["name"] for m in response.json()["machine_moves"]}
-    assert machine_ids.get(15) == "Corte"
+    assert machine_ids.get(15) == "Cut"
     level_ids = {m["id"]: m["name"] for m in response.json()["level_moves"]}
-    assert level_ids.get(58) == "Rayo Hielo"
+    assert level_ids.get(58) == "Ice Beam"
     assert response.json()["egg_moves"] == []
 
 

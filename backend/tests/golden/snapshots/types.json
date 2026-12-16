@@ -5,309 +5,309 @@
     "weaknesses": [
       {
         "id": 2,
-        "name": "Lucha"
+        "name": "Fighting"
       }
     ]
   },
   {
     "id": 2,
-    "name": "Lucha",
+    "name": "Fighting",
     "weaknesses": [
       {
         "id": 3,
-        "name": "Volador"
+        "name": "Flying"
       },
       {
         "id": 14,
-        "name": "Psíquico"
+        "name": "Psychic"
       },
       {
         "id": 18,
-        "name": "Hada"
+        "name": "Fairy"
       }
     ]
   },
   {
     "id": 3,
-    "name": "Volador",
+    "name": "Flying",
     "weaknesses": [
       {
         "id": 6,
-        "name": "Roca"
+        "name": "Rock"
       },
       {
         "id": 13,
-        "name": "Eléctrico"
+        "name": "Electric"
       },
       {
         "id": 15,
-        "name": "Hielo"
+        "name": "Ice"
       }
     ]
   },
   {
     "id": 4,
-    "name": "Veneno",
+    "name": "Poison",
     "weaknesses": [
       {
         "id": 5,
-        "name": "Tierra"
+        "name": "Ground"
       },
       {
         "id": 14,
-        "name": "Psíquico"
+        "name": "Psychic"
       }
     ]
   },
   {
     "id": 5,
-    "name": "Tierra",
+    "name": "Ground",
     "weaknesses": [
       {
         "id": 11,
-        "name": "Agua"
+        "name": "Water"
       },
       {
         "id": 12,
-        "name": "Planta"
+        "name": "Grass"
       },
       {
         "id": 15,
-        "name": "Hielo"
+        "name": "Ice"
       }
     ]
   },
   {
     "id": 6,
-    "name": "Roca",
+    "name": "Rock",
     "weaknesses": [
       {
         "id": 2,
-        "name": "Lucha"
+        "name": "Fighting"
       },
       {
         "id": 5,
-        "name": "Tierra"
+        "name": "Ground"
       },
       {
         "id": 9,
-        "name": "Acero"
+        "name": "Steel"
       },
       {
         "id": 11,
-        "name": "Agua"
+        "name": "Water"
       },
       {
         "id": 12,
-        "name": "Planta"
+        "name": "Grass"
       }
     ]
   },
   {
     "id": 7,
-    "name": "Bicho",
+    "name": "Bug",
     "weaknesses": [
       {
         "id": 3,
-        "name": "Volador"
+        "name": "Flying"
       },
       {
         "id": 6,
-        "name": "Roca"
+        "name": "Rock"
       },
       {
         "id": 10,
-        "name": "Fuego"
+        "name": "Fire"
       }
     ]
   },
   {
     "id": 8,
-    "name": "Fantasma",
+    "name": "Ghost",
     "weaknesses": [
       {
         "id": 8,
-        "name": "Fantasma"
+        "name": "Ghost"
       },
       {
         "id": 17,
-        "name": "Siniestro"
+        "name": "Dark"
       }
     ]
   },
   {
     "id": 9,
-    "name": "Acero",
+    "name": "Steel",
     "weaknesses": [
       {
         "id": 2,
-        "name": "Lucha"
+        "name": "Fighting"
       },
       {
         "id": 5,
-        "name": "Tierra"
+        "name": "Ground"
       },
       {
         "id": 10,
-        "name": "Fuego"
+        "name": "Fire"
       }
     ]
   },
   {
     "id": 10,
-    "name": "Fuego",
+    "name": "Fire",
     "weaknesses": [
       {
         "id": 5,
-        "name": "Tierra"
+        "name": "Ground"
       },
       {
         "id": 6,
-        "name": "Roca"
+        "name": "Rock"
       },
       {
         "id": 11,
-        "name": "Agua"
+        "name": "Water"
       }
     ]
   },
   {
     "id": 11,
-    "name": "Agua",
+    "name": "Water",
     "weaknesses": [
       {
         "id": 12,
-        "name": "Planta"
+        "name": "Grass"
       },
       {
         "id": 13,
-        "name": "Eléctrico"
+        "name": "Electric"
       }
     ]
   },
   {
     "id": 12,
-    "name": "Planta",
+    "name": "Grass",
     "weaknesses": [
       {
         "id": 3,
-        "name": "Volador"
+        "name": "Flying"
       },
       {
         "id": 4,
-        "name": "Veneno"
+        "name": "Poison"
       },
       {
         "id": 7,
-        "name": "Bicho"
+        "name": "Bug"
       },
       {
         "id": 10,
-        "name": "Fuego"
+        "name": "Fire"
       },
       {
         "id": 15,
-        "name": "Hielo"
+        "name": "Ice"
       }
     ]
   },
   {
     "id": 13,
-    "name": "Eléctrico",
+    "name": "Electric",
     "weaknesses": [
       {
         "id": 5,
-        "name": "Tierra"
+        "name": "Ground"
       }
     ]
   },
   {
     "id": 14,
-    "name": "Psíquico",
+    "name": "Psychic",
     "weaknesses": [
       {
         "id": 7,
-        "name": "Bicho"
+        "name": "Bug"
       },
       {
         "id": 8,
-        "name": "Fantasma"
+        "name": "Ghost"
       },
       {
         "id": 17,
-        "name": "Siniestro"
+        "name": "Dark"
       }
     ]
   },
   {
     "id": 15,
-    "name": "Hielo",
+    "name": "Ice",
     "weaknesses": [
       {
         "id": 2,
-        "name": "Lucha"
+        "name": "Fighting"
       },
       {
         "id": 6,
-        "name": "Roca"
+        "name": "Rock"
       },
       {
         "id": 9,
-        "name": "Acero"
+        "name": "Steel"
       },
       {
         "id": 10,
-        "name": "Fuego"
+        "name": "Fire"
       }
     ]
   },
   {
     "id": 16,
-    "name": "Dragón",
+    "name": "Dragon",
     "weaknesses": [
       {
         "id": 15,
-        "name": "Hielo"
+        "name": "Ice"
       },
       {
         "id": 16,
-        "name": "Dragón"
+        "name": "Dragon"
       },
       {
         "id": 18,
-        "name": "Hada"
+        "name": "Fairy"
       }
     ]
   },
   {
     "id": 17,
-    "name": "Siniestro",
+    "name": "Dark",
     "weaknesses": [
       {
         "id": 2,
-        "name": "Lucha"
+        "name": "Fighting"
       },
       {
         "id": 7,
-        "name": "Bicho"
+        "name": "Bug"
       },
       {
         "id": 18,
-        "name": "Hada"
+        "name": "Fairy"
       }
     ]
   },
   {
     "id": 18,
-    "name": "Hada",
+    "name": "Fairy",
     "weaknesses": [
       {
         "id": 4,
-        "name": "Veneno"
+        "name": "Poison"
       },
       {
         "id": 9,
-        "name": "Acero"
+        "name": "Steel"
       }
     ]
   },

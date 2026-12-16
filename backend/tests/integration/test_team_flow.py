@@ -35,7 +35,7 @@ def test_full_team_lifecycle_e2e(seeded_client: TestClient):
     team = create_resp.json()
     team_id = team["id"]
     assert team["name"] == "E2E Squad"
-    assert team["generation"] == {"id": 5, "name": "Generación V"}
+    assert team["generation"] == {"id": 5, "name": "Generation V"}
     assert team["members"] == []
 
     # 2. Add 6 members (Bulbasaur id=1 and Amoonguss id=591)
@@ -73,7 +73,7 @@ def test_full_team_lifecycle_e2e(seeded_client: TestClient):
     )
     assert good_gen_resp.status_code == 200
     assert good_gen_resp.json()["name"] == "E2E Squad Gen6"
-    assert good_gen_resp.json()["generation"] == {"id": 6, "name": "Generación VI"}
+    assert good_gen_resp.json()["generation"] == {"id": 6, "name": "Generation VI"}
 
     # 5. Edit member 1 (move 22 = Látigo Cepa, 230 = Dulce Aroma)
     edit_resp = seeded_client.put(
